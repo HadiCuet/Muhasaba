@@ -7,6 +7,7 @@ import '../utils/app_locale.dart';
 import '../utils/localized_challenge_title.dart';
 import '../models/challenge.dart';
 import 'challenge_pace.dart';
+import 'excused_days.dart';
 import 'reminder_scheduler.dart';
 
 /// iOS allows 64 pending notifications across the whole app. Amal reminders
@@ -58,6 +59,9 @@ Future<void> syncChallengeNudges({
 }) async {
   final rows = await db.challengeDao.getAll();
   final progressById = await db.challengeDao.getProgress();
+  final logged = await db.challengeDao.getLoggedDays();
+  final excused = ExcusedDays(await db.excuseDao.loadData(), today: today);
+  final ongoing = excused.ongoing;
 
   for (final id in await scheduler.pendingIds()) {
     if (ReminderScheduler.isChallengeNotificationId(id)) {
@@ -77,6 +81,13 @@ Future<void> syncChallengeNudges({
   for (final row in candidates) {
     if (scheduled >= _maxChallengeNotifications) break;
     final progress = progressById[row.id] ?? 0;
+    // Paused while the stretch lasts; End syncs again.
+    if (ongoing != null &&
+        (excused.data.challengePauses[ongoing.reasonId]?.contains(row.id) ??
+            false)) {
+      continue;
+    }
+    final excuse = excused.challenge(row, logged[row.id] ?? const {});
 
     final ownReminder = parseReminderTime(row.reminderTime);
     if (ownReminder != null &&
@@ -87,14 +98,19 @@ Future<void> syncChallengeNudges({
 
     for (var offset = 0; offset < _horizonDays; offset++) {
       if (scheduled >= _maxChallengeNotifications) break;
+      if (offset == 0 && excuse.pausedToday) continue;
       final day = today.add(Duration(days: offset));
       final pace = computePace(
         mode: row.mode,
-        target: row.target,
+        target: excuse.target,
         progress: progress,
         startDate: row.startDate,
-        endExclusive: row.endExclusive,
+        endExclusive: excuse.endExclusive,
         today: day,
+        excusedDays: excuse.excusedDays,
+        excusedBeforeToday: offset == 0
+            ? excuse.excusedBeforeToday
+            : excuse.excusedDays,
       );
 
       final body = switch (pace.state) {

@@ -9,6 +9,8 @@ import '../models/app_settings.dart';
 import '../models/frequency.dart';
 import '../utils/monthly_dates.dart';
 import '../utils/weekly_days.dart';
+import 'excused_days.dart';
+import 'stats_service.dart' show computeAmalStreak, doneLookup;
 import 'today_builder.dart' show PeriodCompletionsLookup;
 
 // ─── Models ──────────────────────────────────────────────────────────────────
@@ -21,11 +23,15 @@ class DailyBreakdown {
     required this.expected,
     required this.amount,
     required this.isToday,
+    this.hasExcused = false,
   });
 
   final DateTime date;
   final int completed;
   final int expected;
+
+  /// At least one amal in scope was excused that day and left out.
+  final bool hasExcused;
 
   /// Total progress recorded that day across the amals in scope. Only
   /// meaningful when one amal is in scope — see `statsFocusedAmalProvider`.
@@ -217,12 +223,23 @@ class OptionDetail {
 
 @immutable
 class HeatmapDay {
-  const HeatmapDay({required this.date, required this.rate});
+  const HeatmapDay({
+    required this.date,
+    required this.rate,
+    this.hasExcused = false,
+    this.hasExpected = true,
+  });
 
   final DateTime date;
 
   /// 0.0 – 1.0 (fraction of amals completed that day).
   final double rate;
+
+  /// At least one daily amal was excused that day and left out of [rate].
+  final bool hasExcused;
+
+  /// Whether anything was left to expect after excused amals dropped out.
+  final bool hasExpected;
 }
 
 @immutable
@@ -238,6 +255,7 @@ class EnhancedAmalStats {
     required this.expected,
     required this.amount,
     required this.currentStreak,
+    this.pausedToday = false,
   });
 
   final int amalId;
@@ -256,6 +274,9 @@ class EnhancedAmalStats {
   final int amount;
 
   final int currentStreak;
+
+  /// Excused today and not done, so its streak is waiting.
+  final bool pausedToday;
 
   bool get isOpenEnded => target == kOpenEndedTarget;
 
@@ -277,6 +298,8 @@ class EnhancedSnapshot {
     required this.heatmapData,
     required this.perAmal,
     this.optionBreakdowns = const [],
+    this.excusedDays = 0,
+    this.streakWaitedDays = 0,
   });
 
   final double overallRate;
@@ -300,6 +323,12 @@ class EnhancedSnapshot {
   final List<HeatmapDay> heatmapData;
   final List<EnhancedAmalStats> perAmal;
   final List<OptionBreakdown> optionBreakdowns;
+
+  /// Days in the period with at least one excused amal in scope.
+  final int excusedDays;
+
+  /// Excused days the current overall streak skipped over.
+  final int streakWaitedDays;
 }
 
 // ─── Service ─────────────────────────────────────────────────────────────────
@@ -308,7 +337,6 @@ class EnhancedStatsService {
   const EnhancedStatsService();
 
   static const int _dailyStreakLookback = 365;
-  static const int _monthlyPinnedLookback = 744;
   static const int _heatmapDays = 35; // 5 weeks
 
   Future<EnhancedSnapshot> compute({
@@ -320,7 +348,9 @@ class EnhancedStatsService {
     required List<OptionSetRow> optionSets,
     required List<OptionSetItemRow> optionSetItems,
     int periodOffset = 0,
+    ExcusedDays? excused,
   }) async {
+    final ex = excused ?? ExcusedDays.none;
     final period = _resolvePeriod(
       filter,
       muhasabaDate,
@@ -328,6 +358,7 @@ class EnhancedStatsService {
       amals,
       periodOffset,
     );
+    final todayExcused = ex.spanOn(muhasabaDate) != null;
 
     // ── Per-amal stats for the selected period ──────────────────────────────
     final perAmalResults = <EnhancedAmalStats>[];
@@ -357,18 +388,35 @@ class EnhancedStatsService {
         period,
         settings.rolloverHour,
         muhasabaDate,
+        ex,
+        doneLookup(amal, rows),
       );
       final amount = rows.fold<int>(0, (sum, r) => sum + r.progress);
 
       totalCompleted += completed;
       totalExpected += expected;
 
-      final streak = await _currentStreakForAmal(
-        amal,
-        muhasabaDate,
-        settings,
-        periodCompletionsOf,
+      final streak = await computeAmalStreak(
+        amal: amal,
+        today: muhasabaDate,
+        settings: settings,
+        periodCompletionsOf: periodCompletionsOf,
+        excused: ex,
       );
+
+      var pausedToday = false;
+      if (todayExcused) {
+        final todayRows = await periodCompletionsOf(
+          amal.id,
+          muhasabaDate,
+          muhasabaDate.add(const Duration(days: 1)),
+        );
+        pausedToday = ex.amalExcusedOn(
+          amal,
+          muhasabaDate,
+          done: doneLookup(amal, todayRows)(muhasabaDate),
+        );
+      }
 
       perAmalResults.add(
         EnhancedAmalStats(
@@ -381,7 +429,8 @@ class EnhancedStatsService {
           completed: completed,
           expected: expected,
           amount: amount,
-          currentStreak: streak,
+          currentStreak: streak.current,
+          pausedToday: pausedToday,
         ),
       );
     }
@@ -406,6 +455,7 @@ class EnhancedStatsService {
         settings.rolloverHour,
         muhasabaDate,
         periodCompletionsOf,
+        ex,
       );
     }
 
@@ -416,6 +466,7 @@ class EnhancedStatsService {
       amals,
       settings.rolloverHour,
       completionsByAmal,
+      ex,
     );
 
     // ── Category breakdown ──────────────────────────────────────────────────
@@ -428,6 +479,7 @@ class EnhancedStatsService {
       amals,
       settings.rolloverHour,
       periodCompletionsOf,
+      ex,
     );
 
     // ── Global streaks ──────────────────────────────────────────────────────
@@ -439,6 +491,7 @@ class EnhancedStatsService {
       muhasabaDate,
       settings.rolloverHour,
       periodCompletionsOf,
+      ex,
     );
 
     // ── Total completed days ────────────────────────────────────────────────
@@ -462,6 +515,8 @@ class EnhancedStatsService {
       heatmapData: heatmap,
       perAmal: perAmalResults,
       optionBreakdowns: optionBreakdowns,
+      excusedDays: daily.where((d) => d.hasExcused).length,
+      streakWaitedDays: globalStreaks.waited,
     );
   }
 
@@ -477,6 +532,7 @@ class EnhancedStatsService {
     required List<AmalRow> amals,
     required PeriodCompletionsLookup periodCompletionsOf,
     int periodOffset = 0,
+    ExcusedDays? excused,
   }) async {
     final period = _resolvePeriod(
       filter,
@@ -499,6 +555,7 @@ class EnhancedStatsService {
       amals,
       settings.rolloverHour,
       completionsByAmal,
+      excused ?? ExcusedDays.none,
     );
   }
 
@@ -842,51 +899,58 @@ class EnhancedStatsService {
   // ── Expected completions ─────────────────────────────────────────────────
 
   /// Only the amal's active days count, so neither a new amal nor the rest of
-  /// a period still under way drags a rate down.
+  /// a period still under way drags a rate down. Excused days drop out too.
   int _expectedInPeriod(
     AmalRow amal,
     Period period,
     int rolloverHour,
     DateTime today,
+    ExcusedDays excused,
+    bool Function(DateTime day) isDone,
   ) {
     final periodDays = period.endExclusive.difference(period.start).inDays;
     final active = _activeDays(amal, period, rolloverHour, today);
     if (active == null) return 0;
     final spanDays = active.endExclusive.difference(active.start).inDays;
+    bool counts(DateTime d) => !excused.amalExcusedOn(amal, d, done: isDone(d));
+    int countDays(bool Function(DateTime d) test) {
+      var count = 0;
+      for (
+        var d = active.start;
+        d.isBefore(active.endExclusive);
+        d = d.add(const Duration(days: 1))
+      ) {
+        if (test(d)) count++;
+      }
+      return count;
+    }
+
     switch (amal.frequency) {
       case Frequency.daily:
-        return spanDays;
+        return countDays(counts);
       case Frequency.weekly:
         final weekdays = parseWeeklyDays(amal.weeklyDays);
         if (weekdays.isNotEmpty) {
-          var count = 0;
-          for (
-            var d = active.start;
-            d.isBefore(active.endExclusive);
-            d = d.add(const Duration(days: 1))
-          ) {
-            if (weekdays.contains(d.weekday)) count++;
-          }
-          return count;
+          return countDays((d) => weekdays.contains(d.weekday) && counts(d));
         }
         final weeks = (spanDays / 7).round();
         final expected = amal.periodTarget * (weeks < 1 ? 1 : weeks);
-        return expected > spanDays ? spanDays : expected;
+        return ExcusedDays.scaleTarget(
+          expected > spanDays ? spanDays : expected,
+          periodDays,
+          excused.excusedDaysIn(amal, active, isDone),
+        );
       case Frequency.monthly:
         final dates = parseMonthlyDates(amal.monthlyDates);
         if (dates.isNotEmpty) {
-          var count = 0;
-          for (
-            var d = active.start;
-            d.isBefore(active.endExclusive);
-            d = d.add(const Duration(days: 1))
-          ) {
-            if (isScheduledMonthDate(dates, d)) count++;
-          }
-          return count;
+          return countDays((d) => isScheduledMonthDate(dates, d) && counts(d));
         }
         if (periodDays < 21) return 0;
-        return amal.periodTarget > spanDays ? spanDays : amal.periodTarget;
+        return ExcusedDays.scaleTarget(
+          amal.periodTarget > spanDays ? spanDays : amal.periodTarget,
+          periodDays,
+          excused.excusedDaysIn(amal, active, isDone),
+        );
     }
   }
 
@@ -898,6 +962,7 @@ class EnhancedStatsService {
     List<AmalRow> amals,
     int rolloverHour,
     Map<int, List<CompletionRow>> completionsByAmal,
+    ExcusedDays excused,
   ) {
     final addedDays = {for (final a in amals) a.id: _addedDay(a, rolloverHour)};
     final days = period.endExclusive.difference(period.start).inDays;
@@ -909,6 +974,7 @@ class EnhancedStatsService {
       var completed = 0;
       var expected = 0;
       var amount = 0;
+      var hasExcused = false;
 
       for (final amal in amals) {
         if (date.isBefore(addedDays[amal.id]!) || date.isAfter(today)) continue;
@@ -918,6 +984,12 @@ class EnhancedStatsService {
             .toList();
         for (final r in match) {
           amount += r.progress;
+        }
+
+        final done = match.any((r) => amal.meets(r.progress));
+        if (excused.amalExcusedOn(amal, date, done: done)) {
+          hasExcused = true;
+          continue;
         }
 
         if (amal.frequency == Frequency.daily) {
@@ -944,6 +1016,7 @@ class EnhancedStatsService {
           expected: expected,
           amount: amount,
           isToday: key == _dayKey(today),
+          hasExcused: hasExcused,
         ),
       );
     }
@@ -1096,6 +1169,7 @@ class EnhancedStatsService {
     List<AmalRow> amals,
     int rolloverHour,
     PeriodCompletionsLookup lookup,
+    ExcusedDays excused,
   ) async {
     final dailyAmals = amals
         .where((a) => a.frequency == Frequency.daily)
@@ -1125,142 +1199,30 @@ class EnhancedStatsService {
 
       var completed = 0;
       var active = 0;
+      var hasExcused = false;
       for (final amal in dailyAmals) {
         if (date.isBefore(_addedDay(amal, rolloverHour))) continue;
-        active++;
-        if (rows.any((r) => r.amalId == amal.id && amal.meets(r.progress))) {
-          completed++;
+        final done = rows.any(
+          (r) => r.amalId == amal.id && amal.meets(r.progress),
+        );
+        if (excused.amalExcusedOn(amal, date, done: done)) {
+          hasExcused = true;
+          continue;
         }
+        active++;
+        if (done) completed++;
       }
 
       result.add(
-        HeatmapDay(date: date, rate: active == 0 ? 0 : completed / active),
+        HeatmapDay(
+          date: date,
+          rate: active == 0 ? 0 : completed / active,
+          hasExcused: hasExcused,
+          hasExpected: active > 0,
+        ),
       );
     }
     return result;
-  }
-
-  // ── Per-amal current streak ──────────────────────────────────────────────
-
-  Future<int> _currentStreakForAmal(
-    AmalRow amal,
-    DateTime today,
-    AppSettings settings,
-    PeriodCompletionsLookup lookup,
-  ) async {
-    switch (amal.frequency) {
-      case Frequency.daily:
-        final start = today.subtract(
-          const Duration(days: _dailyStreakLookback),
-        );
-        final end = today.add(const Duration(days: 1));
-        final rows = await lookup(amal.id, start, end);
-        final done = {
-          for (final r in rows)
-            if (amal.meets(r.progress)) _dayKey(r.muhasabaDate),
-        };
-        var streak = 0;
-        var cursor = today;
-        if (!done.contains(_dayKey(cursor))) {
-          cursor = cursor.subtract(const Duration(days: 1));
-        }
-        while (done.contains(_dayKey(cursor))) {
-          streak++;
-          cursor = cursor.subtract(const Duration(days: 1));
-        }
-        return streak;
-
-      case Frequency.weekly:
-        final weekdays = parseWeeklyDays(amal.weeklyDays);
-        if (weekdays.isNotEmpty) {
-          final start = today.subtract(
-            const Duration(days: _dailyStreakLookback),
-          );
-          final end = today.add(const Duration(days: 1));
-          final rows = await lookup(amal.id, start, end);
-          final done = {
-            for (final r in rows)
-              if (amal.meets(r.progress)) _dayKey(r.muhasabaDate),
-          };
-          return weeklyOccurrenceStreak(
-            scheduledWeekdays: weekdays,
-            isCompleted: (d) => done.contains(_dayKey(d)),
-            today: today,
-            lookbackDays: _dailyStreakLookback,
-          ).current;
-        }
-        var week = weekPeriodOf(today, settings.startOfWeek);
-        var streak = 0;
-        for (var i = 0; i < 52; i++) {
-          final rows = await lookup(amal.id, week.start, week.endExclusive);
-          final done =
-              rows.where((r) => amal.meets(r.progress)).length >=
-              amal.periodTarget;
-          if (i == 0 && !done) {
-            // Current week still open.
-            week = weekPeriodOf(
-              week.start.subtract(const Duration(days: 1)),
-              settings.startOfWeek,
-            );
-            continue;
-          }
-          if (done) {
-            streak++;
-          } else {
-            break;
-          }
-          week = weekPeriodOf(
-            week.start.subtract(const Duration(days: 1)),
-            settings.startOfWeek,
-          );
-        }
-        return streak;
-
-      case Frequency.monthly:
-        final dates = parseMonthlyDates(amal.monthlyDates);
-        if (dates.isNotEmpty) {
-          final start = today.subtract(
-            const Duration(days: _monthlyPinnedLookback),
-          );
-          final end = today.add(const Duration(days: 1));
-          final rows = await lookup(amal.id, start, end);
-          final done = {
-            for (final r in rows)
-              if (amal.meets(r.progress)) _dayKey(r.muhasabaDate),
-          };
-          return occurrenceStreak(
-            isScheduled: (d) => isScheduledMonthDate(dates, d),
-            isCompleted: (d) => done.contains(_dayKey(d)),
-            today: today,
-            lookbackDays: _monthlyPinnedLookback,
-          ).current;
-        }
-        var month = monthPeriodOf(today, settings.startOfMonth);
-        var streak = 0;
-        for (var i = 0; i < 24; i++) {
-          final rows = await lookup(amal.id, month.start, month.endExclusive);
-          final done =
-              rows.where((r) => amal.meets(r.progress)).length >=
-              amal.periodTarget;
-          if (i == 0 && !done) {
-            month = monthPeriodOf(
-              month.start.subtract(const Duration(days: 1)),
-              settings.startOfMonth,
-            );
-            continue;
-          }
-          if (done) {
-            streak++;
-          } else {
-            break;
-          }
-          month = monthPeriodOf(
-            month.start.subtract(const Duration(days: 1)),
-            settings.startOfMonth,
-          );
-        }
-        return streak;
-    }
   }
 
   // ── Global streaks (consecutive "all daily amals done" days) ─────────────
@@ -1270,6 +1232,7 @@ class EnhancedStatsService {
     DateTime today,
     int rolloverHour,
     PeriodCompletionsLookup lookup,
+    ExcusedDays excused,
   ) async {
     if (dailyAmals.isEmpty) {
       return const _StreakPair(current: 0, longest: 0);
@@ -1292,27 +1255,44 @@ class EnhancedStatsService {
       for (final a in dailyAmals) a.id: _addedDay(a, rolloverHour),
     };
 
-    // A day is "fully done" when every daily amal that existed then was
-    // completed.
-    bool allDone(DateTime date) {
+    // A day is complete when every daily amal that existed then was done,
+    // excused ones aside. A day on which all of them were excused is skipped.
+    _DayMark markOf(DateTime date) {
       final key = _dayKey(date);
-      var any = false;
+      var done = 0;
+      var excusedCount = 0;
       for (final amal in dailyAmals) {
         if (date.isBefore(addedDays[amal.id]!)) continue;
-        if (!perAmalDone[amal.id]!.contains(key)) return false;
-        any = true;
+        if (perAmalDone[amal.id]!.contains(key)) {
+          done++;
+        } else if (excused.amalPausedOn(amal.id, date)) {
+          excusedCount++;
+        } else {
+          return _DayMark.missed;
+        }
       }
-      return any;
+      if (done > 0) return _DayMark.done;
+      return excusedCount > 0 ? _DayMark.skipped : _DayMark.missed;
     }
 
-    // Current streak.
+    // Current streak. Today not yet complete doesn't break it.
     var current = 0;
+    var waited = 0;
+    var pendingSkips = 0;
     var cursor = today;
-    if (!allDone(cursor)) {
+    if (markOf(cursor) == _DayMark.missed) {
       cursor = cursor.subtract(const Duration(days: 1));
     }
-    while (allDone(cursor)) {
-      current++;
+    while (!cursor.isBefore(start)) {
+      final mark = markOf(cursor);
+      if (mark == _DayMark.missed) break;
+      if (mark == _DayMark.done) {
+        current++;
+        waited += pendingSkips;
+        pendingSkips = 0;
+      } else {
+        pendingSkips++;
+      }
       cursor = cursor.subtract(const Duration(days: 1));
     }
 
@@ -1321,17 +1301,18 @@ class EnhancedStatsService {
     var run = 0;
     var d = start;
     while (!d.isAfter(today)) {
-      if (allDone(d)) {
+      final mark = markOf(d);
+      if (mark == _DayMark.done) {
         run++;
         if (run > longest) longest = run;
-      } else {
+      } else if (mark == _DayMark.missed) {
         run = 0;
       }
       d = d.add(const Duration(days: 1));
     }
     if (current > longest) longest = current;
 
-    return _StreakPair(current: current, longest: longest);
+    return _StreakPair(current: current, longest: longest, waited: waited);
   }
 
   // ── Previous-period rate ─────────────────────────────────────────────────
@@ -1342,6 +1323,7 @@ class EnhancedStatsService {
     int rolloverHour,
     DateTime today,
     PeriodCompletionsLookup lookup,
+    ExcusedDays excused,
   ) async {
     final duration = current.endExclusive.difference(current.start);
     final prevEnd = current.start;
@@ -1359,7 +1341,14 @@ class EnhancedStatsService {
         rolloverHour,
         today,
       );
-      expected += _expectedInPeriod(amal, prev, rolloverHour, today);
+      expected += _expectedInPeriod(
+        amal,
+        prev,
+        rolloverHour,
+        today,
+        excused,
+        doneLookup(amal, rows),
+      );
     }
     if (expected == 0) return null;
     return completed / expected;
@@ -1403,9 +1392,16 @@ class EnhancedStatsService {
   int _dayKey(DateTime d) => d.year * 10000 + d.month * 100 + d.day;
 }
 
+enum _DayMark { done, skipped, missed }
+
 @immutable
 class _StreakPair {
-  const _StreakPair({required this.current, required this.longest});
+  const _StreakPair({
+    required this.current,
+    required this.longest,
+    this.waited = 0,
+  });
   final int current;
   final int longest;
+  final int waited;
 }

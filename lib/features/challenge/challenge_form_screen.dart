@@ -17,6 +17,7 @@ import '../../domain/utils/localized_number.dart';
 import '../../l10n/app_localizations.dart';
 import '../create_edit/widgets/category_picker.dart';
 import '../create_edit/widgets/emoji_picker.dart';
+import '../excused/pauses_when_excused_row.dart';
 import '../library/amal_library.dart';
 import '../library/library_widgets.dart';
 import 'challenge_library.dart';
@@ -78,6 +79,10 @@ class _ChallengeFormScreenState extends ConsumerState<ChallengeFormScreen> {
   LibraryChallenge? _picked;
   bool _prefilled = false;
   ChallengeRow? _existing;
+
+  /// Null until the user changes it: an existing challenge keeps its
+  /// reasons, a new one takes the suggestions for its title and category.
+  Set<int>? _pauseReasonIds;
   bool _loaded = false;
 
   static const _dayCounts = [7, 10, 30, 40, 90];
@@ -369,8 +374,23 @@ class _ChallengeFormScreenState extends ConsumerState<ChallengeFormScreen> {
     }
   }
 
+  Set<int>? _pauseReasons({required bool forSave}) {
+    final data = ref.read(excuseDataProvider).value;
+    if (data == null) return null;
+    if (_pauseReasonIds != null) return _pauseReasonIds;
+    if (forSave && _existing != null) return null;
+    return initialPauseReasons(
+      data,
+      challenge: true,
+      existingId: _existing?.id,
+      title: _titleToStore,
+      category: _category,
+    );
+  }
+
   Future<void> _write(AppLocalizations l) async {
     final repo = ref.read(challengeRepositoryProvider);
+    final pauseReasonIds = _pauseReasons(forSave: true);
     final title = _titleToStore;
     final target = _target;
     final unit = _unitToStore;
@@ -403,6 +423,7 @@ class _ChallengeFormScreenState extends ConsumerState<ChallengeFormScreen> {
           endExclusive: Value(endExclusive),
         ),
         notificationTitle: localizedChallengeTitle(title, l),
+        pauseReasonIds: pauseReasonIds,
       );
     } else {
       await repo.create(
@@ -417,6 +438,7 @@ class _ChallengeFormScreenState extends ConsumerState<ChallengeFormScreen> {
         reminderTime: reminder,
         startDate: startDate,
         endExclusive: endExclusive,
+        pauseReasonIds: pauseReasonIds,
       );
       FirebaseAnalytics.instance.logEvent(
         name: 'challenge_created',
@@ -894,7 +916,15 @@ class _ChallengeFormScreenState extends ConsumerState<ChallengeFormScreen> {
                   ),
                   ChallengeFormGroup(
                     title: l.challengeGroupReminders,
-                    children: [_reminderRow(l)],
+                    children: [
+                      _reminderRow(l),
+                      if (ref.watch(excuseDataProvider).hasValue)
+                        PausesWhenExcusedRow(
+                          selected: _pauseReasons(forSave: false) ?? const {},
+                          onChanged: (ids) =>
+                              setState(() => _pauseReasonIds = ids),
+                        ),
+                    ],
                   ),
                   Text(
                     l.challengePreview.toUpperCase(),

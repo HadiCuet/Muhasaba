@@ -67,7 +67,10 @@ class _CategoryRow extends StatelessWidget {
         ? l.categoryOther
         : localizedCategoryName(category.name!, l);
 
-    final barColor = _rateColor(theme, rate);
+    // Nothing was expected (not due, or every day excused): not a miss.
+    final barColor = category.expected == 0
+        ? theme.colorScheme.onSurfaceVariant
+        : _rateColor(theme, rate);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

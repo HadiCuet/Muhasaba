@@ -2411,4 +2411,751 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get challengeOutOfDays => 'روزهای باقی‌مانده کافی نیست';
+
+  @override
+  String get excusedDays => 'روزهای عذر';
+
+  @override
+  String get excusedReasonPeriod => 'حیض';
+
+  @override
+  String get excusedReasonPostpartum => 'نفاس';
+
+  @override
+  String get excusedReasonIllness => 'بیماری';
+
+  @override
+  String get excusedReasonTravel => 'سفر';
+
+  @override
+  String get excusedReasonPregnancy => 'بارداری و شیردهی';
+
+  @override
+  String get excusedMenuStart => 'شروع روزهای عذر';
+
+  @override
+  String get excusedMenuEnd => 'پایان روزهای عذر';
+
+  @override
+  String get excusedMenuSettings => 'تنظیمات روزهای عذر';
+
+  @override
+  String excusedBannerTitle(String day) {
+    return 'روزهای عذر – روز $day';
+  }
+
+  @override
+  String excusedBannerSince(String date) {
+    return 'از $date';
+  }
+
+  @override
+  String get excusedBannerSinceToday => 'از امروز';
+
+  @override
+  String excusedPausedToday(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'امروز $countText عمل متوقف است',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedPrayersStayOn => 'نمازها ادامه دارد';
+
+  @override
+  String get excusedEnd => 'پایان';
+
+  @override
+  String get excusedPausedGroup => 'متوقف‌شده';
+
+  @override
+  String excusedCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText حساب‌شده',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedShowLess => 'نمایش کمتر';
+
+  @override
+  String get excusedRowHint =>
+      'در روزهای عذر متوقف است. اگر انجامش داده‌اید، «انجام دادم» را بزنید.';
+
+  @override
+  String get excusedDidIt => 'انجام دادم';
+
+  @override
+  String get excusedCountItToday => 'برای امروز حساب شود؟';
+
+  @override
+  String get excusedCountItDay => 'برای این روز حساب شود؟';
+
+  @override
+  String get excusedCountItBody =>
+      'مثل یک روز عادی به زنجیرهٔ شما اضافه می‌شود.';
+
+  @override
+  String get excusedCountIt => 'حساب شود';
+
+  @override
+  String get excusedNoLongerExcused => 'عذرتان تمام شده؟';
+
+  @override
+  String excusedCountedSnack(String amal) {
+    return '$amal برای امروز حساب شد.';
+  }
+
+  @override
+  String get excusedCountedTag => 'حساب‌شده';
+
+  @override
+  String get excusedUndo => 'واگرد';
+
+  @override
+  String get excusedTodayOnly =>
+      'عذر فقط برای امروز است. از فردا همه‌چیز طبق معمول است.';
+
+  @override
+  String get excusedDayLine => 'روز عذر';
+
+  @override
+  String get excusedStartTitle => 'شروع روزهای عذر';
+
+  @override
+  String get excusedHowItWorks => 'چگونه کار می‌کند؟';
+
+  @override
+  String get excusedReason => 'دلیل';
+
+  @override
+  String get excusedNewReason => 'دلیل جدید';
+
+  @override
+  String get excusedFirstDay => 'اولین روز عذر';
+
+  @override
+  String get excusedToday => 'امروز';
+
+  @override
+  String get excusedYesterday => 'دیروز';
+
+  @override
+  String get excusedPickDate => 'انتخاب تاریخ';
+
+  @override
+  String get excusedSuggestedSetup => 'تنظیم پیشنهادی';
+
+  @override
+  String get excusedSetupLastTime => 'تنظیم دفعهٔ قبل شما';
+
+  @override
+  String get excusedYourSetup => 'تنظیم شما';
+
+  @override
+  String excusedAmalsPause(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText عمل متوقف می‌شود',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChange => 'تغییر';
+
+  @override
+  String get excusedChoose => 'انتخاب';
+
+  @override
+  String get excusedNothingPausesYet => 'هنوز چیزی متوقف نمی‌شود';
+
+  @override
+  String get excusedChooseFirst =>
+      'اول انتخاب کنید برای این دلیل چه چیزی متوقف شود.';
+
+  @override
+  String get excusedSavedForNextTime => 'برای دفعهٔ بعد ذخیره شد.';
+
+  @override
+  String get excusedStart => 'شروع';
+
+  @override
+  String excusedOverlaps(String range) {
+    return 'با روزهای عذر $range هم‌پوشانی دارد.';
+  }
+
+  @override
+  String excusedStartedSnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText عمل متوقف شد. زنجیره‌هایتان منتظر می‌مانند.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedWhatPauses => 'چه چیزی متوقف شود';
+
+  @override
+  String get excusedDone => 'تمام';
+
+  @override
+  String get excusedCategoryHeader => 'دسته';
+
+  @override
+  String get excusedPauseHeader => 'توقف';
+
+  @override
+  String excusedStateAll(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'هر $countText متوقف می‌شوند',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedStateSome(num count, String countText, String totalText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText از $totalText متوقف می‌شود',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedStateNone => 'هیچ‌کدام متوقف نمی‌شود';
+
+  @override
+  String excusedStateOne(String amal) {
+    return '$amal متوقف می‌شود';
+  }
+
+  @override
+  String excusedAlwaysOn(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText همیشه برقرار',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChallenges => 'چالش‌ها';
+
+  @override
+  String get excusedLockedSnack =>
+      'نمازهای پنج‌گانه فقط در حیض و نفاس متوقف می‌شوند.';
+
+  @override
+  String get excusedNoteQuranPeriod =>
+      'علما دربارهٔ تلاوت قرآن در دوران حیض اختلاف نظر دارند. از مذهب خود پیروی کنید.';
+
+  @override
+  String get excusedNoteQuranPostpartum =>
+      'علما دربارهٔ تلاوت قرآن در دوران نفاس اختلاف نظر دارند. از مذهب خود پیروی کنید.';
+
+  @override
+  String get excusedNoteSalahIllness =>
+      'نمازهای پنج‌گانه برقرار می‌مانند. اگر نشسته یا خوابیده خوانده شوند، حساب می‌شوند.';
+
+  @override
+  String get excusedNoteSalahTravel =>
+      'نمازهای پنج‌گانه برقرار می‌مانند. اگر قصر خوانده شوند، حساب می‌شوند.';
+
+  @override
+  String get excusedNoteSunnahTravel =>
+      'بسیاری در سفر نمازهای نافله را ترک می‌کنند، جز سنت فجر و نماز وتر.';
+
+  @override
+  String get excusedNoteSalahPregnancy =>
+      'بارداری و شیردهی برای روزه عذر است، نه برای نماز.';
+
+  @override
+  String get excusedNoteSalahCustom =>
+      'فقط حیض و نفاس نمازهای پنج‌گانه را متوقف می‌کنند.';
+
+  @override
+  String get excusedNew => 'جدید';
+
+  @override
+  String excusedNowDay(String day) {
+    return 'اکنون در روزهای عذر – روز $day';
+  }
+
+  @override
+  String get excusedNotNow => 'اکنون در روزهای عذر نیستید';
+
+  @override
+  String get excusedNotNowBody =>
+      'وقتی روزهای عذرتان شروع شد، از همین‌جا یا از منوی بخش امروز شروعش کنید. اعمال زیر متوقف می‌شوند و هیچ‌چیز جامانده حساب نمی‌شود.';
+
+  @override
+  String excusedSince(String date) {
+    return 'از $date';
+  }
+
+  @override
+  String get excusedResetToSuggested => 'بازگشت به تنظیم پیشنهادی';
+
+  @override
+  String get excusedHide => 'پنهان کردن هنگام شروع';
+
+  @override
+  String get excusedShow => 'نمایش هنگام شروع';
+
+  @override
+  String get excusedRename => 'تغییر نام';
+
+  @override
+  String get excusedDeleteReason => 'حذف دلیل';
+
+  @override
+  String get excusedEndFirst => 'اول روزهای عذر را پایان دهید.';
+
+  @override
+  String get excusedHidden => 'پنهان';
+
+  @override
+  String get excusedHiddenLine =>
+      'هنگام شروع روزهای عذر نمایش داده نمی‌شود. برای نمایش دوباره از منو استفاده کنید.';
+
+  @override
+  String excusedPauseForReason(num count, String countText, String reason) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText عمل در $reason متوقف می‌شود',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedNothingForReason(String reason) {
+    return 'هنوز چیزی در $reason متوقف نمی‌شود';
+  }
+
+  @override
+  String get excusedSuggested => 'پیشنهادی';
+
+  @override
+  String get excusedResetSnack => 'به تنظیم پیشنهادی برگشت.';
+
+  @override
+  String get excusedSavedAsYouGo =>
+      'هر تغییر همان لحظه ذخیره می‌شود و دفعهٔ بعد به کار می‌رود.';
+
+  @override
+  String get excusedChoicesReplace =>
+      'انتخاب‌های شما جای پیشنهادهای ما را می‌گیرد.';
+
+  @override
+  String get excusedPast => 'روزهای عذر گذشته';
+
+  @override
+  String excusedPastSummary(num count, String countText, String range) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText مورد ثبت‌شده – آخرین: $range',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedNoneYet => 'هنوز موردی نیست';
+
+  @override
+  String get excusedFooter => 'اعلان‌ها هرگز به روزهای عذر اشاره نمی‌کنند.';
+
+  @override
+  String excusedAddedSnack(String name) {
+    return '«$name» اضافه شد. انتخاب کنید چه چیزی برای آن متوقف شود.';
+  }
+
+  @override
+  String excusedDeletedReasonSnack(String name) {
+    return '«$name» حذف شد.';
+  }
+
+  @override
+  String get excusedRenameReason => 'تغییر نام دلیل';
+
+  @override
+  String get excusedName => 'نام';
+
+  @override
+  String get excusedIcon => 'آیکون';
+
+  @override
+  String get excusedMore => 'بیشتر';
+
+  @override
+  String get excusedCreate => 'ساختن';
+
+  @override
+  String get excusedNameTaken => 'دلیلی با این نام از قبل دارید.';
+
+  @override
+  String get excusedChooseIcon => 'انتخاب آیکون';
+
+  @override
+  String get excusedIconsHealth => 'سلامت';
+
+  @override
+  String get excusedIconsTravel => 'سفر';
+
+  @override
+  String get excusedIconsFamily => 'خانواده و خانه';
+
+  @override
+  String get excusedIconsStudy => 'درس و کار';
+
+  @override
+  String get excusedIconsRest => 'استراحت و حال‌وهوا';
+
+  @override
+  String get excusedIconsWorship => 'عبادت';
+
+  @override
+  String get excusedIconsNature => 'طبیعت';
+
+  @override
+  String get excusedEndTitle => 'پایان روزهای عذر';
+
+  @override
+  String excusedEndSubtitle(String reason, String day, String date) {
+    return '$reason – روز $day – از $date';
+  }
+
+  @override
+  String get excusedWhenEnded => 'عذر چه زمانی تمام شد؟';
+
+  @override
+  String get excusedWhichToday => 'در کدام اعمال امروز عذر داشتید؟';
+
+  @override
+  String get excusedWhichYesterday => 'در کدام اعمال دیروز عذر داشتید؟';
+
+  @override
+  String excusedWhichOn(String date) {
+    return 'در $date در کدام اعمال عذر داشتید؟';
+  }
+
+  @override
+  String get excusedEndNote =>
+      'مذاهب دربارهٔ اینکه اگر عذر در میانهٔ روز تمام شود کدام نمازها واجب است، نظر یکسانی ندارند. از مذهب خود پیروی کنید.';
+
+  @override
+  String get excusedAllCountToday => 'امروز همه‌چیز طبق معمول حساب می‌شود.';
+
+  @override
+  String get excusedAllCountYesterday => 'دیروز همه‌چیز طبق معمول حساب می‌شود.';
+
+  @override
+  String excusedAllCountOn(String date) {
+    return 'در $date همه‌چیز طبق معمول حساب می‌شود.';
+  }
+
+  @override
+  String get excusedWontCount => 'جامانده حساب نمی‌شود:';
+
+  @override
+  String get excusedCountToday => 'امروز طبق معمول حساب می‌شود:';
+
+  @override
+  String get excusedCountYesterday => 'دیروز طبق معمول حساب می‌شود:';
+
+  @override
+  String excusedCountOn(String date) {
+    return 'در $date طبق معمول حساب می‌شود:';
+  }
+
+  @override
+  String get excusedNothingMissedToday => 'هیچ‌چیز امروز جامانده حساب نمی‌شود.';
+
+  @override
+  String get excusedNothingMissedYesterday =>
+      'هیچ‌چیز دیروز جامانده حساب نمی‌شود.';
+
+  @override
+  String excusedNothingMissedOn(String date) {
+    return 'هیچ‌چیز در $date جامانده حساب نمی‌شود.';
+  }
+
+  @override
+  String get excusedTodayNormal => 'امروز یک روز عادی حساب می‌شود.';
+
+  @override
+  String get excusedDaysAfterNormal =>
+      'روزهای بعد از آن طبق معمول حساب می‌شوند.';
+
+  @override
+  String get excusedListSeparator => '، ';
+
+  @override
+  String excusedListAnd(String items, String last) {
+    return '$items و $last';
+  }
+
+  @override
+  String excusedRamadanOffer(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$countText روز عذر از هدفش کم شد. می‌توانید آن‌ها را به روزه‌های قضایتان اضافه کنید.',
+      one:
+          '$countText روز عذر از هدفش کم شد. می‌توانید آن را به روزه‌های قضایتان اضافه کنید.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedRamadanAdd(String countText, String title) {
+    return 'افزودن $countText به «$title»';
+  }
+
+  @override
+  String excusedRamadanAdded(String title) {
+    return 'به «$title» اضافه شد';
+  }
+
+  @override
+  String get excusedEndedSnack =>
+      'روزهای عذر تمام شد. امروز همه‌چیز طبق معمول حساب می‌شود.';
+
+  @override
+  String excusedEndedOneSnack(String amal) {
+    return 'روزهای عذر تمام شد. $amal امروز همچنان متوقف می‌ماند.';
+  }
+
+  @override
+  String excusedEndedManySnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'روزهای عذر تمام شد. $countText عمل امروز همچنان متوقف می‌ماند.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedEndedEarlierSnack =>
+      'روزهای عذر تمام شد. امروز طبق معمول حساب می‌شود.';
+
+  @override
+  String get excusedPastEmpty => 'هنوز روز عذری ثبت نشده است.';
+
+  @override
+  String excusedRangeNow(String start) {
+    return '$start – اکنون';
+  }
+
+  @override
+  String excusedDayCount(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText روز',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedDaysSoFar(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تاکنون $countText روز',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedAddDays => 'افزودن روز';
+
+  @override
+  String get excusedEditTitle => 'ویرایش روزهای عذر';
+
+  @override
+  String get excusedAddTitle => 'افزودن روزهای عذر';
+
+  @override
+  String get excusedFirstDayLabel => 'روز اول';
+
+  @override
+  String get excusedLastDayLabel => 'روز آخر';
+
+  @override
+  String get excusedStillGoing => 'هنوز ادامه دارد';
+
+  @override
+  String get excusedEndNow => 'پایان دادن';
+
+  @override
+  String get excusedDelete => 'حذف';
+
+  @override
+  String get excusedDeletedSnack => 'حذف شد.';
+
+  @override
+  String get excusedSavedSnack => 'ذخیره شد.';
+
+  @override
+  String get excusedPreviousDay => 'روز قبل';
+
+  @override
+  String get excusedNextDay => 'روز بعد';
+
+  @override
+  String get excusedInfoTitle => 'روزهای عذر چگونه کار می‌کند';
+
+  @override
+  String get excusedInfoIntro =>
+      'وقتی در برخی عبادت‌ها عذر دارید، اعمالتان می‌توانند متوقف شوند. روزهای متوقف‌شده نه انجام‌شده حساب می‌شوند و نه جامانده، پس زنجیره‌هایتان منتظرتان می‌مانند.';
+
+  @override
+  String get excusedInfo1Title => 'چه زمانی از آن استفاده کنید';
+
+  @override
+  String get excusedInfo1Body =>
+      'وقتی در برخی عبادت‌ها عذر دارید: در دوران حیض، پس از زایمان، هنگام بیماری یا سفر، یا در دوران بارداری و شیردهی.';
+
+  @override
+  String get excusedInfo2Title => 'شروع';
+
+  @override
+  String get excusedInfo2Body =>
+      'در بخش امروز روی ⋮ و سپس «شروع روزهای عذر» بزنید، یا از تنظیمات › روزهای عذر شروع کنید. دلیل و اولین روز را انتخاب کنید: امروز، دیروز یا تاریخی قبل‌تر. هر بار فقط یک دلیل فعال است. اگر دو دلیل همزمان باشد، دلیلی را انتخاب کنید که موارد بیشتری را متوقف می‌کند.';
+
+  @override
+  String get excusedInfo3Title => 'در دوران عذر';
+
+  @override
+  String get excusedInfo3Body =>
+      'اعمال متوقف‌شده در گروه «متوقف‌شده» در پایین بخش امروز جمع می‌شوند و یادآوری‌هایشان قطع می‌شود. بقیهٔ چیزها طبق معمول کار می‌کند.';
+
+  @override
+  String get excusedInfo4Title => 'اگر عمل متوقف‌شده‌ای را انجام دادید';
+
+  @override
+  String get excusedInfo4Body =>
+      '«انجام دادم» و سپس «حساب شود» را بزنید. مثل یک روز عادی حساب می‌شود و زنجیره‌تان بلندتر می‌شود.';
+
+  @override
+  String get excusedInfo5Title => 'پایان';
+
+  @override
+  String get excusedInfo5Body =>
+      'روی «پایان» در بنر بخش امروز بزنید و انتخاب کنید عذر چه زمانی تمام شد. اگر در میانهٔ روز تمام شد، اعمالی را که آن روز هنوز در آن‌ها عذر داشتید علامت بزنید. بقیه طبق معمول حساب می‌شوند.';
+
+  @override
+  String get excusedInfo6Title => 'چه چیزی متوقف شود';
+
+  @override
+  String get excusedInfo6Body =>
+      'هر دلیل فهرست خودش را دارد که برای دفعهٔ بعد حفظ می‌شود. پیشنهاد ما: نماز و روزه برای حیض و نفاس، روزه و نماز جمعه برای بیماری و سفر، و روزه برای بارداری و شیردهی. هر فهرستی را می‌توانید در تنظیمات › روزهای عذر تغییر دهید. نمازهای پنج‌گانه فقط در حیض و نفاس متوقف می‌شوند. هر تغییری روی روزهای عذر گذشتهٔ شما هم اعمال می‌شود.';
+
+  @override
+  String get excusedInfo7Title => 'دلیل‌های خودتان';
+
+  @override
+  String get excusedInfo7Body =>
+      'از پایین فهرست دلیل‌ها، دلیلی با نام و آیکون دلخواه اضافه کنید. تا وقتی انتخاب نکنید، چیزی برای آن متوقف نمی‌شود. دلیل‌هایی را که لازم ندارید از ⋮ کنار هر دلیل پنهان کنید.';
+
+  @override
+  String get excusedInfo8Title => 'چالش‌ها';
+
+  @override
+  String get excusedInfo8Body =>
+      'چالش متوقف‌شده هم منتظر می‌ماند: به ازای هر روز عذر، مهلتش یک روز تمدید می‌شود. چالش‌هایی که به تاریخ مشخصی بسته‌اند، مثل رمضان، جابه‌جا نمی‌شوند؛ پس به‌جای آن هدفشان کوچک‌تر می‌شود. می‌توانید روزه‌های جاماندهٔ رمضان را به «گرفتن روزه‌های قضا» اضافه کنید.';
+
+  @override
+  String get excusedInfo9Title => 'روزهای عذر گذشته';
+
+  @override
+  String get excusedInfo9Body =>
+      'آن‌ها را در تنظیمات › روزهای عذر › روزهای عذر گذشته ببینید، اصلاح کنید یا اضافه کنید.';
+
+  @override
+  String get excusedInfo10Title => 'حریم خصوصی';
+
+  @override
+  String get excusedInfo10Body =>
+      'محاسبه هرگز روزهای عذر شما را به جایی نمی‌فرستد. اعلان‌ها هرگز به آن‌ها اشاره نمی‌کنند و بنر بخش امروز هرگز دلیلش را نمی‌گوید. این روزها هم مثل بقیهٔ داده‌های محاسبه در نسخه‌های پشتیبانی که تهیه می‌کنید و در پشتیبان خود گوشی‌تان ذخیره می‌شوند.';
+
+  @override
+  String get excusedInfo11Title => 'دربارهٔ احکام';
+
+  @override
+  String get excusedInfo11Body =>
+      'محاسبه حکم شرعی نمی‌دهد. علما در برخی مسائل اختلاف نظر دارند، مانند خواندن قرآن در دوران حیض، یا اینکه اگر عذر در میانهٔ روز تمام شود کدام نمازها واجب است. از مذهب خود پیروی کنید و از عالمی که به او اعتماد دارید بپرسید.';
+
+  @override
+  String excusedNotCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText روز عذر حساب نشد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedWaited(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText روز منتظر ماند',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedLegend => 'عذر';
+
+  @override
+  String get excusedChallengePill => 'متوقف – عذر';
+
+  @override
+  String excusedDaysAdded(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$countText روز بابت عذر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedCameOff(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText روز عذر از هدف کم شد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedTodayCounted => 'امروز حساب شد';
+
+  @override
+  String get excusedPausesWhen => 'توقف هنگام عذر';
+
+  @override
+  String get excusedNever => 'هرگز';
 }

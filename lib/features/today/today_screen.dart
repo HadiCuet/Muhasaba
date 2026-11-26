@@ -13,12 +13,16 @@ import '../../domain/services/today_builder.dart';
 import '../../domain/utils/localized_amal_title.dart';
 import '../../domain/utils/localized_category.dart';
 import '../../domain/utils/localized_number.dart';
+import '../excused/end_sheet.dart';
+import '../excused/start_sheet.dart';
 import '../library/amal_library_screen.dart';
 import '../stats/stats_providers.dart';
 import '../support/support_prompt.dart';
 import '../tutorial/tutorial_anchors.dart';
 import 'completion_actions.dart';
 import 'widgets/amal_row.dart';
+import 'widgets/excused_banner.dart';
+import 'widgets/paused_group.dart';
 import 'widgets/remove_sheet.dart';
 
 class TodayScreen extends ConsumerWidget {
@@ -32,6 +36,8 @@ class TodayScreen extends ConsumerWidget {
     final streaks = streaksAsync.value ?? const {};
     final settingsAsync = ref.watch(settingsProvider);
     final viewMode = settingsAsync.value?.todayViewMode ?? 'grouped';
+    final excused = ref.watch(excusedDaysProvider).value;
+    final ongoing = excused?.ongoing;
 
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toString();
@@ -68,6 +74,7 @@ class TodayScreen extends ConsumerWidget {
               );
             },
           ),
+          _ExcusedMenu(excused: ongoing != null),
         ],
       ),
       body: MaxWidthBody(
@@ -75,14 +82,60 @@ class TodayScreen extends ConsumerWidget {
           skipLoadingOnReload: true,
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (e, _) => Center(child: Text(l.errorGeneric(e.toString()))),
-          data: (rows) {
-            if (rows.isEmpty) {
+          data: (all) {
+            final rows = [
+              for (final r in all)
+                if (!r.paused) r,
+            ];
+            final paused = [
+              for (final r in all)
+                if (r.paused) r,
+            ];
+            final header = ongoing == null
+                ? null
+                : Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: ExcusedBanner(
+                      span: ongoing,
+                      reason: excused!.reason(ongoing.reasonId),
+                      today: date,
+                      pausedToday: paused.where((r) => !r.isCounted).length,
+                      onEnd: () => showEndSheet(context),
+                    ),
+                  );
+            final footer = paused.isEmpty
+                ? null
+                : PausedGroup(
+                    rows: paused,
+                    todayOnly: ongoing == null,
+                    rowBuilder: (row) => _pausedTile(
+                      context,
+                      ref,
+                      row,
+                      date,
+                      streaks,
+                      endable: ongoing != null,
+                    ),
+                  );
+            if (all.isEmpty && header == null) {
               return const _EmptyState();
             }
             if (viewMode == 'grouped') {
-              return _GroupedView(rows: rows, date: date, streaks: streaks);
+              return _GroupedView(
+                rows: rows,
+                date: date,
+                streaks: streaks,
+                header: header,
+                footer: footer,
+              );
             }
-            return _FlatView(rows: rows, date: date, streaks: streaks);
+            return _FlatView(
+              rows: rows,
+              date: date,
+              streaks: streaks,
+              header: header,
+              footer: footer,
+            );
           },
         ),
       ),
@@ -113,11 +166,15 @@ class _FlatView extends ConsumerStatefulWidget {
     required this.rows,
     required this.date,
     required this.streaks,
+    this.header,
+    this.footer,
   });
 
   final List<TodayRow> rows;
   final DateTime date;
   final Map<int, int> streaks;
+  final Widget? header;
+  final Widget? footer;
 
   @override
   ConsumerState<_FlatView> createState() => _FlatViewState();
@@ -147,6 +204,8 @@ class _FlatViewState extends ConsumerState<_FlatView> {
     final anchors = _tutorialAnchorIds(_rows);
     return ReorderableListView.builder(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 80),
+      header: widget.header,
+      footer: widget.footer,
       itemCount: _rows.length,
       proxyDecorator: reorderProxyDecorator,
       onReorder: _reorder,
@@ -183,10 +242,7 @@ class _FlatViewState extends ConsumerState<_FlatView> {
       _rows.insert(newIndex, item);
     });
 
-    final idToSortOrder = <int, int>{
-      for (var i = 0; i < _rows.length; i++) _rows[i].amal.id: i,
-    };
-    ref.read(amalRepositoryProvider).reorder(idToSortOrder);
+    _saveOrder(ref, _rows);
 
     FirebaseAnalytics.instance.logEvent(
       name: 'amal_reordered',
@@ -204,11 +260,15 @@ class _GroupedView extends ConsumerStatefulWidget {
     required this.rows,
     required this.date,
     required this.streaks,
+    this.header,
+    this.footer,
   });
 
   final List<TodayRow> rows;
   final DateTime date;
   final Map<int, int> streaks;
+  final Widget? header;
+  final Widget? footer;
 
   @override
   ConsumerState<_GroupedView> createState() => _GroupedViewState();
@@ -240,6 +300,13 @@ class _GroupedViewState extends ConsumerState<_GroupedView> {
 
     final slivers = <Widget>[
       const SliverToBoxAdapter(child: SizedBox(height: 8)),
+      if (widget.header != null)
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: widget.header,
+          ),
+        ),
     ];
     final anchors = _tutorialAnchorIds([for (final g in groups) ...g.rows]);
     for (var gi = 0; gi < groups.length; gi++) {
@@ -289,6 +356,16 @@ class _GroupedViewState extends ConsumerState<_GroupedView> {
         ),
       );
     }
+    if (widget.footer != null) {
+      slivers.add(
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: widget.footer,
+          ),
+        ),
+      );
+    }
     slivers.add(const SliverToBoxAdapter(child: SizedBox(height: 80)));
 
     return CustomScrollView(slivers: slivers);
@@ -313,10 +390,7 @@ class _GroupedViewState extends ConsumerState<_GroupedView> {
     }
     setState(() => _rows = ordered);
 
-    final idToSortOrder = <int, int>{
-      for (var i = 0; i < ordered.length; i++) ordered[i].amal.id: i,
-    };
-    ref.read(amalRepositoryProvider).reorder(idToSortOrder);
+    _saveOrder(ref, ordered);
 
     FirebaseAnalytics.instance.logEvent(
       name: 'amal_reordered',
@@ -357,6 +431,118 @@ class _GroupHeader extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Writes [visible]'s new order into the places those rows held among all
+/// tracked amals, so amals not on screen (paused, or not due today) keep
+/// theirs.
+Future<void> _saveOrder(WidgetRef ref, List<TodayRow> visible) async {
+  final repo = ref.read(amalRepositoryProvider);
+  final all = await repo.getActive();
+  final onScreen = {for (final r in visible) r.amal.id};
+  final next = visible.map((r) => r.amal.id).iterator;
+  final ids = [
+    for (final a in all)
+      if (onScreen.contains(a.id) && next.moveNext()) next.current else a.id,
+  ];
+  await repo.reorder({for (var i = 0; i < ids.length; i++) ids[i]: i});
+}
+
+// ---------------------------------------------------------------------------
+// Excused days
+// ---------------------------------------------------------------------------
+
+Widget _pausedTile(
+  BuildContext context,
+  WidgetRef ref,
+  TodayRow row,
+  DateTime date,
+  Map<int, int> streaks, {
+  required bool endable,
+}) {
+  return AmalRowTile(
+    row: row,
+    streak: streaks[row.amal.id],
+    onProgressChanged: (progress) =>
+        _setProgress(context, ref, row, date, progress),
+    onRemove: () => _openRemoveSheet(context, row, date),
+    onEdit: () => context.push('/amal/${row.amal.id}'),
+    onNoteChanged: (note) => _setNote(ref, row, date, note),
+    onChoiceChanged: (itemId) => setChoice(ref, row, date, itemId),
+    onCount: (itemId) => _count(context, row, date, itemId),
+    onEndExcused: endable
+        ? () => showEndSheet(context, countingAmal: row.amal)
+        : null,
+  );
+}
+
+Future<void> _count(
+  BuildContext context,
+  TodayRow row,
+  DateTime date,
+  int? itemId,
+) async {
+  final container = ProviderScope.containerOf(context, listen: false);
+  final messenger = ScaffoldMessenger.of(context);
+  final l = AppLocalizations.of(context);
+  await countPausedAmal(container, row, date, itemId: itemId);
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(
+          l.excusedCountedSnack(localizedAmalTitle(row.amal.title, l)),
+        ),
+        persist: false,
+        action: SnackBarAction(
+          label: l.excusedUndo,
+          onPressed: () => uncountPausedAmal(container, row, date),
+        ),
+      ),
+    );
+}
+
+class _ExcusedMenu extends StatelessWidget {
+  const _ExcusedMenu({required this.excused});
+
+  final bool excused;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return PopupMenuButton<int>(
+      icon: const Icon(Icons.more_vert_rounded),
+      onSelected: (v) {
+        if (v == 1) {
+          context.pushNamed('excused');
+        } else if (excused) {
+          showEndSheet(context);
+        } else {
+          showStartSheet(context);
+        }
+      },
+      itemBuilder: (context) => [
+        PopupMenuItem(
+          value: 0,
+          child: ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(
+              excused ? Icons.play_arrow_rounded : Icons.pause_rounded,
+            ),
+            title: Text(excused ? l.excusedMenuEnd : l.excusedMenuStart),
+          ),
+        ),
+        PopupMenuItem(
+          value: 1,
+          child: ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.settings_outlined),
+            title: Text(l.excusedMenuSettings),
+          ),
+        ),
+      ],
     );
   }
 }

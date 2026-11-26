@@ -2411,4 +2411,755 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get challengeOutOfDays => 'Kalan gün yetmiyor';
+
+  @override
+  String get excusedDays => 'Mazeretli günler';
+
+  @override
+  String get excusedReasonPeriod => 'Âdet hâli';
+
+  @override
+  String get excusedReasonPostpartum => 'Lohusalık';
+
+  @override
+  String get excusedReasonIllness => 'Hastalık';
+
+  @override
+  String get excusedReasonTravel => 'Seferîlik';
+
+  @override
+  String get excusedReasonPregnancy => 'Hamilelik ve emzirme';
+
+  @override
+  String get excusedMenuStart => 'Mazeretli günleri başlat';
+
+  @override
+  String get excusedMenuEnd => 'Mazeretli günleri bitir';
+
+  @override
+  String get excusedMenuSettings => 'Mazeretli günler ayarları';
+
+  @override
+  String excusedBannerTitle(String day) {
+    return 'Mazeretli günler · $day. gün';
+  }
+
+  @override
+  String excusedBannerSince(String date) {
+    return '$date tarihinden beri';
+  }
+
+  @override
+  String get excusedBannerSinceToday => 'Bugünden beri';
+
+  @override
+  String excusedPausedToday(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amel duraklatıldı',
+    );
+    return 'bugün $_temp0';
+  }
+
+  @override
+  String get excusedPrayersStayOn => 'namazlar devam eder';
+
+  @override
+  String get excusedEnd => 'Bitir';
+
+  @override
+  String get excusedPausedGroup => 'Duraklatılanlar';
+
+  @override
+  String excusedCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText tanesi sayıldı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedShowLess => 'Daha az göster';
+
+  @override
+  String get excusedRowHint =>
+      'Mazeretli günlerinizde duraklatılır. Yaptıysanız “Yaptım” düğmesine dokunun.';
+
+  @override
+  String get excusedDidIt => 'Yaptım';
+
+  @override
+  String get excusedCountItToday => 'Bugün için sayılsın mı?';
+
+  @override
+  String get excusedCountItDay => 'Bu tarih için sayılsın mı?';
+
+  @override
+  String get excusedCountItBody => 'Normal bir gündeki gibi serinize eklenir.';
+
+  @override
+  String get excusedCountIt => 'Sayılsın';
+
+  @override
+  String get excusedNoLongerExcused => 'Mazeretiniz bitti mi?';
+
+  @override
+  String excusedCountedSnack(String amal) {
+    return '$amal bugün için sayıldı.';
+  }
+
+  @override
+  String get excusedCountedTag => 'Sayıldı';
+
+  @override
+  String get excusedUndo => 'Geri al';
+
+  @override
+  String get excusedTodayOnly =>
+      'Yalnızca bugün için mazeretli. Yarın her şey normale döner.';
+
+  @override
+  String get excusedDayLine => 'Mazeretli gün';
+
+  @override
+  String get excusedStartTitle => 'Mazeretli günleri başlat';
+
+  @override
+  String get excusedHowItWorks => 'Nasıl çalışır';
+
+  @override
+  String get excusedReason => 'Mazeret';
+
+  @override
+  String get excusedNewReason => 'Yeni mazeret';
+
+  @override
+  String get excusedFirstDay => 'İlk mazeretli gün';
+
+  @override
+  String get excusedToday => 'Bugün';
+
+  @override
+  String get excusedYesterday => 'Dün';
+
+  @override
+  String get excusedPickDate => 'Tarih seç';
+
+  @override
+  String get excusedSuggestedSetup => 'Önerilen ayar';
+
+  @override
+  String get excusedSetupLastTime => 'Geçen seferki ayarınız';
+
+  @override
+  String get excusedYourSetup => 'Kendi ayarınız';
+
+  @override
+  String excusedAmalsPause(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amel duraklatılır',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChange => 'Değiştir';
+
+  @override
+  String get excusedChoose => 'Seç';
+
+  @override
+  String get excusedNothingPausesYet => 'Henüz hiçbir şey duraklatılmıyor';
+
+  @override
+  String get excusedChooseFirst =>
+      'Önce bu mazeret için neyin duraklatılacağını seçin.';
+
+  @override
+  String get excusedSavedForNextTime => 'Bir dahaki sefer için kaydedildi.';
+
+  @override
+  String get excusedStart => 'Başlat';
+
+  @override
+  String excusedOverlaps(String range) {
+    return '$range tarihlerindeki mazeretli günlerle çakışıyor.';
+  }
+
+  @override
+  String excusedStartedSnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amel duraklatıldı. Serileriniz sizi bekleyecek.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedWhatPauses => 'Neler duraklatılır';
+
+  @override
+  String get excusedDone => 'Bitti';
+
+  @override
+  String get excusedCategoryHeader => 'Kategori';
+
+  @override
+  String get excusedPauseHeader => 'Duraklat';
+
+  @override
+  String excusedStateAll(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amelin tümü duraklatılır',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedStateSome(num count, String countText, String totalText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$totalText amelden $countText tanesi duraklatılır',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedStateNone => 'Hiçbiri duraklatılmaz';
+
+  @override
+  String excusedStateOne(String amal) {
+    return '$amal duraklatılır';
+  }
+
+  @override
+  String excusedAlwaysOn(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText tanesi her zaman açık',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChallenges => 'Hedefler';
+
+  @override
+  String get excusedLockedSnack =>
+      'Beş vakit namaz yalnızca Âdet hâli ve Lohusalık için duraklatılır.';
+
+  @override
+  String get excusedNoteQuranPeriod =>
+      'Âlimler, âdet hâlinde Kur\'an okuma konusunda farklı görüşlere sahiptir. Kendi mezhebinize uyun.';
+
+  @override
+  String get excusedNoteQuranPostpartum =>
+      'Âlimler, lohusalık döneminde Kur\'an okuma konusunda farklı görüşlere sahiptir. Kendi mezhebinize uyun.';
+
+  @override
+  String get excusedNoteSalahIllness =>
+      'Beş vakit namaz devam eder. Oturarak ya da yatarak kıldığınız namazlar da sayılır.';
+
+  @override
+  String get excusedNoteSalahTravel =>
+      'Beş vakit namaz devam eder. Kısaltarak kıldığınız namazlar da sayılır.';
+
+  @override
+  String get excusedNoteSunnahTravel =>
+      'Yolculukta birçok kişi, sabah namazının sünneti ve vitir dışındaki nafile namazları kılmaz.';
+
+  @override
+  String get excusedNoteSalahPregnancy =>
+      'Hamilelik ve emzirme oruç için mazerettir, namaz için değil.';
+
+  @override
+  String get excusedNoteSalahCustom =>
+      'Beş vakit namazı yalnızca Âdet hâli ve Lohusalık duraklatır.';
+
+  @override
+  String get excusedNew => 'YENİ';
+
+  @override
+  String excusedNowDay(String day) {
+    return 'Şu an mazeretlisiniz · $day. gün';
+  }
+
+  @override
+  String get excusedNotNow => 'Şu an mazeretli değilsiniz';
+
+  @override
+  String get excusedNotNowBody =>
+      'Mazeretli günleriniz başladığında buradan ya da Bugün ekranındaki menüden başlatın. Aşağıdaki ameller duraklatılır ve hiçbir şey kaçırılmış sayılmaz.';
+
+  @override
+  String excusedSince(String date) {
+    return '$date tarihinden beri';
+  }
+
+  @override
+  String get excusedResetToSuggested => 'Önerilene sıfırla';
+
+  @override
+  String get excusedHide => 'Başlatırken gizle';
+
+  @override
+  String get excusedShow => 'Başlatırken göster';
+
+  @override
+  String get excusedRename => 'Yeniden adlandır';
+
+  @override
+  String get excusedDeleteReason => 'Mazereti sil';
+
+  @override
+  String get excusedEndFirst => 'Önce mazeretli günleri bitirin.';
+
+  @override
+  String get excusedHidden => 'Gizli';
+
+  @override
+  String get excusedHiddenLine =>
+      'Başlatırken gösterilmez. Yeniden göstermek için menüyü kullanın.';
+
+  @override
+  String excusedPauseForReason(num count, String countText, String reason) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$reason için $countText amel duraklatılır',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedNothingForReason(String reason) {
+    return '$reason için henüz hiçbir şey duraklatılmıyor';
+  }
+
+  @override
+  String get excusedSuggested => 'Önerilen';
+
+  @override
+  String get excusedResetSnack => 'Önerilen ayara dönüldü.';
+
+  @override
+  String get excusedSavedAsYouGo =>
+      'Değişiklikler anında kaydedilir ve bir dahaki sefere kullanılır.';
+
+  @override
+  String get excusedChoicesReplace =>
+      'Seçimleriniz önerilerimizin yerini alır.';
+
+  @override
+  String get excusedPast => 'Geçmiş mazeretli günler';
+
+  @override
+  String excusedPastSummary(num count, String countText, String range) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText kayıt · en son $range',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedNoneYet => 'Henüz yok';
+
+  @override
+  String get excusedFooter =>
+      'Bildirimlerde mazeretli günlerden asla bahsedilmez.';
+
+  @override
+  String excusedAddedSnack(String name) {
+    return '“$name” eklendi. Bu mazeret için neyin duraklatılacağını seçin.';
+  }
+
+  @override
+  String excusedDeletedReasonSnack(String name) {
+    return '“$name” silindi.';
+  }
+
+  @override
+  String get excusedRenameReason => 'Mazereti yeniden adlandır';
+
+  @override
+  String get excusedName => 'Ad';
+
+  @override
+  String get excusedIcon => 'Simge';
+
+  @override
+  String get excusedMore => 'Daha fazla';
+
+  @override
+  String get excusedCreate => 'Oluştur';
+
+  @override
+  String get excusedNameTaken => 'Bu adda bir mazeretiniz zaten var.';
+
+  @override
+  String get excusedChooseIcon => 'Simge seç';
+
+  @override
+  String get excusedIconsHealth => 'Sağlık';
+
+  @override
+  String get excusedIconsTravel => 'Seyahat';
+
+  @override
+  String get excusedIconsFamily => 'Aile ve ev';
+
+  @override
+  String get excusedIconsStudy => 'Eğitim ve iş';
+
+  @override
+  String get excusedIconsRest => 'Dinlenme ve ruh hâli';
+
+  @override
+  String get excusedIconsWorship => 'İbadet';
+
+  @override
+  String get excusedIconsNature => 'Doğa';
+
+  @override
+  String get excusedEndTitle => 'Mazeretli günleri bitir';
+
+  @override
+  String excusedEndSubtitle(String reason, String day, String date) {
+    return '$reason · $day. gün · $date tarihinden beri';
+  }
+
+  @override
+  String get excusedWhenEnded => 'Ne zaman bitti?';
+
+  @override
+  String get excusedWhichToday =>
+      'Bugünkü amellerden hangileri için mazeretliydiniz?';
+
+  @override
+  String get excusedWhichYesterday =>
+      'Dünkü amellerden hangileri için mazeretliydiniz?';
+
+  @override
+  String excusedWhichOn(String date) {
+    return '$date tarihinde hangi ameller için mazeretliydiniz?';
+  }
+
+  @override
+  String get excusedEndNote =>
+      'Mazeret gün içinde sona erdiğinde hangi namazların kılınması gerektiği konusunda mezhepler farklı görüştedir. Kendi mezhebinize uyun.';
+
+  @override
+  String get excusedAllCountToday => 'Bugün her şey her zamanki gibi sayılır.';
+
+  @override
+  String get excusedAllCountYesterday =>
+      'Dün için her şey her zamanki gibi sayılır.';
+
+  @override
+  String excusedAllCountOn(String date) {
+    return '$date tarihinde her şey her zamanki gibi sayılır.';
+  }
+
+  @override
+  String get excusedWontCount => 'Kaçırılmış sayılmaz:';
+
+  @override
+  String get excusedCountToday => 'Bugün her zamanki gibi sayılır:';
+
+  @override
+  String get excusedCountYesterday => 'Dün için her zamanki gibi sayılır:';
+
+  @override
+  String excusedCountOn(String date) {
+    return '$date tarihinde her zamanki gibi sayılır:';
+  }
+
+  @override
+  String get excusedNothingMissedToday =>
+      'Bugün hiçbir şey kaçırılmış sayılmaz.';
+
+  @override
+  String get excusedNothingMissedYesterday =>
+      'Dün için hiçbir şey kaçırılmış sayılmaz.';
+
+  @override
+  String excusedNothingMissedOn(String date) {
+    return '$date tarihinde hiçbir şey kaçırılmış sayılmaz.';
+  }
+
+  @override
+  String get excusedTodayNormal => 'Bugün normal bir gün olarak sayılır.';
+
+  @override
+  String get excusedDaysAfterNormal =>
+      'Sonraki günler her zamanki gibi sayılır.';
+
+  @override
+  String get excusedListSeparator => ', ';
+
+  @override
+  String excusedListAnd(String items, String last) {
+    return '$items ve $last';
+  }
+
+  @override
+  String excusedRamadanOffer(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$countText mazeretli gün hedef sayısından düşüldü. Bunları kaza oruçlarınıza ekleyebilirsiniz.',
+      one:
+          '$countText mazeretli gün hedef sayısından düşüldü. Bunu kaza oruçlarınıza ekleyebilirsiniz.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedRamadanAdd(String countText, String title) {
+    return '“$title” hedefine $countText gün ekle';
+  }
+
+  @override
+  String excusedRamadanAdded(String title) {
+    return '“$title” hedefine eklendi';
+  }
+
+  @override
+  String get excusedEndedSnack =>
+      'Mazeretli günler bitti. Bugün her şey her zamanki gibi sayılır.';
+
+  @override
+  String excusedEndedOneSnack(String amal) {
+    return 'Mazeretli günler bitti. $amal bugünlük duraklatılmış kalacak.';
+  }
+
+  @override
+  String excusedEndedManySnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amel bugünlük duraklatılmış kalacak.',
+    );
+    return 'Mazeretli günler bitti. $_temp0';
+  }
+
+  @override
+  String get excusedEndedEarlierSnack =>
+      'Mazeretli günler bitti. Bugün her zamanki gibi sayılır.';
+
+  @override
+  String get excusedPastEmpty => 'Henüz mazeretli gün yok.';
+
+  @override
+  String excusedRangeNow(String start) {
+    return '$start – halen';
+  }
+
+  @override
+  String excusedDayCount(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedDaysSoFar(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText gündür sürüyor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedAddDays => 'Gün ekle';
+
+  @override
+  String get excusedEditTitle => 'Mazeretli günleri düzenle';
+
+  @override
+  String get excusedAddTitle => 'Mazeretli gün ekle';
+
+  @override
+  String get excusedFirstDayLabel => 'İlk gün';
+
+  @override
+  String get excusedLastDayLabel => 'Son gün';
+
+  @override
+  String get excusedStillGoing => 'Devam ediyor';
+
+  @override
+  String get excusedEndNow => 'Şimdi bitir';
+
+  @override
+  String get excusedDelete => 'Sil';
+
+  @override
+  String get excusedDeletedSnack => 'Silindi.';
+
+  @override
+  String get excusedSavedSnack => 'Kaydedildi.';
+
+  @override
+  String get excusedPreviousDay => 'Önceki gün';
+
+  @override
+  String get excusedNextDay => 'Sonraki gün';
+
+  @override
+  String get excusedInfoTitle => 'Mazeretli günler nasıl çalışır';
+
+  @override
+  String get excusedInfoIntro =>
+      'Bazı ibadetlerden mazeretli olduğunuzda amelleriniz duraklatılabilir. Duraklatılan günler ne yapılmış ne de kaçırılmış sayılır; böylece serileriniz sizi bekler.';
+
+  @override
+  String get excusedInfo1Title => 'Ne zaman kullanılır';
+
+  @override
+  String get excusedInfo1Body =>
+      'Bazı ibadetlerden mazeretli olduğunuz zamanlar için: âdet hâlinde, lohusalık döneminde, hastayken ya da yolculuktayken, hamilelik veya emzirme döneminde.';
+
+  @override
+  String get excusedInfo2Title => 'Başlatma';
+
+  @override
+  String get excusedInfo2Body =>
+      'Bugün ekranında ⋮ simgesine, ardından Mazeretli günleri başlat seçeneğine dokunun ya da Ayarlar › Mazeretli günler bölümünden başlatın. Mazereti ve ilk günü seçin: bugün, dün ya da daha önceki bir tarih. Aynı anda yalnızca bir mazeret etkin olabilir. İki mazeret birden varsa daha çok şeyi duraklatanı seçin.';
+
+  @override
+  String get excusedInfo3Title => 'Mazeretliyken';
+
+  @override
+  String get excusedInfo3Body =>
+      'Duraklatılan ameller, Bugün ekranının en altındaki tek bir Duraklatılanlar grubunda toplanır ve hatırlatıcıları durur. Diğer her şey her zamanki gibi çalışır.';
+
+  @override
+  String get excusedInfo4Title => 'Duraklatılan bir ameli yaparsanız';
+
+  @override
+  String get excusedInfo4Body =>
+      'Yaptım düğmesine, ardından Sayılsın düğmesine dokunun. Normal bir gün gibi sayılır ve seriniz uzar.';
+
+  @override
+  String get excusedInfo5Title => 'Bitirme';
+
+  @override
+  String get excusedInfo5Body =>
+      'Bugün ekranındaki şeritte Bitir düğmesine dokunun ve ne zaman bittiğini seçin. Gün içinde bittiyse, o gün hâlâ mazeretli olduğunuz amelleri işaretleyin. Geri kalanlar her zamanki gibi sayılır.';
+
+  @override
+  String get excusedInfo6Title => 'Neler duraklatılır';
+
+  @override
+  String get excusedInfo6Body =>
+      'Her mazeretin, bir dahaki sefer için saklanan kendi listesi vardır. Âdet hâli ve Lohusalık için namazları ve oruçları, Hastalık ve Seferîlik için orucu ve Cuma namazını, Hamilelik ve emzirme için orucu öneririz. Herhangi bir listeyi Ayarlar › Mazeretli günler bölümünden değiştirebilirsiniz. Beş vakit namaz yalnızca Âdet hâli ve Lohusalık için duraklatılır. Yaptığınız değişiklik geçmiş mazeretli günlerinize de uygulanır.';
+
+  @override
+  String get excusedInfo7Title => 'Kendi mazeretleriniz';
+
+  @override
+  String get excusedInfo7Body =>
+      'Mazeret listesinin en altından, kendi belirlediğiniz ad ve simgeyle yeni bir mazeret ekleyin. Siz seçene kadar onun için hiçbir şey duraklatılmaz. İhtiyacınız olmayan mazeretleri yanlarındaki ⋮ simgesinden gizleyin.';
+
+  @override
+  String get excusedInfo8Title => 'Hedefler';
+
+  @override
+  String get excusedInfo8Body =>
+      'Duraklatılan bir hedef de bekler: her mazeretli gün için bitiş tarihi bir gün ertelenir. Ramazan gibi belirli tarihlere bağlı hedefler kaydırılamaz; bunun yerine hedef sayıları küçülür. Tutamadığınız Ramazan oruçlarını “Kaza oruçlarını tutmak” hedefine ekleyebilirsiniz.';
+
+  @override
+  String get excusedInfo9Title => 'Geçmiş mazeretli günler';
+
+  @override
+  String get excusedInfo9Body =>
+      'Bunları Ayarlar › Mazeretli günler › Geçmiş mazeretli günler bölümünde görebilir, düzeltebilir veya yenilerini ekleyebilirsiniz.';
+
+  @override
+  String get excusedInfo10Title => 'Gizlilik';
+
+  @override
+  String get excusedInfo10Body =>
+      'Muhasebe mazeretli günlerinizi hiçbir yere göndermez. Bildirimlerde bunlardan asla bahsedilmez; Bugün ekranındaki şerit de nedenini asla belirtmez. Muhasebe\'deki diğer verileriniz gibi bunlar da oluşturduğunuz yedeklere ve telefonunuzun kendi yedeğine dahildir.';
+
+  @override
+  String get excusedInfo11Title => 'Dinî hükümler hakkında';
+
+  @override
+  String get excusedInfo11Body =>
+      'Muhasebe dinî hüküm vermez. Âdet hâlinde Kur\'an okumak ya da mazeret gün içinde sona erdiğinde hangi namazların kılınması gerektiği gibi bazı konularda âlimler farklı görüşlere sahiptir. Kendi mezhebinize uyun ve güvendiğiniz bir âlime danışın.';
+
+  @override
+  String excusedNotCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText mazeretli gün hesaba katılmadı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedWaited(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText gün bekledi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedLegend => 'Mazeretli';
+
+  @override
+  String get excusedChallengePill => 'Duraklatıldı · mazeretli';
+
+  @override
+  String excusedDaysAdded(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$countText gün',
+    );
+    return 'Mazeretli günler için $_temp0';
+  }
+
+  @override
+  String excusedCameOff(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText mazeretli gün hedef sayısından düşüldü',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedTodayCounted => 'bugün sayıldı';
+
+  @override
+  String get excusedPausesWhen => 'Mazeretliyken duraklatılır';
+
+  @override
+  String get excusedNever => 'Hiçbir zaman';
 }

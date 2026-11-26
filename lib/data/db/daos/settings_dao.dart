@@ -30,6 +30,8 @@ class SettingKeys {
   static const supportSnoozedAtActiveDays = 'support_snoozed_at_active_days';
   static const supportAskCount = 'support_ask_count'; // 0..3
   static const supportIntroSeen = 'support_intro_seen'; // "1" | "0"
+  static const excuseLastReason = 'excuse_last_reason'; // excuse_reasons.id
+  static const excusedScreenSeen = 'excused_screen_seen'; // "1" | absent
 }
 
 @DriftAccessor(tables: [SettingsKv])
@@ -46,6 +48,12 @@ class SettingsDao extends DatabaseAccessor<AppDatabase>
   Future<Map<String, String>> getAll() async {
     final rows = await select(settingsKv).get();
     return {for (final r in rows) r.key: r.value};
+  }
+
+  Stream<String?> watch(String key) {
+    return (select(settingsKv)..where((s) => s.key.equals(key)))
+        .watchSingleOrNull()
+        .map((row) => row?.value);
   }
 
   Future<String?> get(String key) async {

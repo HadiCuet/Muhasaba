@@ -2416,4 +2416,763 @@ class AppLocalizationsHa extends AppLocalizations {
 
   @override
   String get challengeOutOfDays => 'Kwanakin da suka rage ba su isa ba';
+
+  @override
+  String get excusedDays => 'Kwanakin uzuri';
+
+  @override
+  String get excusedReasonPeriod => 'Haila';
+
+  @override
+  String get excusedReasonPostpartum => 'Biƙi';
+
+  @override
+  String get excusedReasonIllness => 'Rashin lafiya';
+
+  @override
+  String get excusedReasonTravel => 'Tafiya';
+
+  @override
+  String get excusedReasonPregnancy => 'Juna biyu da shayarwa';
+
+  @override
+  String get excusedMenuStart => 'Fara kwanakin uzuri';
+
+  @override
+  String get excusedMenuEnd => 'Kawo ƙarshen kwanakin uzuri';
+
+  @override
+  String get excusedMenuSettings => 'Saitunan kwanakin uzuri';
+
+  @override
+  String excusedBannerTitle(String day) {
+    return 'Kwanakin uzuri · rana ta $day';
+  }
+
+  @override
+  String excusedBannerSince(String date) {
+    return 'Tun $date';
+  }
+
+  @override
+  String get excusedBannerSinceToday => 'Tun yau';
+
+  @override
+  String excusedPausedToday(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'An dakatar da $countText yau',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedPrayersStayOn => 'salloli na ci gaba';
+
+  @override
+  String get excusedEnd => 'Kawo ƙarshe';
+
+  @override
+  String get excusedPausedGroup => 'An dakatar';
+
+  @override
+  String excusedCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'an ƙidaya $countText',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedShowLess => 'Nuna kaɗan';
+
+  @override
+  String get excusedRowHint =>
+      'An dakatar da shi saboda uzuri. Idan an yi shi, danna “Na yi”.';
+
+  @override
+  String get excusedDidIt => 'Na yi';
+
+  @override
+  String get excusedCountItToday => 'A ƙidaya shi a yau?';
+
+  @override
+  String get excusedCountItDay => 'A ƙidaya shi a wannan rana?';
+
+  @override
+  String get excusedCountItBody => 'Yana ƙara jeri, kamar kowace rana.';
+
+  @override
+  String get excusedCountIt => 'Ƙidaya shi';
+
+  @override
+  String get excusedNoLongerExcused => 'Uzurin ya ƙare?';
+
+  @override
+  String excusedCountedSnack(String amal) {
+    return 'An ƙidaya $amal a yau.';
+  }
+
+  @override
+  String get excusedCountedTag => 'An ƙidaya';
+
+  @override
+  String get excusedUndo => 'Janye';
+
+  @override
+  String get excusedTodayOnly =>
+      'Uzuri na yau kaɗai. Gobe komai zai koma yadda yake.';
+
+  @override
+  String get excusedDayLine => 'Ranar uzuri';
+
+  @override
+  String get excusedStartTitle => 'Fara kwanakin uzuri';
+
+  @override
+  String get excusedHowItWorks => 'Yadda yake aiki';
+
+  @override
+  String get excusedReason => 'Dalili';
+
+  @override
+  String get excusedNewReason => 'Sabon dalili';
+
+  @override
+  String get excusedFirstDay => 'Ranar farko ta uzuri';
+
+  @override
+  String get excusedToday => 'Yau';
+
+  @override
+  String get excusedYesterday => 'Jiya';
+
+  @override
+  String get excusedPickDate => 'Zaɓi rana';
+
+  @override
+  String get excusedSuggestedSetup => 'Tsarin da aka ba da shawara';
+
+  @override
+  String get excusedSetupLastTime => 'Tsarin da ya gabata';
+
+  @override
+  String get excusedYourSetup => 'Tsari na musamman';
+
+  @override
+  String excusedAmalsPause(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ana dakatar da amali $countText',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChange => 'Canza';
+
+  @override
+  String get excusedChoose => 'Zaɓi';
+
+  @override
+  String get excusedNothingPausesYet => 'Babu abin da ake dakatarwa tukuna';
+
+  @override
+  String get excusedChooseFirst =>
+      'Da farko zaɓi abin da za a dakatar saboda wannan dalili.';
+
+  @override
+  String get excusedSavedForNextTime => 'An ajiye don lokaci na gaba.';
+
+  @override
+  String get excusedStart => 'Fara';
+
+  @override
+  String excusedOverlaps(String range) {
+    return 'Ya ci karo da kwanakin uzuri na $range.';
+  }
+
+  @override
+  String excusedStartedSnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'An dakatar da amali $countText. Jerurruka za su jira.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedWhatPauses => 'Abin da ake dakatarwa';
+
+  @override
+  String get excusedDone => 'An gama';
+
+  @override
+  String get excusedCategoryHeader => 'Rukuni';
+
+  @override
+  String get excusedPauseHeader => 'Dakatarwa';
+
+  @override
+  String excusedStateAll(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'An dakatar da duka $countText',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedStateSome(num count, String countText, String totalText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'An dakatar da $countText daga cikin $totalText',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedStateNone => 'Ba a dakatar da ko ɗaya ba';
+
+  @override
+  String excusedStateOne(String amal) {
+    return 'An dakatar da $amal';
+  }
+
+  @override
+  String excusedAlwaysOn(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText ba sa tsayawa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChallenges => 'Buri';
+
+  @override
+  String get excusedLockedSnack =>
+      'Ana dakatar da salloli biyar ne kawai saboda Haila da Biƙi.';
+
+  @override
+  String get excusedNoteQuranPeriod =>
+      'Malamai sun yi saɓani kan karatun Alƙur\'ani lokacin haila. Ku bi mazhabarku.';
+
+  @override
+  String get excusedNoteQuranPostpartum =>
+      'Malamai sun yi saɓani kan karatun Alƙur\'ani bayan haihuwa. Ku bi mazhabarku.';
+
+  @override
+  String get excusedNoteSalahIllness =>
+      'Salloli biyar na ci gaba. Idan an yi su a zaune ko a kwance, ana ƙidaya su.';
+
+  @override
+  String get excusedNoteSalahTravel =>
+      'Salloli biyar na ci gaba. Idan an yi ƙasaru, ana ƙidaya su.';
+
+  @override
+  String get excusedNoteSunnahTravel =>
+      'Mutane da yawa kan bar sallolin nafila a tafiya, sai dai Sunnar Asuba da Wutiri.';
+
+  @override
+  String get excusedNoteSalahPregnancy =>
+      'Juna biyu da shayarwa uzuri ne ga azumi, ba ga sallah ba.';
+
+  @override
+  String get excusedNoteSalahCustom =>
+      'Haila da Biƙi ne kawai ke dakatar da salloli biyar.';
+
+  @override
+  String get excusedNew => 'SABO';
+
+  @override
+  String excusedNowDay(String day) {
+    return 'Akwai uzuri · rana ta $day';
+  }
+
+  @override
+  String get excusedNotNow => 'Babu uzuri a yanzu';
+
+  @override
+  String get excusedNotNowBody =>
+      'Idan kwanakin uzuri suka fara, a fara su a nan ko daga menu na shafin Yau. Za a dakatar da amalin da ke ƙasa, kuma babu abin da za a ƙidaya a matsayin wanda aka rasa.';
+
+  @override
+  String excusedSince(String date) {
+    return 'tun $date';
+  }
+
+  @override
+  String get excusedResetToSuggested => 'Mayar da tsarin shawara';
+
+  @override
+  String get excusedHide => 'Ɓoye lokacin farawa';
+
+  @override
+  String get excusedShow => 'Nuna lokacin farawa';
+
+  @override
+  String get excusedRename => 'Canza suna';
+
+  @override
+  String get excusedDeleteReason => 'Share dalili';
+
+  @override
+  String get excusedEndFirst => 'Da farko a kawo ƙarshen kwanakin uzuri.';
+
+  @override
+  String get excusedHidden => 'A ɓoye';
+
+  @override
+  String get excusedHiddenLine =>
+      'An ɓoye shi lokacin farawa. Yi amfani da menu don sake nuna shi.';
+
+  @override
+  String excusedPauseForReason(num count, String countText, String reason) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ana dakatar da amali $countText saboda $reason',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedNothingForReason(String reason) {
+    return 'Babu abin da ake dakatarwa saboda $reason tukuna';
+  }
+
+  @override
+  String get excusedSuggested => 'Shawara';
+
+  @override
+  String get excusedResetSnack => 'An koma ga tsarin shawara.';
+
+  @override
+  String get excusedSavedAsYouGo =>
+      'Ana ajiyewa yayin da ake canzawa, kuma za a yi amfani da shi a gaba.';
+
+  @override
+  String get excusedChoicesReplace =>
+      'Zaɓin da aka yi yana maye gurbin shawarwarinmu.';
+
+  @override
+  String get excusedPast => 'Kwanakin uzuri da suka wuce';
+
+  @override
+  String excusedPastSummary(num count, String countText, String range) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'An rubuta $countText · na ƙarshe $range',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedNoneYet => 'Babu tukuna';
+
+  @override
+  String get excusedFooter => 'Sanarwa ba ta taɓa ambaton kwanakin uzuri.';
+
+  @override
+  String excusedAddedSnack(String name) {
+    return 'An ƙara “$name”. Zaɓi abin da za a dakatar saboda shi.';
+  }
+
+  @override
+  String excusedDeletedReasonSnack(String name) {
+    return 'An share “$name”.';
+  }
+
+  @override
+  String get excusedRenameReason => 'Canza sunan dalili';
+
+  @override
+  String get excusedName => 'Suna';
+
+  @override
+  String get excusedIcon => 'Gunki';
+
+  @override
+  String get excusedMore => 'Ƙari';
+
+  @override
+  String get excusedCreate => 'Ƙirƙira';
+
+  @override
+  String get excusedNameTaken => 'Akwai dalili mai wannan suna tuni.';
+
+  @override
+  String get excusedChooseIcon => 'Zaɓi gunki';
+
+  @override
+  String get excusedIconsHealth => 'Lafiya';
+
+  @override
+  String get excusedIconsTravel => 'Tafiya';
+
+  @override
+  String get excusedIconsFamily => 'Iyali da gida';
+
+  @override
+  String get excusedIconsStudy => 'Karatu da aiki';
+
+  @override
+  String get excusedIconsRest => 'Hutu da yanayin zuciya';
+
+  @override
+  String get excusedIconsWorship => 'Ibada';
+
+  @override
+  String get excusedIconsNature => 'Halitta';
+
+  @override
+  String get excusedEndTitle => 'Kawo ƙarshen kwanakin uzuri';
+
+  @override
+  String excusedEndSubtitle(String reason, String day, String date) {
+    return '$reason · rana ta $day · tun $date';
+  }
+
+  @override
+  String get excusedWhenEnded => 'Yaushe ya ƙare?';
+
+  @override
+  String get excusedWhichToday => 'A yau, waɗanne ne suka kasance cikin uzuri?';
+
+  @override
+  String get excusedWhichYesterday =>
+      'A jiya, waɗanne ne suka kasance cikin uzuri?';
+
+  @override
+  String excusedWhichOn(String date) {
+    return 'A ranar $date, waɗanne ne suka kasance cikin uzuri?';
+  }
+
+  @override
+  String get excusedEndNote =>
+      'Mazhabobi sun yi saɓani kan sallolin da suka wajaba idan uzuri ya ƙare a tsakiyar rana. Ku bi mazhabarku.';
+
+  @override
+  String get excusedAllCountToday =>
+      'Yau ana ƙidaya komai kamar yadda aka saba.';
+
+  @override
+  String get excusedAllCountYesterday =>
+      'Jiya ana ƙidaya komai kamar yadda aka saba.';
+
+  @override
+  String excusedAllCountOn(String date) {
+    return 'A ranar $date ana ƙidaya komai kamar yadda aka saba.';
+  }
+
+  @override
+  String get excusedWontCount =>
+      'Ba za a ƙidaya su a matsayin waɗanda aka rasa ba:';
+
+  @override
+  String get excusedCountToday => 'Ana ƙidaya su kamar yadda aka saba yau:';
+
+  @override
+  String get excusedCountYesterday =>
+      'Ana ƙidaya su kamar yadda aka saba jiya:';
+
+  @override
+  String excusedCountOn(String date) {
+    return 'Ana ƙidaya su kamar yadda aka saba a ranar $date:';
+  }
+
+  @override
+  String get excusedNothingMissedToday =>
+      'Babu abin da aka ƙidaya a matsayin wanda aka rasa yau.';
+
+  @override
+  String get excusedNothingMissedYesterday =>
+      'Babu abin da aka ƙidaya a matsayin wanda aka rasa jiya.';
+
+  @override
+  String excusedNothingMissedOn(String date) {
+    return 'Babu abin da aka ƙidaya a matsayin wanda aka rasa a ranar $date.';
+  }
+
+  @override
+  String get excusedTodayNormal => 'Ana ƙidaya yau kamar kowace rana.';
+
+  @override
+  String get excusedDaysAfterNormal =>
+      'Kwanakin da suka biyo baya ana ƙidaya su kamar yadda aka saba.';
+
+  @override
+  String get excusedListSeparator => ', ';
+
+  @override
+  String excusedListAnd(String items, String last) {
+    return '$items da $last';
+  }
+
+  @override
+  String excusedRamadanOffer(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'An cire kwanaki $countText na uzuri daga manufarsa. Ana iya ƙara su cikin ramuwar azumi.',
+      one:
+          'An cire kwana $countText na uzuri daga manufarsa. Ana iya ƙara shi cikin ramuwar azumi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedRamadanAdd(String countText, String title) {
+    return 'Ƙara $countText cikin “$title”';
+  }
+
+  @override
+  String excusedRamadanAdded(String title) {
+    return 'An ƙara cikin “$title”';
+  }
+
+  @override
+  String get excusedEndedSnack =>
+      'Kwanakin uzuri sun ƙare. Yau ana ƙidaya komai kamar yadda aka saba.';
+
+  @override
+  String excusedEndedOneSnack(String amal) {
+    return 'Kwanakin uzuri sun ƙare. $amal zai kasance a dakatar a yau.';
+  }
+
+  @override
+  String excusedEndedManySnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Kwanakin uzuri sun ƙare. Amali $countText za su kasance a dakatar a yau.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedEndedEarlierSnack =>
+      'Kwanakin uzuri sun ƙare. Ana ƙidaya yau kamar yadda aka saba.';
+
+  @override
+  String get excusedPastEmpty => 'Babu kwanakin uzuri tukuna.';
+
+  @override
+  String excusedRangeNow(String start) {
+    return '$start – yanzu';
+  }
+
+  @override
+  String excusedDayCount(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'kwanaki $countText',
+      one: 'kwana $countText',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedDaysSoFar(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'kwanaki $countText zuwa yanzu',
+      one: 'kwana $countText zuwa yanzu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedAddDays => 'Ƙara kwanaki';
+
+  @override
+  String get excusedEditTitle => 'Gyara kwanakin uzuri';
+
+  @override
+  String get excusedAddTitle => 'Ƙara kwanakin uzuri';
+
+  @override
+  String get excusedFirstDayLabel => 'Rana ta farko';
+
+  @override
+  String get excusedLastDayLabel => 'Rana ta ƙarshe';
+
+  @override
+  String get excusedStillGoing => 'Yana ci gaba';
+
+  @override
+  String get excusedEndNow => 'Kawo ƙarshe yanzu';
+
+  @override
+  String get excusedDelete => 'Share';
+
+  @override
+  String get excusedDeletedSnack => 'An share.';
+
+  @override
+  String get excusedSavedSnack => 'An ajiye.';
+
+  @override
+  String get excusedPreviousDay => 'Ranar da ta gabata';
+
+  @override
+  String get excusedNextDay => 'Rana ta gaba';
+
+  @override
+  String get excusedInfoTitle => 'Yadda kwanakin uzuri ke aiki';
+
+  @override
+  String get excusedInfoIntro =>
+      'Idan kuna da uzuri daga wasu ayyukan ibada, ana iya dakatar da amalinku. Kwanakin da aka dakatar ba a ƙidaya su a matsayin an yi ko an rasa ba, don haka jerurrukanku suna jiranku.';
+
+  @override
+  String get excusedInfo1Title => 'Lokacin amfani da shi';
+
+  @override
+  String get excusedInfo1Body =>
+      'Idan kuna da uzuri daga wasu ayyukan ibada: lokacin haila, bayan haihuwa, lokacin rashin lafiya ko tafiya, ko lokacin juna biyu ko shayarwa.';
+
+  @override
+  String get excusedInfo2Title => 'Farawa';
+
+  @override
+  String get excusedInfo2Body =>
+      'A shafin Yau, danna ⋮ sannan “Fara kwanakin uzuri”, ko a fara daga Saituna › Kwanakin uzuri. Zaɓi dalili da ranar farko: yau, jiya ko wata rana da ta gabata. Dalili ɗaya ne kawai ke gudana a lokaci guda. Idan biyu sun shafe ku, zaɓi wanda ke dakatar da abubuwa mafi yawa.';
+
+  @override
+  String get excusedInfo3Title => 'Lokacin uzuri';
+
+  @override
+  String get excusedInfo3Body =>
+      'Amalin da aka dakatar suna taruwa a rukunin “An dakatar” guda ɗaya a ƙasan Yau, kuma tunatarwarsu tana tsayawa. Sauran abubuwa suna aiki kamar yadda aka saba.';
+
+  @override
+  String get excusedInfo4Title => 'Idan aka yi amalin da aka dakatar';
+
+  @override
+  String get excusedInfo4Body =>
+      'Danna “Na yi”, sannan “Ƙidaya shi”. Ana ƙidaya shi kamar kowace rana, kuma jerinku yana ƙaruwa.';
+
+  @override
+  String get excusedInfo5Title => 'Kawo ƙarshe';
+
+  @override
+  String get excusedInfo5Body =>
+      'Danna “Kawo ƙarshe” a katin da ke saman Yau, sannan zaɓi lokacin da ya ƙare. Idan ya ƙare a tsakiyar rana, yi alama a kan amalin da har yanzu akwai uzuri a kansu a ranar. Sauran ana ƙidaya su kamar yadda aka saba.';
+
+  @override
+  String get excusedInfo6Title => 'Abin da ake dakatarwa';
+
+  @override
+  String get excusedInfo6Body =>
+      'Kowane dalili yana da nasa jerin, wanda ake ajiyewa don gaba. Muna ba da shawarar salloli da azumi ga Haila da Biƙi, azumi da Sallar Juma\'a ga Rashin lafiya da Tafiya, da azumi ga Juna biyu da shayarwa. Canza kowane jeri a Saituna › Kwanakin uzuri. Ana dakatar da salloli biyar ne kawai saboda Haila da Biƙi. Canjin yana shafar kwanakin uzurinku da suka wuce ma.';
+
+  @override
+  String get excusedInfo7Title => 'Dalilanku na kanku';
+
+  @override
+  String get excusedInfo7Body =>
+      'Ƙara ɗaya da suna da gunki na zaɓinku daga ƙasan jerin dalilai. Babu abin da za a dakatar saboda shi sai kun zaɓa. Ɓoye dalilan da ba ku buƙata daga ⋮ da ke gefen dalilin.';
+
+  @override
+  String get excusedInfo8Title => 'Buri';
+
+  @override
+  String get excusedInfo8Body =>
+      'Burin da aka dakatar shi ma yana jira: wa\'adinsa yana ƙaruwa da kwana ɗaya ga kowace ranar uzuri. Buri da ke da alaƙa da kwanan wata, kamar Ramadan, ba a iya matsar da su, don haka manufarsu ce ke raguwa. Ana iya ƙara azumin Ramadan da aka rasa cikin “Ramuwar azumi”.';
+
+  @override
+  String get excusedInfo9Title => 'Kwanakin uzuri da suka wuce';
+
+  @override
+  String get excusedInfo9Body =>
+      'Duba su, gyara su ko ƙara su a Saituna › Kwanakin uzuri › Kwanakin uzuri da suka wuce.';
+
+  @override
+  String get excusedInfo10Title => 'Sirri';
+
+  @override
+  String get excusedInfo10Body =>
+      'Muhasaba ba ta taɓa aika kwanakin uzurinku zuwa ko\'ina ba. Sanarwa ba ta taɓa ambaton su ba, kuma katin da ke saman Yau ba ya taɓa faɗin dalilin. Kamar sauran bayananku na Muhasaba, suna cikin kwafin ajiyar da kuke yi da kuma kwafin ajiyar wayarku ita kanta.';
+
+  @override
+  String get excusedInfo11Title => 'Game da hukunce-hukunce';
+
+  @override
+  String get excusedInfo11Body =>
+      'Muhasaba ba ta bayar da hukunci. Malamai sun yi saɓani kan wasu batutuwa, kamar karatun Alƙur\'ani lokacin haila, ko sallolin da suka wajaba idan uzuri ya ƙare a tsakiyar rana. Ku bi mazhabarku, kuma ku tambayi malamin da kuka amince da shi.';
+
+  @override
+  String excusedNotCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ba a ƙidaya kwanaki $countText na uzuri ba',
+      one: 'Ba a ƙidaya kwana $countText na uzuri ba',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedWaited(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ya jira kwanaki $countText',
+      one: 'ya jira kwana $countText',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedLegend => 'Uzuri';
+
+  @override
+  String get excusedChallengePill => 'An dakatar · uzuri';
+
+  @override
+  String excusedDaysAdded(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+kwanaki $countText saboda uzuri',
+      one: '+kwana $countText saboda uzuri',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedCameOff(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'An cire kwanaki $countText na uzuri daga manufa',
+      one: 'An cire kwana $countText na uzuri daga manufa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedTodayCounted => 'an ƙidaya yau';
+
+  @override
+  String get excusedPausesWhen => 'Ana dakatarwa idan akwai uzuri';
+
+  @override
+  String get excusedNever => 'Babu';
 }

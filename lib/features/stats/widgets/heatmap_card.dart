@@ -30,7 +30,7 @@ class HeatmapCard extends ConsumerWidget {
     // heatmapData is the last 35 days, ordered chronologically.
     // We need to map each day to (row, col) based on weekday.
     // Fill a 5x7 grid: rows = weeks, cols = weekdays (Mon=0, Sun=6).
-    final cells = List<double?>.filled(35, null);
+    final cells = List<HeatmapDay?>.filled(35, null);
 
     for (var i = 0; i < heatmapData.length && i < 35; i++) {
       final day = heatmapData[i];
@@ -39,7 +39,7 @@ class HeatmapCard extends ConsumerWidget {
       final row = i ~/ 7;
       final idx = row * 7 + col;
       if (idx < 35) {
-        cells[idx] = day.rate;
+        cells[idx] = day;
       }
     }
 
@@ -79,10 +79,11 @@ class HeatmapCard extends ConsumerWidget {
                         child: AspectRatio(
                           aspectRatio: 1,
                           child: _HeatmapCell(
-                            rate: cells[row * 7 + col],
+                            day: cells[row * 7 + col],
                             primaryColor: theme.colorScheme.primary,
                             emptyColor:
                                 theme.colorScheme.surfaceContainerHighest,
+                            hatchColor: theme.colorScheme.onSurfaceVariant,
                           ),
                         ),
                       ),
@@ -109,6 +110,36 @@ class HeatmapCard extends ConsumerWidget {
                   ),
               ],
             ),
+            if (heatmapData.any((d) => d.hasExcused)) ...[
+              const SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  SizedBox(
+                    width: 12,
+                    height: 12,
+                    child: _HeatmapCell(
+                      day: HeatmapDay(
+                        date: DateTime.utc(2000),
+                        rate: 0,
+                        hasExcused: true,
+                        hasExpected: false,
+                      ),
+                      primaryColor: theme.colorScheme.primary,
+                      emptyColor: theme.colorScheme.surfaceContainerHighest,
+                      hatchColor: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    l.excusedLegend,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ],
         ),
       ),
@@ -118,26 +149,74 @@ class HeatmapCard extends ConsumerWidget {
 
 class _HeatmapCell extends StatelessWidget {
   const _HeatmapCell({
-    required this.rate,
+    required this.day,
     required this.primaryColor,
     required this.emptyColor,
+    required this.hatchColor,
   });
 
-  final double? rate;
+  final HeatmapDay? day;
   final Color primaryColor;
   final Color emptyColor;
+  final Color hatchColor;
 
   @override
   Widget build(BuildContext context) {
+    final rate = day?.rate;
     final color = rate == null || rate == 0
         ? emptyColor
-        : primaryColor.withValues(alpha: rate! * 0.8 + 0.2);
+        : primaryColor.withValues(alpha: rate * 0.8 + 0.2);
 
-    return Container(
+    final cell = Container(
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(3),
       ),
     );
+    if (!(day?.hasExcused ?? false)) return cell;
+    final shown = Color.alphaBlend(
+      color,
+      Theme.of(context).colorScheme.surfaceContainerLow,
+    );
+    final onDark =
+        ThemeData.estimateBrightnessForColor(shown) == Brightness.dark;
+    return CustomPaint(
+      foregroundPainter: ExcusedHatch(
+        color: onDark ? Colors.white : hatchColor,
+      ),
+      child: cell,
+    );
   }
+}
+
+/// Diagonal stripes over a day with excused amals.
+class ExcusedHatch extends CustomPainter {
+  const ExcusedHatch({required this.color, this.radius = 3});
+
+  final Color color;
+  final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.clipRRect(
+      RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(radius)),
+    );
+    final paint = Paint()
+      ..color = color.withValues(alpha: 0.45)
+      ..strokeWidth = 1.2;
+    const gap = 4.0;
+    for (var x = -size.height; x < size.width; x += gap) {
+      canvas.drawLine(
+        Offset(x, size.height),
+        Offset(x + size.height, 0),
+        paint,
+      );
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(ExcusedHatch old) =>
+      old.color != color || old.radius != radius;
 }

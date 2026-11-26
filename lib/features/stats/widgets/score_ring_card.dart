@@ -32,7 +32,9 @@ class ScoreRingCard extends StatelessWidget {
                 ),
                 child: Center(
                   child: Text(
-                    lpct(context, pct),
+                    snapshot.totalExpected == 0 && snapshot.excusedDays > 0
+                        ? '–'
+                        : lpct(context, pct),
                     style: theme.textTheme.headlineLarge?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: theme.colorScheme.primary,
@@ -50,22 +52,14 @@ class ScoreRingCard extends StatelessWidget {
                   label: l.statsCompleted,
                   color: theme.colorScheme.onSurface,
                 ),
-                Container(
-                  width: 1,
-                  height: 32,
-                  color: theme.dividerColor,
-                ),
+                Container(width: 1, height: 32, color: theme.dividerColor),
                 _MetricColumn(
                   value: lnum(context, snapshot.totalExpected),
                   label: l.statsExpected,
                   color: theme.colorScheme.onSurface,
                 ),
                 if (snapshot.previousPeriodRate != null) ...[
-                  Container(
-                    width: 1,
-                    height: 32,
-                    color: theme.dividerColor,
-                  ),
+                  Container(width: 1, height: 32, color: theme.dividerColor),
                   _VsPrevious(
                     currentRate: snapshot.overallRate,
                     previousRate: snapshot.previousPeriodRate!,
@@ -74,6 +68,42 @@ class ScoreRingCard extends StatelessWidget {
                 ],
               ],
             ),
+            if (snapshot.excusedDays > 0) ...[
+              const SizedBox(height: 14),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.secondaryContainer,
+                  borderRadius: BorderRadius.circular(99),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.pause_rounded,
+                      size: 14,
+                      color: theme.colorScheme.onSecondaryContainer,
+                    ),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(
+                        l.excusedNotCounted(
+                          snapshot.excusedDays,
+                          lnum(context, snapshot.excusedDays),
+                        ),
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: theme.colorScheme.onSecondaryContainer,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ],
         ),
       ),

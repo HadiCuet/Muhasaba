@@ -1,8 +1,13 @@
 import 'package:drift/drift.dart';
 
+import '../../core/time/day_boundary.dart';
+import '../../domain/models/app_settings.dart';
 import '../../domain/models/challenge.dart';
+import '../../domain/services/excused_days.dart';
 import '../../domain/services/reminder_scheduler.dart';
+import '../../domain/services/reminder_sync.dart';
 import '../db/daos/challenge_dao.dart';
+import '../db/daos/settings_dao.dart';
 import '../db/database.dart';
 
 /// Thin wrapper over [ChallengeDao] for the UI layer, matching the shape of
@@ -27,6 +32,9 @@ class ChallengeRepository {
   /// its localized rendering, used for the notification body. They differ for
   /// template titles, which are stored in English and translated at display
   /// time.
+  ///
+  /// [pauseReasonIds] are the excuse reasons it pauses for; `null` takes the
+  /// suggested ones.
   Future<int> create({
     required String title,
     required String notificationTitle,
@@ -39,6 +47,7 @@ class ChallengeRepository {
     String? reminderTime,
     required DateTime startDate,
     DateTime? endExclusive,
+    Set<int>? pauseReasonIds,
   }) async {
     final id = await _dao.insertChallenge(
       ChallengesCompanion.insert(
@@ -56,17 +65,38 @@ class ChallengeRepository {
         createdAt: DateTime.now().toUtc(),
       ),
     );
+    final excuses = _dao.attachedDatabase.excuseDao;
+    final row = await _dao.getById(id);
+    if (row != null) {
+      await excuses.setReasonsForChallenge(
+        id,
+        pauseReasonIds ?? await excuses.suggestedReasonsForChallenge(row),
+      );
+    }
     await _applyReminder(id, notificationTitle, reminderTime);
     return id;
   }
 
   /// See [create] for why [notificationTitle] is passed separately.
+  ///
+  /// [pauseReasonIds], when given, replaces the excuse reasons it pauses for.
   Future<bool> update(
     ChallengeRow row, {
     required String notificationTitle,
+    Set<int>? pauseReasonIds,
   }) async {
     final ok = await _dao.updateChallenge(row);
+    if (pauseReasonIds != null) {
+      await _dao.attachedDatabase.excuseDao.setReasonsForChallenge(
+        row.id,
+        pauseReasonIds,
+      );
+    }
     await _applyReminder(row.id, notificationTitle, row.reminderTime);
+    if (pauseReasonIds != null && row.status != ChallengeStatus.ended) {
+      final fresh = await _dao.getById(row.id);
+      if (fresh != null) await _reconcileStatus(fresh, notificationTitle);
+    }
     return ok;
   }
 
@@ -75,17 +105,12 @@ class ChallengeRepository {
     String notificationTitle,
     String? reminderTime,
   ) async {
-    final t = parseReminderTime(reminderTime);
-    final notificationId = ReminderScheduler.challengeReminderId(id);
-    if (t == null) {
-      await _scheduler.cancel(notificationId);
-      return;
-    }
-    await _scheduler.scheduleDaily(
-      id: notificationId,
+    final gate = await ReminderGate.load(_dao.attachedDatabase);
+    await gate.scheduleChallenge(
+      _scheduler,
+      challengeId: id,
       title: notificationTitle,
-      hour: t.hour,
-      minute: t.minute,
+      reminderTime: reminderTime,
     );
   }
 
@@ -113,6 +138,34 @@ class ChallengeRepository {
     await _reconcileStatus(challenge, notificationTitle);
   }
 
+  /// Re-derives every challenge's status after excused days changed a
+  /// target. [titleOf] gives the localized notification title.
+  Future<void> reconcileAll(String Function(ChallengeRow) titleOf) async {
+    for (final c in await _dao.getAll()) {
+      if (c.status == ChallengeStatus.ended) continue;
+      await _reconcileStatus(c, titleOf(c));
+    }
+  }
+
+  /// The target after excused days came off it (§9.3).
+  Future<int> _effectiveTarget(ChallengeRow challenge) async {
+    final db = _dao.attachedDatabase;
+    final data = await db.excuseDao.loadData();
+    if (data.spans.isEmpty) return challenge.target;
+    final rollover =
+        await db.settingsDao.getInt(SettingKeys.rolloverHour) ??
+        AppSettings.defaults.rolloverHour;
+    final excused = ExcusedDays(
+      data,
+      today: muhasabaDateOf(DateTime.now(), rollover),
+    );
+    final logged = {
+      for (final e in await _dao.getEntries(challenge.id))
+        if (e.amount > 0) ExcusedDays.dayKey(e.muhasabaDate),
+    };
+    return excused.challenge(challenge, logged).target;
+  }
+
   /// Status is derived from the entries, never latched: completing and then
   /// undoing a mis-tap must return the challenge to the active list.
   Future<void> _reconcileStatus(
@@ -120,7 +173,7 @@ class ChallengeRepository {
     String notificationTitle,
   ) async {
     final progress = (await _dao.getProgress())[challenge.id] ?? 0;
-    final done = progress >= challenge.target;
+    final done = progress >= await _effectiveTarget(challenge);
     if (done && challenge.status != ChallengeStatus.completed) {
       await _dao.setStatus(
         challenge.id,

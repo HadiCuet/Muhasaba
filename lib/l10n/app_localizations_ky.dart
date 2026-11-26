@@ -2412,4 +2412,755 @@ class AppLocalizationsKy extends AppLocalizations {
 
   @override
   String get challengeOutOfDays => 'Калган күн жетпейт';
+
+  @override
+  String get excusedDays => 'Себептүү күндөр';
+
+  @override
+  String get excusedReasonPeriod => 'Этек кир';
+
+  @override
+  String get excusedReasonPostpartum => 'Нифас';
+
+  @override
+  String get excusedReasonIllness => 'Оору';
+
+  @override
+  String get excusedReasonTravel => 'Сапар';
+
+  @override
+  String get excusedReasonPregnancy => 'Кош бойлуулук жана эмизүү';
+
+  @override
+  String get excusedMenuStart => 'Себептүү күндөрдү баштоо';
+
+  @override
+  String get excusedMenuEnd => 'Себептүү күндөрдү аяктоо';
+
+  @override
+  String get excusedMenuSettings => 'Себептүү күндөрдүн жөндөөлөрү';
+
+  @override
+  String excusedBannerTitle(String day) {
+    return 'Себептүү күндөр · $day-күн';
+  }
+
+  @override
+  String excusedBannerSince(String date) {
+    return '$date күнү башталды';
+  }
+
+  @override
+  String get excusedBannerSinceToday => 'Бүгүн башталды';
+
+  @override
+  String excusedPausedToday(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText амал тындырылган',
+    );
+    return 'бүгүн $_temp0';
+  }
+
+  @override
+  String get excusedPrayersStayOn => 'намаздар уланат';
+
+  @override
+  String get excusedEnd => 'Аяктоо';
+
+  @override
+  String get excusedPausedGroup => 'Тындырылгандар';
+
+  @override
+  String excusedCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText эсепке алынды',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedShowLess => 'Азыраак көрсөтүү';
+
+  @override
+  String get excusedRowHint =>
+      'Себептүү күндөрүңүздө тындырылган. Аткарган болсоңуз, «Аткардым» баскычын басыңыз.';
+
+  @override
+  String get excusedDidIt => 'Аткардым';
+
+  @override
+  String get excusedCountItToday => 'Бүгүнгө эсепке алынсынбы?';
+
+  @override
+  String get excusedCountItDay => 'Бул күнгө эсепке алынсынбы?';
+
+  @override
+  String get excusedCountItBody => 'Кадимки күндөгүдөй сериңизге кошулат.';
+
+  @override
+  String get excusedCountIt => 'Эсепке алуу';
+
+  @override
+  String get excusedNoLongerExcused => 'Себептүү күндөр бүттүбү?';
+
+  @override
+  String excusedCountedSnack(String amal) {
+    return '$amal бүгүнгө эсепке алынды.';
+  }
+
+  @override
+  String get excusedCountedTag => 'Эсепке алынды';
+
+  @override
+  String get excusedUndo => 'Жокко чыгаруу';
+
+  @override
+  String get excusedTodayOnly =>
+      'Бүгүнгө гана себептүү. Эртеңден баштап баары кадимкидей.';
+
+  @override
+  String get excusedDayLine => 'Себептүү күн';
+
+  @override
+  String get excusedStartTitle => 'Себептүү күндөрдү баштоо';
+
+  @override
+  String get excusedHowItWorks => 'Кантип иштейт';
+
+  @override
+  String get excusedReason => 'Себеп';
+
+  @override
+  String get excusedNewReason => 'Жаңы себеп';
+
+  @override
+  String get excusedFirstDay => 'Биринчи себептүү күн';
+
+  @override
+  String get excusedToday => 'Бүгүн';
+
+  @override
+  String get excusedYesterday => 'Кечээ';
+
+  @override
+  String get excusedPickDate => 'Күндү тандоо';
+
+  @override
+  String get excusedSuggestedSetup => 'Сунушталган жөндөө';
+
+  @override
+  String get excusedSetupLastTime => 'Өткөн жолку жөндөөңүз';
+
+  @override
+  String get excusedYourSetup => 'Өз жөндөөңүз';
+
+  @override
+  String excusedAmalsPause(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText амал тындырылат',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChange => 'Өзгөртүү';
+
+  @override
+  String get excusedChoose => 'Тандоо';
+
+  @override
+  String get excusedNothingPausesYet => 'Азырынча эч нерсе тындырылбайт';
+
+  @override
+  String get excusedChooseFirst =>
+      'Адегенде бул себеп үчүн эмнелер тындырыларын тандаңыз.';
+
+  @override
+  String get excusedSavedForNextTime => 'Кийинки жолу үчүн сакталды.';
+
+  @override
+  String get excusedStart => 'Баштоо';
+
+  @override
+  String excusedOverlaps(String range) {
+    return '$range аралыгындагы себептүү күндөр менен кайчылашат.';
+  }
+
+  @override
+  String excusedStartedSnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText амал тындырылды. Серияларыңыз сизди күтөт.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedWhatPauses => 'Эмнелер тындырылат';
+
+  @override
+  String get excusedDone => 'Даяр';
+
+  @override
+  String get excusedCategoryHeader => 'Категория';
+
+  @override
+  String get excusedPauseHeader => 'Тындыруу';
+
+  @override
+  String excusedStateAll(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText амалдын баары тындырылат',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedStateSome(num count, String countText, String totalText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$totalText ичинен $countText тындырылат',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedStateNone => 'Эч бири тындырылбайт';
+
+  @override
+  String excusedStateOne(String amal) {
+    return '$amal тындырылат';
+  }
+
+  @override
+  String excusedAlwaysOn(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText амал дайыма уланат',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChallenges => 'Максаттар';
+
+  @override
+  String get excusedLockedSnack =>
+      'Беш убак намаз Этек кир жана Нифас учурунда гана тындырылат.';
+
+  @override
+  String get excusedNoteQuranPeriod =>
+      'Этек кир учурунда Куран окуу боюнча аалымдардын пикири ар түрдүү. Өз мазхабыңызды карманыңыз.';
+
+  @override
+  String get excusedNoteQuranPostpartum =>
+      'Нифас учурунда Куран окуу боюнча аалымдардын пикири ар түрдүү. Өз мазхабыңызды карманыңыз.';
+
+  @override
+  String get excusedNoteSalahIllness =>
+      'Беш убак намаз уланат. Отуруп же жатып окулган намаз да эсептелет.';
+
+  @override
+  String get excusedNoteSalahTravel =>
+      'Беш убак намаз уланат. Кыскартып окулган намаз да эсептелет.';
+
+  @override
+  String get excusedNoteSunnahTravel =>
+      'Көптөр сапарда багымдаттын сүннөтү менен витрден башка нафил намаздарды окушпайт.';
+
+  @override
+  String get excusedNoteSalahPregnancy =>
+      'Кош бойлуулук жана эмизүү орозо үчүн себеп болот, намаз үчүн эмес.';
+
+  @override
+  String get excusedNoteSalahCustom =>
+      'Беш убак намазды Этек кир менен Нифас гана тындырат.';
+
+  @override
+  String get excusedNew => 'ЖАҢЫ';
+
+  @override
+  String excusedNowDay(String day) {
+    return 'Азыр себептүү күндөр · $day-күн';
+  }
+
+  @override
+  String get excusedNotNow => 'Азыр себептүү күндөр жок';
+
+  @override
+  String get excusedNotNowBody =>
+      'Себептүү күндөрүңүз башталганда ушул жерден же «Бүгүн» бетиндеги менюдан баштаңыз. Төмөнкү амалдар тындырылат, эч нерсе өткөрүлүп жиберилген болуп эсептелбейт.';
+
+  @override
+  String excusedSince(String date) {
+    return '$date күнү башталды';
+  }
+
+  @override
+  String get excusedResetToSuggested => 'Сунушталганга кайтаруу';
+
+  @override
+  String get excusedHide => 'Баштоодо жашыруу';
+
+  @override
+  String get excusedShow => 'Баштоодо көрсөтүү';
+
+  @override
+  String get excusedRename => 'Атын өзгөртүү';
+
+  @override
+  String get excusedDeleteReason => 'Себепти өчүрүү';
+
+  @override
+  String get excusedEndFirst => 'Адегенде себептүү күндөрдү аяктаңыз.';
+
+  @override
+  String get excusedHidden => 'Жашырылган';
+
+  @override
+  String get excusedHiddenLine =>
+      'Баштоодо көрсөтүлбөйт. Кайра көрсөтүү үчүн менюну колдонуңуз.';
+
+  @override
+  String excusedPauseForReason(num count, String countText, String reason) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$reason үчүн $countText амал тындырылат',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedNothingForReason(String reason) {
+    return '$reason үчүн азырынча эч нерсе тындырылбайт';
+  }
+
+  @override
+  String get excusedSuggested => 'Сунушталган';
+
+  @override
+  String get excusedResetSnack => 'Сунушталган жөндөөгө кайтарылды.';
+
+  @override
+  String get excusedSavedAsYouGo =>
+      'Өзгөртүүлөр дароо сакталып, кийинки жолу колдонулат.';
+
+  @override
+  String get excusedChoicesReplace =>
+      'Сиздин тандооңуз биздин сунуштарыбыздын ордун басат.';
+
+  @override
+  String get excusedPast => 'Өткөн себептүү күндөр';
+
+  @override
+  String excusedPastSummary(num count, String countText, String range) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText жазуу · акыркысы: $range',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedNoneYet => 'Азырынча жок';
+
+  @override
+  String get excusedFooter =>
+      'Билдирмелерде себептүү күндөр эч качан айтылбайт.';
+
+  @override
+  String excusedAddedSnack(String name) {
+    return '«$name» кошулду. Ал үчүн эмнелер тындырыларын тандаңыз.';
+  }
+
+  @override
+  String excusedDeletedReasonSnack(String name) {
+    return '«$name» өчүрүлдү.';
+  }
+
+  @override
+  String get excusedRenameReason => 'Себептин атын өзгөртүү';
+
+  @override
+  String get excusedName => 'Аты';
+
+  @override
+  String get excusedIcon => 'Белги';
+
+  @override
+  String get excusedMore => 'Дагы';
+
+  @override
+  String get excusedCreate => 'Түзүү';
+
+  @override
+  String get excusedNameTaken => 'Мындай аталыштагы себеп мурунтан эле бар.';
+
+  @override
+  String get excusedChooseIcon => 'Белги тандоо';
+
+  @override
+  String get excusedIconsHealth => 'Ден соолук';
+
+  @override
+  String get excusedIconsTravel => 'Саякат';
+
+  @override
+  String get excusedIconsFamily => 'Үй-бүлө жана үй';
+
+  @override
+  String get excusedIconsStudy => 'Окуу жана иш';
+
+  @override
+  String get excusedIconsRest => 'Эс алуу жана маанай';
+
+  @override
+  String get excusedIconsWorship => 'Ибадат';
+
+  @override
+  String get excusedIconsNature => 'Табият';
+
+  @override
+  String get excusedEndTitle => 'Себептүү күндөрдү аяктоо';
+
+  @override
+  String excusedEndSubtitle(String reason, String day, String date) {
+    return '$reason · $day-күн · $date күнү башталды';
+  }
+
+  @override
+  String get excusedWhenEnded => 'Качан аяктады?';
+
+  @override
+  String get excusedWhichToday =>
+      'Бүгүнкү амалдардын кайсынысына себебиңиз бар эле?';
+
+  @override
+  String get excusedWhichYesterday =>
+      'Кечээки амалдардын кайсынысына себебиңиз бар эле?';
+
+  @override
+  String excusedWhichOn(String date) {
+    return '$date күнү кайсы амалдарга себебиңиз бар эле?';
+  }
+
+  @override
+  String get excusedEndNote =>
+      'Себеп күндүн ортосунда бүткөндө кайсы намаздарды окуу керектиги боюнча мазхабдардын пикири ар түрдүү. Өз мазхабыңызды карманыңыз.';
+
+  @override
+  String get excusedAllCountToday => 'Бүгүн баары кадимкидей эсептелет.';
+
+  @override
+  String get excusedAllCountYesterday =>
+      'Кечээ үчүн баары кадимкидей эсептелет.';
+
+  @override
+  String excusedAllCountOn(String date) {
+    return '$date күнү баары кадимкидей эсептелет.';
+  }
+
+  @override
+  String get excusedWontCount => 'Өткөрүлүп жиберилген болуп эсептелбейт:';
+
+  @override
+  String get excusedCountToday => 'Бүгүн кадимкидей эсептелет:';
+
+  @override
+  String get excusedCountYesterday => 'Кечээ үчүн кадимкидей эсептелет:';
+
+  @override
+  String excusedCountOn(String date) {
+    return '$date күнү кадимкидей эсептелет:';
+  }
+
+  @override
+  String get excusedNothingMissedToday =>
+      'Бүгүн эч нерсе өткөрүлүп жиберилген болуп эсептелбейт.';
+
+  @override
+  String get excusedNothingMissedYesterday =>
+      'Кечээ үчүн эч нерсе өткөрүлүп жиберилген болуп эсептелбейт.';
+
+  @override
+  String excusedNothingMissedOn(String date) {
+    return '$date күнү эч нерсе өткөрүлүп жиберилген болуп эсептелбейт.';
+  }
+
+  @override
+  String get excusedTodayNormal => 'Бүгүн кадимки күн болуп эсептелет.';
+
+  @override
+  String get excusedDaysAfterNormal =>
+      'Андан кийинки күндөр кадимкидей эсептелет.';
+
+  @override
+  String get excusedListSeparator => ', ';
+
+  @override
+  String excusedListAnd(String items, String last) {
+    return '$items жана $last';
+  }
+
+  @override
+  String excusedRamadanOffer(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$countText себептүү күн көздөгөн сандан кемитилди. Аларды каза орозолоруңузга кошо аласыз.',
+      one:
+          '$countText себептүү күн көздөгөн сандан кемитилди. Аны каза орозолоруңузга кошо аласыз.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedRamadanAdd(String countText, String title) {
+    return '«$title» максатына $countText күн кошуу';
+  }
+
+  @override
+  String excusedRamadanAdded(String title) {
+    return '«$title» максатына кошулду';
+  }
+
+  @override
+  String get excusedEndedSnack =>
+      'Себептүү күндөр аяктады. Бүгүн баары кадимкидей эсептелет.';
+
+  @override
+  String excusedEndedOneSnack(String amal) {
+    return 'Себептүү күндөр аяктады. $amal бүгүн тындырылган бойдон калат.';
+  }
+
+  @override
+  String excusedEndedManySnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText амал бүгүн тындырылган бойдон калат.',
+    );
+    return 'Себептүү күндөр аяктады. $_temp0';
+  }
+
+  @override
+  String get excusedEndedEarlierSnack =>
+      'Себептүү күндөр аяктады. Бүгүн кадимкидей эсептелет.';
+
+  @override
+  String get excusedPastEmpty => 'Азырынча себептүү күндөр жок.';
+
+  @override
+  String excusedRangeNow(String start) {
+    return '$start – азыркыга чейин';
+  }
+
+  @override
+  String excusedDayCount(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText күн',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedDaysSoFar(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText күн',
+    );
+    return 'Азырынча $_temp0';
+  }
+
+  @override
+  String get excusedAddDays => 'Күн кошуу';
+
+  @override
+  String get excusedEditTitle => 'Себептүү күндөрдү түзөтүү';
+
+  @override
+  String get excusedAddTitle => 'Себептүү күн кошуу';
+
+  @override
+  String get excusedFirstDayLabel => 'Биринчи күн';
+
+  @override
+  String get excusedLastDayLabel => 'Акыркы күн';
+
+  @override
+  String get excusedStillGoing => 'Уланууда';
+
+  @override
+  String get excusedEndNow => 'Азыр аяктоо';
+
+  @override
+  String get excusedDelete => 'Өчүрүү';
+
+  @override
+  String get excusedDeletedSnack => 'Өчүрүлдү.';
+
+  @override
+  String get excusedSavedSnack => 'Сакталды.';
+
+  @override
+  String get excusedPreviousDay => 'Мурунку күн';
+
+  @override
+  String get excusedNextDay => 'Кийинки күн';
+
+  @override
+  String get excusedInfoTitle => 'Себептүү күндөр кантип иштейт';
+
+  @override
+  String get excusedInfoIntro =>
+      'Айрым ибадаттардан бошотулган учурларда амалдарыңызды тындырсаңыз болот. Тындырылган күндөр аткарылган да, өткөрүлүп жиберилген да болуп эсептелбейт, ошондуктан серияларыңыз сизди күтөт.';
+
+  @override
+  String get excusedInfo1Title => 'Качан колдонулат';
+
+  @override
+  String get excusedInfo1Body =>
+      'Айрым ибадаттардан бошотулган учурда: этек кир келгенде, төрөттөн кийин, ооруп же сапарда жүргөндө, кош бойлуу же бала эмизип жүргөндө.';
+
+  @override
+  String get excusedInfo2Title => 'Баштоо';
+
+  @override
+  String get excusedInfo2Body =>
+      '«Бүгүн» бетинде ⋮ белгисин, андан кийин «Себептүү күндөрдү баштоо» пунктун басыңыз же «Жөндөөлөр › Себептүү күндөр» бөлүмүнөн баштаңыз. Себепти жана биринчи күндү тандаңыз: бүгүн, кечээ же андан мурунку күн. Бир учурда бир гана себеп колдонулат. Экөө тең туура келсе, көбүрөөк тындырганын тандаңыз.';
+
+  @override
+  String get excusedInfo3Title => 'Себептүү күндөрдө';
+
+  @override
+  String get excusedInfo3Body =>
+      'Тындырылган амалдар «Бүгүн» бетинин эң ылдый жагындагы бир «Тындырылгандар» тобуна чогулат жана алардын эскертмелери токтойт. Калганынын баары кадимкидей иштейт.';
+
+  @override
+  String get excusedInfo4Title => 'Тындырылган амалды аткарсаңыз';
+
+  @override
+  String get excusedInfo4Body =>
+      '«Аткардым», андан кийин «Эсепке алуу» баскычын басыңыз. Ал кадимки күндөгүдөй эсептелип, сериңиз узарат.';
+
+  @override
+  String get excusedInfo5Title => 'Аяктоо';
+
+  @override
+  String get excusedInfo5Body =>
+      '«Бүгүн» бетиндеги маалымат тилкесинде «Аяктоо» баскычын басып, качан аяктаганын тандаңыз. Эгер күндүн ортосунда аяктаса, ошол күнү дагы эле себептүү болгон амалдарды белгилеңиз. Калгандары кадимкидей эсептелет.';
+
+  @override
+  String get excusedInfo6Title => 'Эмнелер тындырылат';
+
+  @override
+  String get excusedInfo6Body =>
+      'Ар бир себептин кийинки жолу үчүн сакталуучу өз тизмеси бар. Этек кир жана Нифас үчүн намаз менен орозону, Оору жана Сапар үчүн орозо менен жума намазын, ал эми Кош бойлуулук жана эмизүү үчүн орозону сунуштайбыз. Каалаган тизмени «Жөндөөлөр › Себептүү күндөр» бөлүмүнөн өзгөртсөңүз болот. Беш убак намаз Этек кир жана Нифас учурунда гана тындырылат. Өзгөртүү өткөн себептүү күндөрүңүзгө да колдонулат.';
+
+  @override
+  String get excusedInfo7Title => 'Өз себептериңиз';
+
+  @override
+  String get excusedInfo7Body =>
+      'Себептер тизмесинин эң ылдый жагынан өзүңүз каалаган ат жана белги менен жаңы себеп кошуңуз. Сиз тандамайынча ал үчүн эч нерсе тындырылбайт. Керексиз себептерди жанындагы ⋮ белгиси аркылуу жашырыңыз.';
+
+  @override
+  String get excusedInfo8Title => 'Максаттар';
+
+  @override
+  String get excusedInfo8Body =>
+      'Тындырылган максат да күтөт: ар бир себептүү күн үчүн анын мөөнөтү бир күнгө узарат. Рамазан сыяктуу белгилүү күндөргө байланган максаттарды жылдыруу мүмкүн эмес, ошондуктан анын ордуна алардын көздөгөн саны азаят. Кармай албаган Рамазан орозолоруңузду «Каза орозолорду кармоо» максатына кошо аласыз.';
+
+  @override
+  String get excusedInfo9Title => 'Өткөн себептүү күндөр';
+
+  @override
+  String get excusedInfo9Body =>
+      'Аларды «Жөндөөлөр › Себептүү күндөр › Өткөн себептүү күндөр» бөлүмүнөн көрүп, оңдоп же жаңысын кошо аласыз.';
+
+  @override
+  String get excusedInfo10Title => 'Купуялык';
+
+  @override
+  String get excusedInfo10Body =>
+      'Muhasaba себептүү күндөрүңүздү эч жакка жөнөтпөйт. Билдирмелерде алар эч качан айтылбайт, «Бүгүн» бетиндеги маалымат тилкеси да себебин эч качан көрсөтпөйт. Muhasaba колдонмосундагы башка маалыматыңыз сыяктуу эле, алар да өзүңүз түзгөн камдык көчүрмөлөргө жана телефонуңуздун өз камдык көчүрмөсүнө кирет.';
+
+  @override
+  String get excusedInfo11Title => 'Шарий өкүмдөр жөнүндө';
+
+  @override
+  String get excusedInfo11Body =>
+      'Muhasaba шарий өкүм чыгарбайт. Этек кир учурунда Куран окуу же себеп күндүн ортосунда бүткөндө кайсы намаздарды окуу керектиги сыяктуу айрым маселелерде аалымдардын пикири ар түрдүү. Өз мазхабыңызды карманыңыз жана өзүңүз ишенген аалымдан сураңыз.';
+
+  @override
+  String excusedNotCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText себептүү күн эсепке алынган жок',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedWaited(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText күн күттү',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedLegend => 'Себептүү';
+
+  @override
+  String get excusedChallengePill => 'Тындырылган · себептүү';
+
+  @override
+  String excusedDaysAdded(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$countText күн',
+    );
+    return 'Себептүү күндөр үчүн $_temp0';
+  }
+
+  @override
+  String excusedCameOff(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText себептүү күн көздөгөн сандан кемитилди',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedTodayCounted => 'бүгүн эсепке алынды';
+
+  @override
+  String get excusedPausesWhen => 'Себептүү күндөрдө тындырылат';
+
+  @override
+  String get excusedNever => 'Эч качан';
 }

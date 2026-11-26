@@ -8,6 +8,7 @@ import '../models/app_settings.dart';
 import '../models/frequency.dart';
 import '../utils/monthly_dates.dart';
 import '../utils/weekly_days.dart';
+import 'excused_days.dart';
 
 /// View-model for a single amal row in the Today / History list.
 @immutable
@@ -17,6 +18,7 @@ class TodayRow {
     required this.progress,
     required this.note,
     this.optionItemId,
+    this.paused = false,
   });
 
   final AmalRow amal;
@@ -24,7 +26,17 @@ class TodayRow {
   final String? note;
   final int? optionItemId;
 
+  /// Due on an excused day and on the stretch's pause list. It sits in the
+  /// Paused group whether or not it was done.
+  final bool paused;
+
   bool get isCompleted => amal.meets(progress);
+
+  /// A paused amal done anyway: it counts like a normal day.
+  bool get isCounted => paused && isCompleted;
+
+  /// A paused amal with nothing logged, which shows "Did it".
+  bool get isPausedIdle => paused && progress == 0;
 
   double get fraction {
     if (amal.isOpenEnded) return progress > 0 ? 1 : 0;
@@ -103,7 +115,9 @@ class TodayBuilder {
     required List<CompletionRow> completionsForDate,
     required List<HiddenDayRow> hiddenForDate,
     required PeriodCompletionsLookup periodCompletionsOf,
+    ExcusedDays? excused,
   }) async {
+    final ex = excused ?? ExcusedDays.none;
     final hiddenIds = {for (final h in hiddenForDate) h.amalId};
     final todayByAmal = <int, CompletionRow>{
       for (final c in completionsForDate) c.amalId: c,
@@ -118,19 +132,23 @@ class TodayBuilder {
         date: muhasabaDate,
         settings: settings,
         periodCompletionsOf: periodCompletionsOf,
+        excused: ex,
       );
       if (!visible) continue;
 
+      final paused = ex.amalPausedOn(amal.id, muhasabaDate);
       final todayRow = todayByAmal[amal.id];
       // A pre-checked amal must still wait for its required choice before it
-      // can count as done.
+      // can count as done, and a paused one only counts once it is counted.
       final requiresChoice =
           amal.optionSetId != null &&
           amal.requireChoice &&
           todayRow?.optionItemId == null;
       final progress = todayRow != null
           ? todayRow.progress
-          : (amal.defaultChecked && !requiresChoice ? amal.target : 0);
+          : (amal.defaultChecked && !requiresChoice && !paused
+                ? amal.target
+                : 0);
 
       rows.add(
         TodayRow(
@@ -138,6 +156,7 @@ class TodayBuilder {
           progress: progress,
           note: todayRow?.note,
           optionItemId: todayRow?.optionItemId,
+          paused: paused,
         ),
       );
     }
@@ -149,6 +168,7 @@ class TodayBuilder {
     required DateTime date,
     required AppSettings settings,
     required PeriodCompletionsLookup periodCompletionsOf,
+    required ExcusedDays excused,
   }) async {
     // Don't show amals on dates before they were created.
     final created = muhasabaDateOf(amal.createdAt, settings.rolloverHour);
@@ -168,7 +188,8 @@ class TodayBuilder {
         // the rest of today, and it hides from tomorrow.
         final week = weekPeriodOf(date, settings.startOfWeek);
         final inWeek = await periodCompletionsOf(amal.id, week.start, date);
-        return _doneDays(inWeek, amal) < amal.periodTarget;
+        return _doneDays(inWeek, amal) <
+            await _target(amal, week, created, excused, periodCompletionsOf);
 
       case Frequency.monthly:
         final dates = parseMonthlyDates(amal.monthlyDates);
@@ -177,8 +198,38 @@ class TodayBuilder {
         }
         final month = monthPeriodOf(date, settings.startOfMonth);
         final inMonth = await periodCompletionsOf(amal.id, month.start, date);
-        return _doneDays(inMonth, amal) < amal.periodTarget;
+        return _doneDays(inMonth, amal) <
+            await _target(amal, month, created, excused, periodCompletionsOf);
     }
+  }
+
+  /// A floating amal's count for [period], lowered for its excused days. At
+  /// least one, so an amal paused for the whole period still shows in the
+  /// Paused group until it is done or the period ends.
+  Future<int> _target(
+    AmalRow amal,
+    Period period,
+    DateTime added,
+    ExcusedDays excused,
+    PeriodCompletionsLookup periodCompletionsOf,
+  ) async {
+    if (!excused.touches(period)) return amal.periodTarget;
+    final rows = await periodCompletionsOf(
+      amal.id,
+      period.start,
+      period.endExclusive,
+    );
+    final done = {
+      for (final r in rows)
+        if (amal.meets(r.progress)) ExcusedDays.dayKey(r.muhasabaDate),
+    };
+    final target = excused.floatingTarget(
+      amal,
+      period,
+      (d) => done.contains(ExcusedDays.dayKey(d)),
+      from: added,
+    );
+    return target < 1 ? 1 : target;
   }
 
   /// Number of days in [rows] that count for [amal]. `Completions` is unique

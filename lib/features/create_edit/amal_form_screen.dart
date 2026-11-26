@@ -11,12 +11,15 @@ import '../../app/widgets/validate_and_reveal.dart';
 import '../../data/db/database.dart';
 import '../../domain/models/amal_goal.dart';
 import '../../domain/models/frequency.dart';
+import '../../domain/services/excused_days.dart';
 import '../../domain/services/reminder_scheduler.dart';
+import '../../domain/services/reminder_sync.dart';
 import '../../domain/utils/localized_amal_title.dart';
 import '../../domain/utils/localized_number.dart';
 import '../../domain/utils/localized_option_label.dart';
 import '../../domain/utils/monthly_dates.dart';
 import '../../domain/utils/weekly_days.dart';
+import '../excused/pauses_when_excused_row.dart';
 import '../library/amal_library.dart';
 import '../library/library_widgets.dart';
 import 'widgets/category_picker.dart';
@@ -69,6 +72,10 @@ class _AmalFormScreenState extends ConsumerState<AmalFormScreen> {
   bool _requireChoice = false;
 
   bool _loading = false;
+
+  /// Null until the user changes it: an existing amal keeps its reasons, a
+  /// new one takes the suggestions for its title and category.
+  Set<int>? _pauseReasonIds;
   bool _titlePrefilled = false;
   AmalRow? _existing;
   LibraryAmal? _template;
@@ -284,6 +291,16 @@ class _AmalFormScreenState extends ConsumerState<AmalFormScreen> {
     context.pop();
   }
 
+  Set<int> _pauseReasons(ExcuseData data, String title) {
+    return initialPauseReasons(
+      data,
+      challenge: false,
+      existingId: _existing?.id,
+      title: title,
+      category: _category,
+    );
+  }
+
   Future<void> _save() async {
     if (_saving || !_formKey.currentState!.validateAndReveal()) return;
     setState(() => _saving = true);
@@ -300,6 +317,7 @@ class _AmalFormScreenState extends ConsumerState<AmalFormScreen> {
     // writes below suspend.
     final scheduler = ref.read(reminderSchedulerProvider);
     final amalRepository = ref.read(amalRepositoryProvider);
+    final db = ref.read(appDatabaseProvider);
     final container = ProviderScope.containerOf(context, listen: false);
     final l = AppLocalizations.of(context);
     final title = _canonicalTitle(_titleController.text.trim(), l);
@@ -308,6 +326,12 @@ class _AmalFormScreenState extends ConsumerState<AmalFormScreen> {
         ? null
         : '${_reminderTime!.hour.toString().padLeft(2, '0')}:'
               '${_reminderTime!.minute.toString().padLeft(2, '0')}';
+
+    final excuseData = ref.read(excuseDataProvider).value;
+    final pauseReasonIds = excuseData == null
+        ? null
+        : _pauseReasonIds ??
+              (_existing == null ? _pauseReasons(excuseData, title) : null);
 
     final int amalId;
     if (_existing == null) {
@@ -333,6 +357,7 @@ class _AmalFormScreenState extends ConsumerState<AmalFormScreen> {
         optionSetId: _optionSetId,
         requireChoice: _requireChoice && _target == 1,
         sortOrder: sortOrder,
+        pauseReasonIds: pauseReasonIds,
       );
       FirebaseAnalytics.instance.logEvent(
         name: 'amal_created',
@@ -371,6 +396,7 @@ class _AmalFormScreenState extends ConsumerState<AmalFormScreen> {
               requireChoice: _requireChoice && _target == 1,
             ),
             notificationTitle: localizedAmalTitle(title, l),
+            pauseReasonIds: pauseReasonIds,
           );
       amalId = _existing!.id;
       FirebaseAnalytics.instance.logEvent(
@@ -394,11 +420,11 @@ class _AmalFormScreenState extends ConsumerState<AmalFormScreen> {
     if (parsed != null) {
       final granted = await scheduler.requestPermissions();
       if (granted) {
-        await scheduler.scheduleDaily(
+        await (await ReminderGate.load(db)).scheduleAmal(
+          scheduler,
           id: amalId,
           title: localizedAmalTitle(title, l),
-          hour: parsed.hour,
-          minute: parsed.minute,
+          reminderTime: reminder,
         );
         FirebaseAnalytics.instance.logEvent(
           name: 'reminder_scheduled',
@@ -731,6 +757,22 @@ class _AmalFormScreenState extends ConsumerState<AmalFormScreen> {
                         }
                       },
                     ),
+                    if (ref.watch(excuseDataProvider).value
+                        case final excuseData?)
+                      PausesWhenExcusedRow(
+                        amalTitle: _canonicalTitle(
+                          _titleController.text.trim(),
+                          l,
+                        ),
+                        selected:
+                            _pauseReasonIds ??
+                            _pauseReasons(
+                              excuseData,
+                              _canonicalTitle(_titleController.text.trim(), l),
+                            ),
+                        onChanged: (ids) =>
+                            setState(() => _pauseReasonIds = ids),
+                      ),
                   ],
                 ),
               ],

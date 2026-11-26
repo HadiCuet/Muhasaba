@@ -330,7 +330,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen>
     final first = expired.first;
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
-      await showExpiryPrompt(context, ref, first.row, first.progress);
+      await showExpiryPrompt(context, ref, first);
       if (mounted) setState(() => _promptPending = false);
     });
   }

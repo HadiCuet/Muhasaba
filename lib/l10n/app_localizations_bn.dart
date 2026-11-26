@@ -2416,4 +2416,762 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get challengeOutOfDays => 'বাকি দিন যথেষ্ট নয়';
+
+  @override
+  String get excusedDays => 'ওজরের দিন';
+
+  @override
+  String get excusedReasonPeriod => 'হায়েজ';
+
+  @override
+  String get excusedReasonPostpartum => 'নিফাস';
+
+  @override
+  String get excusedReasonIllness => 'অসুস্থতা';
+
+  @override
+  String get excusedReasonTravel => 'সফর';
+
+  @override
+  String get excusedReasonPregnancy => 'গর্ভাবস্থা ও স্তন্যদান';
+
+  @override
+  String get excusedMenuStart => 'ওজরের দিন শুরু করুন';
+
+  @override
+  String get excusedMenuEnd => 'ওজরের দিন শেষ করুন';
+
+  @override
+  String get excusedMenuSettings => 'ওজরের দিনের সেটিংস';
+
+  @override
+  String excusedBannerTitle(String day) {
+    return 'ওজর চলছে · দিন $day';
+  }
+
+  @override
+  String excusedBannerSince(String date) {
+    return '$date থেকে';
+  }
+
+  @override
+  String get excusedBannerSinceToday => 'আজ থেকে';
+
+  @override
+  String excusedPausedToday(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countTextটি বিরতিতে',
+    );
+    return 'আজ $_temp0';
+  }
+
+  @override
+  String get excusedPrayersStayOn => 'নামাজ চালু থাকবে';
+
+  @override
+  String get excusedEnd => 'শেষ করুন';
+
+  @override
+  String get excusedPausedGroup => 'বিরতিতে';
+
+  @override
+  String excusedCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countTextটি গণ্য হয়েছে',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedShowLess => 'কম দেখান';
+
+  @override
+  String get excusedRowHint =>
+      'ওজরের কারণে বিরতিতে আছে। করে থাকলে “করেছি” চাপুন।';
+
+  @override
+  String get excusedDidIt => 'করেছি';
+
+  @override
+  String get excusedCountItToday => 'আজকের জন্য গণ্য করবেন?';
+
+  @override
+  String get excusedCountItDay => 'এই দিনের জন্য গণ্য করবেন?';
+
+  @override
+  String get excusedCountItBody =>
+      'স্বাভাবিক দিনের মতোই এটি আপনার ধারায় যোগ হবে।';
+
+  @override
+  String get excusedCountIt => 'গণ্য করুন';
+
+  @override
+  String get excusedNoLongerExcused => 'ওজর আর নেই?';
+
+  @override
+  String excusedCountedSnack(String amal) {
+    return '$amal আজকের জন্য গণ্য হয়েছে।';
+  }
+
+  @override
+  String get excusedCountedTag => 'গণ্য হয়েছে';
+
+  @override
+  String get excusedUndo => 'ফিরিয়ে নিন';
+
+  @override
+  String get excusedTodayOnly =>
+      'শুধু আজকের জন্য ওজর। আগামীকাল থেকে সব স্বাভাবিক।';
+
+  @override
+  String get excusedDayLine => 'ওজরের দিন';
+
+  @override
+  String get excusedStartTitle => 'ওজরের দিন শুরু করুন';
+
+  @override
+  String get excusedHowItWorks => 'কীভাবে কাজ করে';
+
+  @override
+  String get excusedReason => 'কারণ';
+
+  @override
+  String get excusedNewReason => 'নতুন কারণ';
+
+  @override
+  String get excusedFirstDay => 'ওজরের প্রথম দিন';
+
+  @override
+  String get excusedToday => 'আজ';
+
+  @override
+  String get excusedYesterday => 'গতকাল';
+
+  @override
+  String get excusedPickDate => 'তারিখ বেছে নিন';
+
+  @override
+  String get excusedSuggestedSetup => 'প্রস্তাবিত সেটআপ';
+
+  @override
+  String get excusedSetupLastTime => 'আপনার গতবারের সেটআপ';
+
+  @override
+  String get excusedYourSetup => 'আপনার সেটআপ';
+
+  @override
+  String excusedAmalsPause(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countTextটি আমল বিরতিতে যায়',
+      one: '$countTextটি আমল বিরতিতে যায়',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChange => 'পরিবর্তন';
+
+  @override
+  String get excusedChoose => 'বেছে নিন';
+
+  @override
+  String get excusedNothingPausesYet => 'এখনো কিছু বিরতিতে যায় না';
+
+  @override
+  String get excusedChooseFirst =>
+      'এই কারণে কী কী বিরতিতে যাবে, আগে তা বেছে নিন।';
+
+  @override
+  String get excusedSavedForNextTime => 'পরের বারের জন্য সংরক্ষিত হয়েছে।';
+
+  @override
+  String get excusedStart => 'শুরু করুন';
+
+  @override
+  String excusedOverlaps(String range) {
+    return '$range-এর ওজরের দিনগুলোর সাথে তারিখ মিলে যাচ্ছে।';
+  }
+
+  @override
+  String excusedStartedSnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$countTextটি আমল বিরতিতে রাখা হয়েছে। আপনার ধারা আপনার অপেক্ষায় থাকবে।',
+      one:
+          '$countTextটি আমল বিরতিতে রাখা হয়েছে। আপনার ধারা আপনার অপেক্ষায় থাকবে।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedWhatPauses => 'কী কী বিরতিতে যায়';
+
+  @override
+  String get excusedDone => 'সম্পন্ন';
+
+  @override
+  String get excusedCategoryHeader => 'বিভাগ';
+
+  @override
+  String get excusedPauseHeader => 'বিরতি';
+
+  @override
+  String excusedStateAll(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countTextটিই বিরতিতে',
+    );
+    return 'সব $_temp0';
+  }
+
+  @override
+  String excusedStateSome(num count, String countText, String totalText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$totalTextটির মধ্যে $countTextটি বিরতিতে',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedStateNone => 'কোনোটিই বিরতিতে নয়';
+
+  @override
+  String excusedStateOne(String amal) {
+    return '$amal বিরতিতে যায়';
+  }
+
+  @override
+  String excusedAlwaysOn(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countTextটি সবসময় চালু',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChallenges => 'সংকল্প';
+
+  @override
+  String get excusedLockedSnack =>
+      'পাঁচ ওয়াক্ত নামাজ শুধু হায়েজ ও নিফাসে বিরতিতে যায়।';
+
+  @override
+  String get excusedNoteQuranPeriod =>
+      'হায়েজের সময় কুরআন তিলাওয়াত নিয়ে আলেমদের মধ্যে মতভেদ আছে। আপনার মাযহাব অনুসরণ করুন।';
+
+  @override
+  String get excusedNoteQuranPostpartum =>
+      'নিফাসের সময় কুরআন তিলাওয়াত নিয়ে আলেমদের মধ্যে মতভেদ আছে। আপনার মাযহাব অনুসরণ করুন।';
+
+  @override
+  String get excusedNoteSalahIllness =>
+      'পাঁচ ওয়াক্ত নামাজ চালু থাকবে। বসে বা শুয়ে পড়া নামাজও গণ্য হবে।';
+
+  @override
+  String get excusedNoteSalahTravel =>
+      'পাঁচ ওয়াক্ত নামাজ চালু থাকবে। কসর করে পড়া নামাজও গণ্য হবে।';
+
+  @override
+  String get excusedNoteSunnahTravel =>
+      'সফরে অনেকে সুন্নত নামাজ ছেড়ে দেন, তবে ফজরের সুন্নত ও বিতর পড়েন।';
+
+  @override
+  String get excusedNoteSalahPregnancy =>
+      'গর্ভাবস্থা ও স্তন্যদানে রোজার ক্ষেত্রে ওজর আছে, নামাজের ক্ষেত্রে নয়।';
+
+  @override
+  String get excusedNoteSalahCustom =>
+      'শুধু হায়েজ ও নিফাসে পাঁচ ওয়াক্ত নামাজ বিরতিতে যায়।';
+
+  @override
+  String get excusedNew => 'নতুন';
+
+  @override
+  String excusedNowDay(String day) {
+    return 'এখন ওজর চলছে · দিন $day';
+  }
+
+  @override
+  String get excusedNotNow => 'এখন কোনো ওজর নেই';
+
+  @override
+  String get excusedNotNowBody =>
+      'ওজরের দিন শুরু হলে এখান থেকে বা আজ ট্যাবের মেনু থেকে শুরু করুন। নিচের আমলগুলো বিরতিতে যাবে, আর কিছুই বাদ পড়া হিসেবে গণ্য হবে না।';
+
+  @override
+  String excusedSince(String date) {
+    return '$date থেকে';
+  }
+
+  @override
+  String get excusedResetToSuggested => 'প্রস্তাবিত সেটআপে ফেরান';
+
+  @override
+  String get excusedHide => 'শুরু করার সময় লুকান';
+
+  @override
+  String get excusedShow => 'শুরু করার সময় দেখান';
+
+  @override
+  String get excusedRename => 'নাম বদলান';
+
+  @override
+  String get excusedDeleteReason => 'কারণ মুছুন';
+
+  @override
+  String get excusedEndFirst => 'আগে ওজরের দিন শেষ করুন।';
+
+  @override
+  String get excusedHidden => 'লুকানো';
+
+  @override
+  String get excusedHiddenLine =>
+      'শুরু করার সময় এটি দেখানো হয় না। আবার দেখাতে মেনু ব্যবহার করুন।';
+
+  @override
+  String excusedPauseForReason(num count, String countText, String reason) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$reason-এর জন্য $countTextটি আমল বিরতিতে যায়',
+      one: '$reason-এর জন্য $countTextটি আমল বিরতিতে যায়',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedNothingForReason(String reason) {
+    return '$reason-এর জন্য এখনো কিছু বিরতিতে যায় না';
+  }
+
+  @override
+  String get excusedSuggested => 'প্রস্তাবিত';
+
+  @override
+  String get excusedResetSnack => 'প্রস্তাবিত সেটআপে ফেরানো হয়েছে।';
+
+  @override
+  String get excusedSavedAsYouGo =>
+      'সাথে সাথে সংরক্ষিত হয়, পরের বারও কাজে লাগবে।';
+
+  @override
+  String get excusedChoicesReplace =>
+      'আপনার পছন্দ আমাদের প্রস্তাবনার জায়গা নেবে।';
+
+  @override
+  String get excusedPast => 'আগের ওজরের দিন';
+
+  @override
+  String excusedPastSummary(num count, String countText, String range) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countTextটি রেকর্ড · সর্বশেষ $range',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedNoneYet => 'এখনো নেই';
+
+  @override
+  String get excusedFooter => 'নোটিফিকেশনে কখনো ওজরের দিনের উল্লেখ থাকে না।';
+
+  @override
+  String excusedAddedSnack(String name) {
+    return '“$name” যোগ হয়েছে। এর জন্য কী কী বিরতিতে যাবে, বেছে নিন।';
+  }
+
+  @override
+  String excusedDeletedReasonSnack(String name) {
+    return '“$name” মুছে ফেলা হয়েছে।';
+  }
+
+  @override
+  String get excusedRenameReason => 'কারণের নাম বদলান';
+
+  @override
+  String get excusedName => 'নাম';
+
+  @override
+  String get excusedIcon => 'আইকন';
+
+  @override
+  String get excusedMore => 'আরও';
+
+  @override
+  String get excusedCreate => 'তৈরি করুন';
+
+  @override
+  String get excusedNameTaken => 'এই নামে আপনার একটি কারণ আগে থেকেই আছে।';
+
+  @override
+  String get excusedChooseIcon => 'আইকন বাছাই করুন';
+
+  @override
+  String get excusedIconsHealth => 'স্বাস্থ্য';
+
+  @override
+  String get excusedIconsTravel => 'ভ্রমণ';
+
+  @override
+  String get excusedIconsFamily => 'পরিবার ও ঘর';
+
+  @override
+  String get excusedIconsStudy => 'পড়াশোনা ও কাজ';
+
+  @override
+  String get excusedIconsRest => 'বিশ্রাম ও মন';
+
+  @override
+  String get excusedIconsWorship => 'ইবাদত';
+
+  @override
+  String get excusedIconsNature => 'প্রকৃতি';
+
+  @override
+  String get excusedEndTitle => 'ওজরের দিন শেষ করুন';
+
+  @override
+  String excusedEndSubtitle(String reason, String day, String date) {
+    return '$reason · দিন $day · $date থেকে';
+  }
+
+  @override
+  String get excusedWhenEnded => 'কবে শেষ হয়েছে?';
+
+  @override
+  String get excusedWhichToday => 'আজ কোন কোন আমলে ওজর ছিল?';
+
+  @override
+  String get excusedWhichYesterday => 'গতকাল কোন কোন আমলে ওজর ছিল?';
+
+  @override
+  String excusedWhichOn(String date) {
+    return '$date তারিখে কোন কোন আমলে ওজর ছিল?';
+  }
+
+  @override
+  String get excusedEndNote =>
+      'দিনের মাঝপথে শেষ হলে কোন কোন নামাজ আদায় করতে হবে, তা নিয়ে মাযহাবগুলোর মধ্যে মতভেদ আছে। আপনার মাযহাব অনুসরণ করুন।';
+
+  @override
+  String get excusedAllCountToday => 'আজ সবকিছু যথারীতি গণ্য হবে।';
+
+  @override
+  String get excusedAllCountYesterday => 'গতকালের সবকিছু যথারীতি গণ্য হবে।';
+
+  @override
+  String excusedAllCountOn(String date) {
+    return '$date তারিখের সবকিছু যথারীতি গণ্য হবে।';
+  }
+
+  @override
+  String get excusedWontCount => 'বাদ পড়া হিসেবে গণ্য হবে না:';
+
+  @override
+  String get excusedCountToday => 'আজকের জন্য যথারীতি গণ্য হবে:';
+
+  @override
+  String get excusedCountYesterday => 'গতকালের জন্য যথারীতি গণ্য হবে:';
+
+  @override
+  String excusedCountOn(String date) {
+    return '$date তারিখের জন্য যথারীতি গণ্য হবে:';
+  }
+
+  @override
+  String get excusedNothingMissedToday =>
+      'আজকের কিছুই বাদ পড়া হিসেবে গণ্য হবে না।';
+
+  @override
+  String get excusedNothingMissedYesterday =>
+      'গতকালের কিছুই বাদ পড়া হিসেবে গণ্য হবে না।';
+
+  @override
+  String excusedNothingMissedOn(String date) {
+    return '$date তারিখের কিছুই বাদ পড়া হিসেবে গণ্য হবে না।';
+  }
+
+  @override
+  String get excusedTodayNormal => 'আজ স্বাভাবিক দিন হিসেবে গণ্য হবে।';
+
+  @override
+  String get excusedDaysAfterNormal => 'এর পরের দিনগুলো যথারীতি গণ্য হবে।';
+
+  @override
+  String get excusedListSeparator => ', ';
+
+  @override
+  String excusedListAnd(String items, String last) {
+    return '$items ও $last';
+  }
+
+  @override
+  String excusedRamadanOffer(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$countText দিন লক্ষ্য থেকে বাদ গেছে। চাইলে এগুলো আপনার কাজা রোজায় যোগ করতে পারেন।',
+      one:
+          '$countText দিন লক্ষ্য থেকে বাদ গেছে। চাইলে এটি আপনার কাজা রোজায় যোগ করতে পারেন।',
+    );
+    return 'ওজরের $_temp0';
+  }
+
+  @override
+  String excusedRamadanAdd(String countText, String title) {
+    return '“$title”-এ $countText যোগ করুন';
+  }
+
+  @override
+  String excusedRamadanAdded(String title) {
+    return '“$title”-এ যোগ হয়েছে';
+  }
+
+  @override
+  String get excusedEndedSnack =>
+      'ওজরের দিন শেষ হয়েছে। আজ সবকিছু যথারীতি গণ্য হবে।';
+
+  @override
+  String excusedEndedOneSnack(String amal) {
+    return 'ওজরের দিন শেষ হয়েছে। আজকের জন্য $amal বিরতিতে থাকবে।';
+  }
+
+  @override
+  String excusedEndedManySnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countTextটি আমল বিরতিতে থাকবে।',
+    );
+    return 'ওজরের দিন শেষ হয়েছে। আজকের জন্য $_temp0';
+  }
+
+  @override
+  String get excusedEndedEarlierSnack =>
+      'ওজরের দিন শেষ হয়েছে। আজ যথারীতি গণ্য হবে।';
+
+  @override
+  String get excusedPastEmpty => 'এখনো কোনো ওজরের দিন নেই।';
+
+  @override
+  String excusedRangeNow(String start) {
+    return '$start – এখন';
+  }
+
+  @override
+  String excusedDayCount(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText দিন',
+      one: '$countText দিন',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedDaysSoFar(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText দিন',
+      one: '$countText দিন',
+    );
+    return 'এ পর্যন্ত $_temp0';
+  }
+
+  @override
+  String get excusedAddDays => 'দিন যোগ করুন';
+
+  @override
+  String get excusedEditTitle => 'ওজরের দিন সম্পাদনা';
+
+  @override
+  String get excusedAddTitle => 'ওজরের দিন যোগ করুন';
+
+  @override
+  String get excusedFirstDayLabel => 'প্রথম দিন';
+
+  @override
+  String get excusedLastDayLabel => 'শেষ দিন';
+
+  @override
+  String get excusedStillGoing => 'এখনো চলছে';
+
+  @override
+  String get excusedEndNow => 'এখনই শেষ করুন';
+
+  @override
+  String get excusedDelete => 'মুছুন';
+
+  @override
+  String get excusedDeletedSnack => 'মুছে ফেলা হয়েছে।';
+
+  @override
+  String get excusedSavedSnack => 'সংরক্ষিত হয়েছে।';
+
+  @override
+  String get excusedPreviousDay => 'আগের দিন';
+
+  @override
+  String get excusedNextDay => 'পরের দিন';
+
+  @override
+  String get excusedInfoTitle => 'ওজরের দিন কীভাবে কাজ করে';
+
+  @override
+  String get excusedInfoIntro =>
+      'কিছু ইবাদতে ওজর থাকলে আপনার আমলগুলো বিরতিতে রাখা যায়। বিরতির দিনগুলো সম্পন্ন বা বাদ পড়া কোনোটিই ধরা হয় না, তাই আপনার ধারা আপনার অপেক্ষায় থাকে।';
+
+  @override
+  String get excusedInfo1Title => 'কখন ব্যবহার করবেন';
+
+  @override
+  String get excusedInfo1Body =>
+      'যখন কিছু ইবাদতে আপনার ওজর থাকে: হায়েজের সময়, সন্তান প্রসবের পর, অসুস্থ বা সফরে থাকলে, কিংবা গর্ভাবস্থা বা স্তন্যদানের সময়।';
+
+  @override
+  String get excusedInfo2Title => 'শুরু করা';
+
+  @override
+  String get excusedInfo2Body =>
+      'আজ ট্যাবে ⋮ চেপে “ওজরের দিন শুরু করুন” বেছে নিন, অথবা সেটিংস › ওজরের দিন থেকে শুরু করুন। কারণ ও প্রথম দিন বেছে নিন: আজ, গতকাল বা আগের কোনো তারিখ। একসাথে একটিই কারণ চালু থাকে। দুটি কারণ একসাথে থাকলে, যেটিতে বেশি আমল বিরতিতে যায় সেটি বেছে নিন।';
+
+  @override
+  String get excusedInfo3Title => 'ওজর চলাকালে';
+
+  @override
+  String get excusedInfo3Body =>
+      'বিরতিতে থাকা আমলগুলো আজ ট্যাবের নিচে “বিরতিতে” গ্রুপে একসাথে থাকে, আর সেগুলোর রিমাইন্ডার বন্ধ থাকে। বাকি সব যথারীতি চলে।';
+
+  @override
+  String get excusedInfo4Title => 'বিরতিতে থাকা আমল করলে';
+
+  @override
+  String get excusedInfo4Body =>
+      '“করেছি” চাপুন, তারপর “গণ্য করুন”। এটি স্বাভাবিক দিনের মতোই গণ্য হবে, আর আপনার ধারা বাড়বে।';
+
+  @override
+  String get excusedInfo5Title => 'শেষ করা';
+
+  @override
+  String get excusedInfo5Body =>
+      'আজ ট্যাবের ব্যানারে “শেষ করুন” চাপুন, তারপর কবে শেষ হয়েছে তা বেছে নিন। দিনের মাঝপথে শেষ হলে, সেদিন যেসব আমলে তখনও ওজর ছিল সেগুলোতে টিক দিন। বাকিগুলো যথারীতি গণ্য হবে।';
+
+  @override
+  String get excusedInfo6Title => 'কী কী বিরতিতে যায়';
+
+  @override
+  String get excusedInfo6Body =>
+      'প্রতিটি কারণের নিজস্ব তালিকা আছে, যা পরের বারের জন্য রাখা থাকে। আমাদের প্রস্তাব: হায়েজ ও নিফাসে নামাজ ও রোজা, অসুস্থতা ও সফরে রোজা ও জুমার নামাজ, আর গর্ভাবস্থা ও স্তন্যদানে রোজা। যেকোনো তালিকা সেটিংস › ওজরের দিন থেকে বদলাতে পারেন। পাঁচ ওয়াক্ত নামাজ শুধু হায়েজ ও নিফাসে বিরতিতে যায়। কোনো পরিবর্তন আপনার আগের ওজরের দিনগুলোর ক্ষেত্রেও প্রযোজ্য হবে।';
+
+  @override
+  String get excusedInfo7Title => 'নিজের কারণ';
+
+  @override
+  String get excusedInfo7Body =>
+      'কারণের তালিকার নিচ থেকে নিজের দেওয়া নাম ও আইকন দিয়ে একটি কারণ যোগ করুন। আপনি বেছে না নেওয়া পর্যন্ত এতে কিছুই বিরতিতে যাবে না। যে কারণগুলো দরকার নেই, সেগুলো কারণের পাশের ⋮ থেকে লুকিয়ে রাখুন।';
+
+  @override
+  String get excusedInfo8Title => 'সংকল্প';
+
+  @override
+  String get excusedInfo8Body =>
+      'বিরতিতে থাকা সংকল্পও অপেক্ষা করে: ওজরের প্রতিটি দিনের জন্য এর সময়সীমা এক দিন করে পিছিয়ে যায়। রমজানের মতো তারিখে বাঁধা সংকল্প পেছানো যায় না, তাই সেগুলোর লক্ষ্য কমে যায়। রমজানের ছুটে যাওয়া রোজা “কাজা রোজা আদায় করা”-তে যোগ করতে পারেন।';
+
+  @override
+  String get excusedInfo9Title => 'আগের ওজরের দিন';
+
+  @override
+  String get excusedInfo9Body =>
+      'সেটিংস › ওজরের দিন › আগের ওজরের দিন থেকে এগুলো দেখুন, ঠিক করুন বা যোগ করুন।';
+
+  @override
+  String get excusedInfo10Title => 'গোপনীয়তা';
+
+  @override
+  String get excusedInfo10Body =>
+      'মুহাসাবা আপনার ওজরের দিনের তথ্য কখনো কোথাও পাঠায় না। নোটিফিকেশনে কখনো এর উল্লেখ থাকে না, আর আজ ট্যাবের ব্যানারেও কখনো কারণ দেখায় না। মুহাসাবার অন্য সব তথ্যের মতো এগুলোও আপনার নেওয়া ব্যাকআপে এবং আপনার ফোনের নিজস্ব ব্যাকআপে থাকে।';
+
+  @override
+  String get excusedInfo11Title => 'মাসআলা প্রসঙ্গে';
+
+  @override
+  String get excusedInfo11Body =>
+      'মুহাসাবা কোনো মাসআলা দেয় না। কিছু বিষয়ে আলেমদের মধ্যে মতভেদ আছে, যেমন হায়েজের সময় কুরআন পড়া, কিংবা দিনের মাঝপথে শেষ হলে কোন কোন নামাজ আদায় করতে হবে। আপনার মাযহাব অনুসরণ করুন এবং আস্থাভাজন কোনো আলেমকে জিজ্ঞেস করুন।';
+
+  @override
+  String excusedNotCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText দিন গণনার বাইরে',
+      one: '$countText দিন গণনার বাইরে',
+    );
+    return 'ওজরের $_temp0';
+  }
+
+  @override
+  String excusedWaited(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText দিন অপেক্ষায় ছিল',
+      one: '$countText দিন অপেক্ষায় ছিল',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedLegend => 'ওজর';
+
+  @override
+  String get excusedChallengePill => 'বিরতিতে · ওজর';
+
+  @override
+  String excusedDaysAdded(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$countText দিন',
+      one: '+$countText দিন',
+    );
+    return 'ওজরের জন্য $_temp0';
+  }
+
+  @override
+  String excusedCameOff(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText দিন লক্ষ্য থেকে বাদ গেছে',
+      one: '$countText দিন লক্ষ্য থেকে বাদ গেছে',
+    );
+    return 'ওজরের $_temp0';
+  }
+
+  @override
+  String get excusedTodayCounted => 'আজ গণ্য হয়েছে';
+
+  @override
+  String get excusedPausesWhen => 'ওজরের সময় বিরতি';
+
+  @override
+  String get excusedNever => 'কখনো না';
 }

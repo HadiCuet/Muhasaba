@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../../domain/models/frequency.dart';
 import '../../domain/services/reminder_scheduler.dart';
+import '../../domain/services/reminder_sync.dart';
 import '../db/daos/amal_dao.dart';
 import '../db/database.dart';
 
@@ -25,6 +26,9 @@ class AmalRepository {
   /// its localized rendering, used for the notification body. They differ for
   /// seeded and template titles, which are stored in English and translated at
   /// display time.
+  ///
+  /// [pauseReasonIds] are the excuse reasons it pauses for; `null` takes the
+  /// suggested ones.
   Future<int> create({
     required String title,
     required String notificationTitle,
@@ -40,6 +44,7 @@ class AmalRepository {
     String? category,
     int? optionSetId,
     bool requireChoice = false,
+    Set<int>? pauseReasonIds,
   }) async {
     final id = await _dao.insertAmal(
       AmalsCompanion.insert(
@@ -59,35 +64,53 @@ class AmalRepository {
         createdAt: DateTime.now().toUtc(),
       ),
     );
-    final t = parseReminderTime(reminderTime);
-    if (t != null) {
-      await _scheduler.scheduleDaily(
-        id: id,
-        title: notificationTitle,
-        hour: t.hour,
-        minute: t.minute,
+    final excuses = _dao.attachedDatabase.excuseDao;
+    final row = await _dao.getById(id);
+    if (row != null) {
+      await excuses.setReasonsForAmal(
+        id,
+        pauseReasonIds ?? await excuses.suggestedReasonsForAmal(row),
       );
     }
+    if (reminderTime != null) {
+      await _scheduleReminder(id, notificationTitle, reminderTime);
+    }
     return id;
+  }
+
+  Future<void> _scheduleReminder(
+    int id,
+    String notificationTitle,
+    String? reminderTime,
+  ) async {
+    final gate = await ReminderGate.load(_dao.attachedDatabase);
+    await gate.scheduleAmal(
+      _scheduler,
+      id: id,
+      title: notificationTitle,
+      reminderTime: reminderTime,
+    );
   }
 
   /// Updates an amal and syncs its OS notification to match the new
   /// reminder time. Schedules if a valid reminder exists, cancels otherwise.
   ///
   /// See [create] for why [notificationTitle] is passed separately.
-  Future<bool> update(AmalRow row, {required String notificationTitle}) async {
+  ///
+  /// [pauseReasonIds], when given, replaces the excuse reasons it pauses for.
+  Future<bool> update(
+    AmalRow row, {
+    required String notificationTitle,
+    Set<int>? pauseReasonIds,
+  }) async {
     final result = await _dao.updateAmal(row);
-    final t = parseReminderTime(row.reminderTime);
-    if (t != null) {
-      await _scheduler.scheduleDaily(
-        id: row.id,
-        title: notificationTitle,
-        hour: t.hour,
-        minute: t.minute,
+    if (pauseReasonIds != null) {
+      await _dao.attachedDatabase.excuseDao.setReasonsForAmal(
+        row.id,
+        pauseReasonIds,
       );
-    } else {
-      await _scheduler.cancel(row.id);
     }
+    await _scheduleReminder(row.id, notificationTitle, row.reminderTime);
     return result;
   }
 
@@ -111,16 +134,8 @@ class AmalRepository {
   }) async {
     await _dao.unarchive(id);
     final row = await _dao.getById(id);
-    if (row == null) return;
-    final t = parseReminderTime(row.reminderTime);
-    if (t != null) {
-      await _scheduler.scheduleDaily(
-        id: row.id,
-        title: notificationTitle,
-        hour: t.hour,
-        minute: t.minute,
-      );
-    }
+    if (row == null || row.reminderTime == null) return;
+    await _scheduleReminder(row.id, notificationTitle, row.reminderTime);
   }
 
   Future<int> nextSortOrder() => _dao.nextSortOrder();

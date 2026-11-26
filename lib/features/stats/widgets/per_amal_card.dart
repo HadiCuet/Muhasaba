@@ -49,7 +49,10 @@ class _AmalRow extends ConsumerWidget {
     final theme = Theme.of(context);
     final l = AppLocalizations.of(context);
     final rate = stats.rate.clamp(0.0, 1.0);
-    final fractionColor = _rateColor(theme, rate);
+    // Nothing was expected (not due, or every day excused): not a miss.
+    final fractionColor = stats.expected == 0
+        ? theme.colorScheme.onSurfaceVariant
+        : _rateColor(theme, rate);
 
     return InkWell(
       borderRadius: BorderRadius.circular(8),
@@ -146,7 +149,14 @@ class _AmalRow extends ConsumerWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text('\u{1F525}', style: TextStyle(fontSize: 12)),
+                    if (stats.pausedToday)
+                      Icon(
+                        Icons.pause_rounded,
+                        size: 13,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      )
+                    else
+                      const Text('\u{1F525}', style: TextStyle(fontSize: 12)),
                     const SizedBox(width: 3),
                     Text(
                       lnum(context, stats.currentStreak),

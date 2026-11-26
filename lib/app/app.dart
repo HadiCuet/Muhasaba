@@ -12,6 +12,7 @@ import '../features/challenge/challenge_providers.dart';
 import '../features/tutorial/tutorial_anchors.dart';
 import '../features/support/support_prompt.dart';
 import '../features/tutorial/tutorial_controller.dart';
+import '../features/excused/excused_sync.dart';
 import 'providers.dart';
 import 'router.dart';
 import 'theme.dart';
@@ -149,6 +150,14 @@ class _MuhasabaAppState extends ConsumerState<MuhasabaApp> {
     // events can be segmented by language and theme in GA4. Fires on first
     // resolution (prev is null) and on every subsequent change, but only
     // when the specific value actually changes.
+    // A reminder held back until "tomorrow" by excused days is a one-off;
+    // the repeating one comes back with the first sync on a later day.
+    ref.listen(currentMuhasabaDateProvider, (prev, next) {
+      if (prev == null || prev == next) return;
+      if (ref.read(excuseDataProvider).value?.spans.isEmpty ?? true) return;
+      syncAfterExcuseChange(ProviderScope.containerOf(context, listen: false));
+    });
+
     ref.listen(settingsProvider, (prev, next) {
       final s = next.value;
       if (s == null) return;

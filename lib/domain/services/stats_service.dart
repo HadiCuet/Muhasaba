@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../core/time/day_boundary.dart';
 import '../../core/time/period.dart';
 import '../../data/db/database.dart';
 import '../models/amal_goal.dart';
@@ -7,6 +8,7 @@ import '../models/app_settings.dart';
 import '../models/frequency.dart';
 import '../utils/monthly_dates.dart';
 import '../utils/weekly_days.dart';
+import 'excused_days.dart';
 import 'today_builder.dart' show PeriodCompletionsLookup;
 
 /// Per-amal rolled-up stats over the current week and month plus streak.
@@ -74,22 +76,14 @@ class StatsSnapshot {
 class StatsService {
   const StatsService();
 
-  /// Number of muhasaba days to look back when computing streaks for daily
-  /// amal. Weekly/monthly streaks use their own caps (52 weeks, 24 months).
-  static const int _dailyLookbackDays = 365;
-  static const int _weeklyLookbackWeeks = 52;
-  static const int _monthlyLookbackMonths = 24;
-
-  /// ~24 months of daily granularity, matching `_monthlyLookbackMonths` so
-  /// pinned-date monthly streaks aren't capped shorter than floating ones.
-  static const int _monthlyPinnedLookbackDays = 744;
-
   Future<StatsSnapshot> compute({
     required DateTime muhasabaDate,
     required AppSettings settings,
     required List<AmalRow> amals,
     required PeriodCompletionsLookup periodCompletionsOf,
+    ExcusedDays? excused,
   }) async {
+    final ex = excused ?? ExcusedDays.none;
     final week = weekPeriodOf(muhasabaDate, settings.startOfWeek);
     final month = monthPeriodOf(muhasabaDate, settings.startOfMonth);
 
@@ -117,20 +111,28 @@ class StatsService {
       weekTotal += weekComplete;
       monthTotal += monthComplete;
 
-      final weekExpected = _expectedCompletionsInPeriod(
+      final added = muhasabaDateOf(amal.createdAt, settings.rolloverHour);
+      final weekExpected = expectedInPeriod(
         amal: amal,
         period: week,
+        excused: ex,
+        isDone: doneLookup(amal, weekRows),
+        added: added,
       );
-      final monthExpected = _expectedCompletionsInPeriod(
+      final monthExpected = expectedInPeriod(
         amal: amal,
         period: month,
+        excused: ex,
+        isDone: doneLookup(amal, monthRows),
+        added: added,
       );
 
-      final streaks = await _computeStreaks(
+      final streaks = await computeAmalStreak(
         amal: amal,
         today: muhasabaDate,
         settings: settings,
         periodCompletionsOf: periodCompletionsOf,
+        excused: ex,
       );
 
       perAmal.add(
@@ -158,281 +160,238 @@ class StatsService {
   }
 
   /// How many completions *should* exist within `period` for this amal, given
-  /// its frequency rule. Used as the denominator for percentage displays.
-  int _expectedCompletionsInPeriod({
+  /// its frequency rule, leaving out its excused days. Used as the denominator
+  /// for percentage displays.
+  static int expectedInPeriod({
     required AmalRow amal,
     required Period period,
+    required ExcusedDays excused,
+    required bool Function(DateTime day) isDone,
+    DateTime? added,
   }) {
+    bool counts(DateTime d) => !excused.amalExcusedOn(amal, d, done: isDone(d));
+    final days = period.endExclusive.difference(period.start).inDays;
     switch (amal.frequency) {
       case Frequency.daily:
-        return period.endExclusive.difference(period.start).inDays;
+        return _countDays(period, counts);
       case Frequency.weekly:
-        final days = parseWeeklyDays(amal.weeklyDays);
-        if (days.isNotEmpty) {
-          return _scheduledDaysInPeriod(days, period);
+        final weekdays = parseWeeklyDays(amal.weeklyDays);
+        if (weekdays.isNotEmpty) {
+          return _countDays(
+            period,
+            (d) => weekdays.contains(d.weekday) && counts(d),
+          );
         }
         // Floating: `periodTarget` expected per 7-day slice, min one slice.
-        final span = period.endExclusive.difference(period.start).inDays;
-        final weeks = (span / 7).round();
+        final weeks = (days / 7).round();
         final expected = amal.periodTarget * (weeks < 1 ? 1 : weeks);
-        return expected > span ? span : expected;
+        return ExcusedDays.scaleTarget(
+          expected > days ? days : expected,
+          days,
+          excused.excusedDaysIn(amal, period, isDone, from: added),
+        );
       case Frequency.monthly:
         final dates = parseMonthlyDates(amal.monthlyDates);
         if (dates.isNotEmpty) {
-          return _scheduledDatesInPeriod(dates, period);
+          return _countDays(
+            period,
+            (d) => isScheduledMonthDate(dates, d) && counts(d),
+          );
         }
-        final days = period.endExclusive.difference(period.start).inDays;
         if (days < 21) return 0;
-        return amal.periodTarget > days ? days : amal.periodTarget;
+        return ExcusedDays.scaleTarget(
+          amal.periodTarget > days ? days : amal.periodTarget,
+          days,
+          excused.excusedDaysIn(amal, period, isDone, from: added),
+        );
     }
   }
 
-  /// Count of dates in [period] whose weekday is in [weekdays].
-  int _scheduledDaysInPeriod(Set<int> weekdays, Period period) {
+  static int _countDays(Period period, bool Function(DateTime d) test) {
     var count = 0;
     for (
       var d = period.start;
       d.isBefore(period.endExclusive);
       d = d.add(const Duration(days: 1))
     ) {
-      if (weekdays.contains(d.weekday)) count++;
+      if (test(d)) count++;
     }
     return count;
   }
-
-  /// Count of dates in [period] that fall on a scheduled month date.
-  int _scheduledDatesInPeriod(Set<int> dates, Period period) {
-    var count = 0;
-    for (
-      var d = period.start;
-      d.isBefore(period.endExclusive);
-      d = d.add(const Duration(days: 1))
-    ) {
-      if (isScheduledMonthDate(dates, d)) count++;
-    }
-    return count;
-  }
-
-  Future<_StreakPair> _computeStreaks({
-    required AmalRow amal,
-    required DateTime today,
-    required AppSettings settings,
-    required PeriodCompletionsLookup periodCompletionsOf,
-  }) async {
-    switch (amal.frequency) {
-      case Frequency.daily:
-        return _dailyStreaks(amal, today, periodCompletionsOf);
-      case Frequency.weekly:
-        final days = parseWeeklyDays(amal.weeklyDays);
-        if (days.isNotEmpty) {
-          return _weeklyPinnedStreaks(amal, today, days, periodCompletionsOf);
-        }
-        return _weeklyStreaks(amal, today, settings, periodCompletionsOf);
-      case Frequency.monthly:
-        final dates = parseMonthlyDates(amal.monthlyDates);
-        if (dates.isNotEmpty) {
-          return _monthlyPinnedStreaks(amal, today, dates, periodCompletionsOf);
-        }
-        return _monthlyStreaks(amal, today, settings, periodCompletionsOf);
-    }
-  }
-
-  Future<_StreakPair> _dailyStreaks(
-    AmalRow amal,
-    DateTime today,
-    PeriodCompletionsLookup lookup,
-  ) async {
-    final start = today.subtract(const Duration(days: _dailyLookbackDays));
-    final endExclusive = today.add(const Duration(days: 1));
-    final rows = await lookup(amal.id, start, endExclusive);
-    final completed = <int>{
-      for (final r in rows)
-        if (amal.meets(r.progress)) _dayKey(r.muhasabaDate),
-    };
-
-    // Current streak: allow today to be "not yet done" without breaking —
-    // start counting at yesterday if today isn't complete.
-    var current = 0;
-    var cursor = today;
-    if (!completed.contains(_dayKey(cursor))) {
-      cursor = cursor.subtract(const Duration(days: 1));
-    }
-    while (completed.contains(_dayKey(cursor))) {
-      current++;
-      cursor = cursor.subtract(const Duration(days: 1));
-    }
-
-    // Longest streak in the window.
-    var longest = 0;
-    var run = 0;
-    var d = start;
-    while (!d.isAfter(today)) {
-      if (completed.contains(_dayKey(d))) {
-        run++;
-        if (run > longest) longest = run;
-      } else {
-        run = 0;
-      }
-      d = d.add(const Duration(days: 1));
-    }
-    if (current > longest) longest = current;
-
-    return _StreakPair(current: current, longest: longest);
-  }
-
-  Future<_StreakPair> _weeklyStreaks(
-    AmalRow amal,
-    DateTime today,
-    AppSettings settings,
-    PeriodCompletionsLookup lookup,
-  ) async {
-    // Walk back up to 52 weeks. For each week, "completed" means at least one
-    // completion row in [week.start, week.endExclusive) that counts.
-    // For weekly amal with a specific day, completion must also fall on that
-    // weekday — but the week-level lookup is enough because a specific-day
-    // amal can only record one completion per week anyway.
-    final weeks = <bool>[];
-    var week = weekPeriodOf(today, settings.startOfWeek);
-    for (var i = 0; i < _weeklyLookbackWeeks; i++) {
-      final rows = await lookup(amal.id, week.start, week.endExclusive);
-      weeks.add(
-        rows.where((r) => amal.meets(r.progress)).length >= amal.periodTarget,
-      );
-      week = weekPeriodOf(
-        week.start.subtract(const Duration(days: 1)),
-        settings.startOfWeek,
-      );
-    }
-
-    // weeks[0] is the current week. Don't break the streak if current week
-    // is still open (i.e., not yet completed).
-    var current = 0;
-    var start = 0;
-    if (!weeks.first) start = 1;
-    for (var i = start; i < weeks.length; i++) {
-      if (weeks[i]) {
-        current++;
-      } else {
-        break;
-      }
-    }
-
-    var longest = 0;
-    var run = 0;
-    for (final done in weeks.reversed) {
-      if (done) {
-        run++;
-        if (run > longest) longest = run;
-      } else {
-        run = 0;
-      }
-    }
-    if (current > longest) longest = current;
-
-    return _StreakPair(current: current, longest: longest);
-  }
-
-  /// Per-occurrence streak for a weekly amal pinned to specific weekdays.
-  Future<_StreakPair> _weeklyPinnedStreaks(
-    AmalRow amal,
-    DateTime today,
-    Set<int> days,
-    PeriodCompletionsLookup lookup,
-  ) async {
-    final start = today.subtract(const Duration(days: _dailyLookbackDays));
-    final endExclusive = today.add(const Duration(days: 1));
-    final rows = await lookup(amal.id, start, endExclusive);
-    final completed = <int>{
-      for (final r in rows)
-        if (amal.meets(r.progress)) _dayKey(r.muhasabaDate),
-    };
-    final s = weeklyOccurrenceStreak(
-      scheduledWeekdays: days,
-      isCompleted: (d) => completed.contains(_dayKey(d)),
-      today: today,
-      lookbackDays: _dailyLookbackDays,
-    );
-    return _StreakPair(current: s.current, longest: s.longest);
-  }
-
-  /// Per-occurrence streak for a monthly amal pinned to specific dates.
-  Future<_StreakPair> _monthlyPinnedStreaks(
-    AmalRow amal,
-    DateTime today,
-    Set<int> dates,
-    PeriodCompletionsLookup lookup,
-  ) async {
-    final start = today.subtract(
-      const Duration(days: _monthlyPinnedLookbackDays),
-    );
-    final endExclusive = today.add(const Duration(days: 1));
-    final rows = await lookup(amal.id, start, endExclusive);
-    final completed = <int>{
-      for (final r in rows)
-        if (amal.meets(r.progress)) _dayKey(r.muhasabaDate),
-    };
-    final s = occurrenceStreak(
-      isScheduled: (d) => isScheduledMonthDate(dates, d),
-      isCompleted: (d) => completed.contains(_dayKey(d)),
-      today: today,
-      lookbackDays: _monthlyPinnedLookbackDays,
-    );
-    return _StreakPair(current: s.current, longest: s.longest);
-  }
-
-  Future<_StreakPair> _monthlyStreaks(
-    AmalRow amal,
-    DateTime today,
-    AppSettings settings,
-    PeriodCompletionsLookup lookup,
-  ) async {
-    final months = <bool>[];
-    var month = monthPeriodOf(today, settings.startOfMonth);
-    for (var i = 0; i < _monthlyLookbackMonths; i++) {
-      final rows = await lookup(amal.id, month.start, month.endExclusive);
-      months.add(
-        rows.where((r) => amal.meets(r.progress)).length >= amal.periodTarget,
-      );
-      month = monthPeriodOf(
-        month.start.subtract(const Duration(days: 1)),
-        settings.startOfMonth,
-      );
-    }
-
-    var current = 0;
-    var start = 0;
-    if (!months.first) start = 1;
-    for (var i = start; i < months.length; i++) {
-      if (months[i]) {
-        current++;
-      } else {
-        break;
-      }
-    }
-
-    var longest = 0;
-    var run = 0;
-    for (final done in months.reversed) {
-      if (done) {
-        run++;
-        if (run > longest) longest = run;
-      } else {
-        run = 0;
-      }
-    }
-    if (current > longest) longest = current;
-
-    return _StreakPair(current: current, longest: longest);
-  }
-
-  /// Integer key for a UTC-midnight date. Safe equality without relying on
-  /// DateTime's `operator ==` nuances with different time zones.
-  int _dayKey(DateTime d) => d.year * 10000 + d.month * 100 + d.day;
 }
 
-@immutable
-class _StreakPair {
-  const _StreakPair({required this.current, required this.longest});
-  final int current;
-  final int longest;
+/// Whether [amal] met its goal on a day, from that amal's [rows].
+bool Function(DateTime day) doneLookup(AmalRow amal, List<CompletionRow> rows) {
+  final done = {
+    for (final r in rows)
+      if (amal.meets(r.progress)) ExcusedDays.dayKey(r.muhasabaDate),
+  };
+  return (d) => done.contains(ExcusedDays.dayKey(d));
+}
+
+/// How far back each streak looks: daily amal by day, floating ones by period.
+const int _dailyLookbackDays = 365;
+const int _weeklyLookbackWeeks = 52;
+const int _monthlyLookbackMonths = 24;
+
+/// ~24 months of daily granularity, matching `_monthlyLookbackMonths` so
+/// pinned-date monthly streaks aren't capped shorter than floating ones.
+const int _monthlyPinnedLookbackDays = 744;
+
+enum _Mark { done, skipped, missed }
+
+/// Current and longest streak in [amal]'s own unit: days, set days, or weeks
+/// and months for a floating amal. Excused days and periods are skipped:
+/// they neither break a streak nor add to it. A paused amal done anyway adds
+/// as usual. Today (or this period) not yet done doesn't break the streak.
+Future<({int current, int longest})> computeAmalStreak({
+  required AmalRow amal,
+  required DateTime today,
+  required AppSettings settings,
+  required PeriodCompletionsLookup periodCompletionsOf,
+  required ExcusedDays excused,
+}) async {
+  switch (amal.frequency) {
+    case Frequency.daily:
+      final start = today.subtract(const Duration(days: _dailyLookbackDays));
+      final isDone = doneLookup(
+        amal,
+        await periodCompletionsOf(
+          amal.id,
+          start,
+          today.add(const Duration(days: 1)),
+        ),
+      );
+      final marks = <_Mark>[
+        for (
+          var d = today;
+          !d.isBefore(start);
+          d = d.subtract(const Duration(days: 1))
+        )
+          isDone(d)
+              ? _Mark.done
+              : excused.amalPausedOn(amal.id, d)
+              ? _Mark.skipped
+              : _Mark.missed,
+      ];
+      return _streakOf(marks);
+    case Frequency.weekly:
+      final days = parseWeeklyDays(amal.weeklyDays);
+      if (days.isNotEmpty) {
+        return _pinnedStreak(
+          amal,
+          today,
+          _dailyLookbackDays,
+          (d) => days.contains(d.weekday),
+          periodCompletionsOf,
+          excused,
+        );
+      }
+      final added = muhasabaDateOf(amal.createdAt, settings.rolloverHour);
+      final marks = <_Mark>[];
+      var week = weekPeriodOf(today, settings.startOfWeek);
+      for (var i = 0; i < _weeklyLookbackWeeks; i++) {
+        marks.add(
+          await _periodMark(amal, week, added, periodCompletionsOf, excused),
+        );
+        week = weekPeriodOf(
+          week.start.subtract(const Duration(days: 1)),
+          settings.startOfWeek,
+        );
+      }
+      return _streakOf(marks);
+    case Frequency.monthly:
+      final dates = parseMonthlyDates(amal.monthlyDates);
+      if (dates.isNotEmpty) {
+        return _pinnedStreak(
+          amal,
+          today,
+          _monthlyPinnedLookbackDays,
+          (d) => isScheduledMonthDate(dates, d),
+          periodCompletionsOf,
+          excused,
+        );
+      }
+      final added = muhasabaDateOf(amal.createdAt, settings.rolloverHour);
+      final marks = <_Mark>[];
+      var month = monthPeriodOf(today, settings.startOfMonth);
+      for (var i = 0; i < _monthlyLookbackMonths; i++) {
+        marks.add(
+          await _periodMark(amal, month, added, periodCompletionsOf, excused),
+        );
+        month = monthPeriodOf(
+          month.start.subtract(const Duration(days: 1)),
+          settings.startOfMonth,
+        );
+      }
+      return _streakOf(marks);
+  }
+}
+
+/// A floating amal's period is done once its days reach the target, scaled to
+/// the days that weren't excused; a period with every day excused is skipped.
+Future<_Mark> _periodMark(
+  AmalRow amal,
+  Period period,
+  DateTime added,
+  PeriodCompletionsLookup lookup,
+  ExcusedDays excused,
+) async {
+  final rows = await lookup(amal.id, period.start, period.endExclusive);
+  final done = rows.where((r) => amal.meets(r.progress)).length;
+  final target = excused.floatingTarget(
+    amal,
+    period,
+    doneLookup(amal, rows),
+    from: added,
+  );
+  if (target <= 0) return _Mark.skipped;
+  return done >= target ? _Mark.done : _Mark.missed;
+}
+
+/// Per-occurrence streak for an amal pinned to set days. An excused
+/// occurrence drops out of the schedule.
+Future<({int current, int longest})> _pinnedStreak(
+  AmalRow amal,
+  DateTime today,
+  int lookbackDays,
+  bool Function(DateTime d) isScheduled,
+  PeriodCompletionsLookup lookup,
+  ExcusedDays excused,
+) async {
+  final start = today.subtract(Duration(days: lookbackDays));
+  final isDone = doneLookup(
+    amal,
+    await lookup(amal.id, start, today.add(const Duration(days: 1))),
+  );
+  return occurrenceStreak(
+    isScheduled: (d) =>
+        isScheduled(d) && (isDone(d) || !excused.amalPausedOn(amal.id, d)),
+    isCompleted: isDone,
+    today: today,
+    lookbackDays: lookbackDays,
+  );
+}
+
+/// [marks] runs newest first; the first one may still be open.
+({int current, int longest}) _streakOf(List<_Mark> marks) {
+  var current = 0;
+  var i = marks.isNotEmpty && marks.first == _Mark.missed ? 1 : 0;
+  for (; i < marks.length; i++) {
+    if (marks[i] == _Mark.missed) break;
+    if (marks[i] == _Mark.done) current++;
+  }
+
+  var longest = 0;
+  var run = 0;
+  for (final m in marks.reversed) {
+    if (m == _Mark.done) {
+      run++;
+      if (run > longest) longest = run;
+    } else if (m == _Mark.missed) {
+      run = 0;
+    }
+  }
+  if (current > longest) longest = current;
+  return (current: current, longest: longest);
 }

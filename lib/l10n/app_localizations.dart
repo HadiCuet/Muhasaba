@@ -4165,6 +4165,1110 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not enough days left'**
   String get challengeOutOfDays;
+
+  /// Name of the feature, used as a screen title and settings row. Excused days = the feature that lets amals pause while someone is excused from some worship (period, postpartum, illness, travel, pregnancy). Use the language's natural, neutral term for a religious excuse (Arabic: the عذر family; Indonesian: berhalangan; Malay: uzur; Bangla: ওজর — never অজুহাত). Never a word that means 'pretext'. Never call it a period tracker.
+  ///
+  /// In en, this message translates to:
+  /// **'Excused days'**
+  String get excusedDays;
+
+  /// Built-in reason: menstruation. Use the term people actually say (e.g. 'Haid' in Indonesian and Malay if that is usual). Calm, not clinical.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get excusedReasonPeriod;
+
+  /// Built-in reason: the bleeding after childbirth (nifas). Use the everyday term.
+  ///
+  /// In en, this message translates to:
+  /// **'Postpartum'**
+  String get excusedReasonPostpartum;
+
+  /// Built-in reason: being ill
+  ///
+  /// In en, this message translates to:
+  /// **'Illness'**
+  String get excusedReasonIllness;
+
+  /// Built-in reason: travelling (being a musafir)
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get excusedReasonTravel;
+
+  /// Built-in reason: being pregnant or breastfeeding
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy & nursing'**
+  String get excusedReasonPregnancy;
+
+  /// Today screen overflow-menu item that starts excused days
+  ///
+  /// In en, this message translates to:
+  /// **'Start excused days'**
+  String get excusedMenuStart;
+
+  /// Menu item / link / sheet action that ends the ongoing excused days
+  ///
+  /// In en, this message translates to:
+  /// **'End excused days'**
+  String get excusedMenuEnd;
+
+  /// Today screen overflow-menu item that opens Settings › Excused days
+  ///
+  /// In en, this message translates to:
+  /// **'Excused days settings'**
+  String get excusedMenuSettings;
+
+  /// Title of the banner on Today while excused. day is the localized day number of the stretch (first day = 1)
+  ///
+  /// In en, this message translates to:
+  /// **'Excused days · day {day}'**
+  String excusedBannerTitle(String day);
+
+  /// Banner line start; date like 'Mon, Nov 23'
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}'**
+  String excusedBannerSince(String date);
+
+  /// Banner line start on the first day
+  ///
+  /// In en, this message translates to:
+  /// **'Since today'**
+  String get excusedBannerSinceToday;
+
+  /// Banner: how many amals are paused today. Joined to the line with ' · '
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{countText} paused today}}'**
+  String excusedPausedToday(num count, String countText);
+
+  /// Banner suffix for reasons that don't pause the five daily prayers. Joined with ' · '
+  ///
+  /// In en, this message translates to:
+  /// **'prayers stay on'**
+  String get excusedPrayersStayOn;
+
+  /// Button that ends the excused days (banner, sheets, status card)
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get excusedEnd;
+
+  /// Header of the group at the bottom of Today that holds paused amals; followed by a count
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get excusedPausedGroup;
+
+  /// Header suffix: how many paused amals were done and counted anyway
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{countText} counted}}'**
+  String excusedCounted(num count, String countText);
+
+  /// Folds the Paused group
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get excusedShowLess;
+
+  /// Snackbar when a paused row is tapped. "Did it" must match excusedDidIt
+  ///
+  /// In en, this message translates to:
+  /// **'Paused while you\'re excused. Use \"Did it\" if you did it.'**
+  String get excusedRowHint;
+
+  /// Button on a paused amal row to record that the user did it anyway (short)
+  ///
+  /// In en, this message translates to:
+  /// **'Did it'**
+  String get excusedDidIt;
+
+  /// Title of the panel under a paused row
+  ///
+  /// In en, this message translates to:
+  /// **'Count it for today?'**
+  String get excusedCountItToday;
+
+  /// Same panel on a past date in Insights › Daily
+  ///
+  /// In en, this message translates to:
+  /// **'Count it for this day?'**
+  String get excusedCountItDay;
+
+  /// Panel body
+  ///
+  /// In en, this message translates to:
+  /// **'It adds to your streak, just like on a normal day.'**
+  String get excusedCountItBody;
+
+  /// Confirm button in the panel
+  ///
+  /// In en, this message translates to:
+  /// **'Count it'**
+  String get excusedCountIt;
+
+  /// Panel footer; followed by the link excusedMenuEnd
+  ///
+  /// In en, this message translates to:
+  /// **'No longer excused?'**
+  String get excusedNoLongerExcused;
+
+  /// Snackbar after counting a paused amal; amal is its title
+  ///
+  /// In en, this message translates to:
+  /// **'{amal} counted for today.'**
+  String excusedCountedSnack(String amal);
+
+  /// Tag on a paused amal that was done anyway
+  ///
+  /// In en, this message translates to:
+  /// **'Counted'**
+  String get excusedCountedTag;
+
+  /// Snackbar action
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get excusedUndo;
+
+  /// Line in the Paused group after excused days ended partway through today
+  ///
+  /// In en, this message translates to:
+  /// **'Excused today only. Back to normal tomorrow.'**
+  String get excusedTodayOnly;
+
+  /// Line at the top of a past date's list in Insights › Daily when that date was excused
+  ///
+  /// In en, this message translates to:
+  /// **'Excused day'**
+  String get excusedDayLine;
+
+  /// Title of the Start sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Start excused days'**
+  String get excusedStartTitle;
+
+  /// Link that opens the information page
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get excusedHowItWorks;
+
+  /// Label of the reason dropdown
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get excusedReason;
+
+  /// Last item in the reason dropdown; also the title of the sheet that creates one
+  ///
+  /// In en, this message translates to:
+  /// **'New reason'**
+  String get excusedNewReason;
+
+  /// Label above the Today / Yesterday / Pick a date chips
+  ///
+  /// In en, this message translates to:
+  /// **'First excused day'**
+  String get excusedFirstDay;
+
+  /// Date chip
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get excusedToday;
+
+  /// Date chip
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get excusedYesterday;
+
+  /// Date chip that opens a date picker
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get excusedPickDate;
+
+  /// Caption above the what-pauses box: our suggestion is in use
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested setup'**
+  String get excusedSuggestedSetup;
+
+  /// Caption: the user changed the list before
+  ///
+  /// In en, this message translates to:
+  /// **'Your setup from last time'**
+  String get excusedSetupLastTime;
+
+  /// Caption for a reason the user created
+  ///
+  /// In en, this message translates to:
+  /// **'Your setup'**
+  String get excusedYourSetup;
+
+  /// How many amals pause for a reason. 'amal' is the app's word for a tracked good deed; keep the app's usual term
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{countText} amal pauses} other{{countText} amals pause}}'**
+  String excusedAmalsPause(num count, String countText);
+
+  /// Link that opens the what-pauses editor
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get excusedChange;
+
+  /// Link that opens the what-pauses editor when nothing pauses yet
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get excusedChoose;
+
+  /// Box title when a reason's list is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing pauses yet'**
+  String get excusedNothingPausesYet;
+
+  /// Box line when a reason's list is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what pauses for this reason first.'**
+  String get excusedChooseFirst;
+
+  /// Snackbar after closing the editor from the Start sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Saved for next time.'**
+  String get excusedSavedForNextTime;
+
+  /// Button that starts excused days
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get excusedStart;
+
+  /// Error under the dates; range like 'Nov 20 – 26'
+  ///
+  /// In en, this message translates to:
+  /// **'Overlaps excused days from {range}.'**
+  String excusedOverlaps(String range);
+
+  /// Snackbar after starting
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{countText} amal paused. Your streaks will wait.} other{{countText} amals paused. Your streaks will wait.}}'**
+  String excusedStartedSnack(num count, String countText);
+
+  /// Editor title / section header: the amals and challenges that pause for a reason
+  ///
+  /// In en, this message translates to:
+  /// **'What pauses'**
+  String get excusedWhatPauses;
+
+  /// Closes the editor sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get excusedDone;
+
+  /// Column header in the editor
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get excusedCategoryHeader;
+
+  /// Column header over the checkboxes
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get excusedPauseHeader;
+
+  /// Category state: every amal in it pauses
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{All {countText} pause}}'**
+  String excusedStateAll(num count, String countText);
+
+  /// Category state: some pause
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{countText} of {totalText} pause}}'**
+  String excusedStateSome(num count, String countText, String totalText);
+
+  /// Category state: none pause
+  ///
+  /// In en, this message translates to:
+  /// **'None pause'**
+  String get excusedStateNone;
+
+  /// Category state when the category holds a single amal and it pauses
+  ///
+  /// In en, this message translates to:
+  /// **'{amal} pauses'**
+  String excusedStateOne(String amal);
+
+  /// Suffix for the five daily prayers that can't pause for this reason (locked)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{countText} always on}}'**
+  String excusedAlwaysOn(num count, String countText);
+
+  /// Editor group holding challenges
+  ///
+  /// In en, this message translates to:
+  /// **'Challenges'**
+  String get excusedChallenges;
+
+  /// Snackbar when tapping a locked prayer. Period/Postpartum as in excusedReasonPeriod/Postpartum
+  ///
+  /// In en, this message translates to:
+  /// **'The five daily prayers only pause for Period and Postpartum.'**
+  String get excusedLockedSnack;
+
+  /// Note under Quran. No ruling, respectful
+  ///
+  /// In en, this message translates to:
+  /// **'Scholars differ on reciting Quran during a period. Follow your school.'**
+  String get excusedNoteQuranPeriod;
+
+  /// Note under Quran
+  ///
+  /// In en, this message translates to:
+  /// **'Scholars differ on reciting Quran after childbirth. Follow your school.'**
+  String get excusedNoteQuranPostpartum;
+
+  /// Note under Salah for Illness
+  ///
+  /// In en, this message translates to:
+  /// **'The five daily prayers stay on. Prayed sitting or lying down, they count.'**
+  String get excusedNoteSalahIllness;
+
+  /// Note under Salah for Travel (qasr)
+  ///
+  /// In en, this message translates to:
+  /// **'The five daily prayers stay on. Shortened, they count.'**
+  String get excusedNoteSalahTravel;
+
+  /// Note under Sunnah for Travel
+  ///
+  /// In en, this message translates to:
+  /// **'Many leave voluntary prayers on a journey, except Fajr Sunnah and Witr.'**
+  String get excusedNoteSunnahTravel;
+
+  /// Note under Salah for Pregnancy & nursing
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy and nursing excuse fasting, not prayer.'**
+  String get excusedNoteSalahPregnancy;
+
+  /// Note under Salah for a reason the user created
+  ///
+  /// In en, this message translates to:
+  /// **'Only Period and Postpartum pause the five daily prayers.'**
+  String get excusedNoteSalahCustom;
+
+  /// Badge on the new settings row, until first opened
+  ///
+  /// In en, this message translates to:
+  /// **'NEW'**
+  String get excusedNew;
+
+  /// Status card title and settings subtitle while excused
+  ///
+  /// In en, this message translates to:
+  /// **'Excused now · day {day}'**
+  String excusedNowDay(String day);
+
+  /// Status card title and settings subtitle when not excused
+  ///
+  /// In en, this message translates to:
+  /// **'Not excused right now'**
+  String get excusedNotNow;
+
+  /// Status card body when not excused
+  ///
+  /// In en, this message translates to:
+  /// **'When your excused days begin, start here or from the menu on Today. The amals below pause, and nothing counts as missed.'**
+  String get excusedNotNowBody;
+
+  /// Lower-case continuation after the reason name, e.g. 'Period · since Mon, Nov 23'
+  ///
+  /// In en, this message translates to:
+  /// **'since {date}'**
+  String excusedSince(String date);
+
+  /// Menu item / link
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to suggested'**
+  String get excusedResetToSuggested;
+
+  /// Menu item: hide this reason from the Start sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Hide when starting'**
+  String get excusedHide;
+
+  /// Menu item: show it again
+  ///
+  /// In en, this message translates to:
+  /// **'Show when starting'**
+  String get excusedShow;
+
+  /// Menu item
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get excusedRename;
+
+  /// Menu item
+  ///
+  /// In en, this message translates to:
+  /// **'Delete reason'**
+  String get excusedDeleteReason;
+
+  /// Shown under the disabled Delete item for the reason in use
+  ///
+  /// In en, this message translates to:
+  /// **'End excused days first.'**
+  String get excusedEndFirst;
+
+  /// Tag on a hidden reason in the dropdown
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get excusedHidden;
+
+  /// Line under the dropdown for a hidden reason
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden from the Start sheet. Use the menu to show it again.'**
+  String get excusedHiddenLine;
+
+  /// Count line above the editor
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{countText} amal pauses for {reason}} other{{countText} amals pause for {reason}}}'**
+  String excusedPauseForReason(num count, String countText, String reason);
+
+  /// Count line when the list is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing pauses for {reason} yet'**
+  String excusedNothingForReason(String reason);
+
+  /// Tag: the list matches our suggestion
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get excusedSuggested;
+
+  /// Snackbar after Reset to suggested
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the suggested setup.'**
+  String get excusedResetSnack;
+
+  /// Line under the count
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as you go and used next time.'**
+  String get excusedSavedAsYouGo;
+
+  /// Second sentence of that line (built-in reasons only)
+  ///
+  /// In en, this message translates to:
+  /// **'Your choices replace our suggestions.'**
+  String get excusedChoicesReplace;
+
+  /// Row and screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Past excused days'**
+  String get excusedPast;
+
+  /// Row subtitle; range like 'Oct 25 – 31'
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{countText} recorded · latest {range}}}'**
+  String excusedPastSummary(num count, String countText, String range);
+
+  /// Row subtitle with nothing recorded
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get excusedNoneYet;
+
+  /// Privacy footer
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications never mention excused days.'**
+  String get excusedFooter;
+
+  /// Snackbar after creating a reason
+  ///
+  /// In en, this message translates to:
+  /// **'Added “{name}”. Choose what pauses for it.'**
+  String excusedAddedSnack(String name);
+
+  /// Snackbar after deleting a reason (with Undo)
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted “{name}”.'**
+  String excusedDeletedReasonSnack(String name);
+
+  /// Title of the sheet when renaming
+  ///
+  /// In en, this message translates to:
+  /// **'Rename reason'**
+  String get excusedRenameReason;
+
+  /// Text field label
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get excusedName;
+
+  /// Label above the icon choices
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get excusedIcon;
+
+  /// Tile that opens all icons
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get excusedMore;
+
+  /// Button that creates the reason
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get excusedCreate;
+
+  /// Field error
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a reason with this name.'**
+  String get excusedNameTaken;
+
+  /// Icon sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an icon'**
+  String get excusedChooseIcon;
+
+  /// Icon group
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get excusedIconsHealth;
+
+  /// Icon group
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get excusedIconsTravel;
+
+  /// Icon group
+  ///
+  /// In en, this message translates to:
+  /// **'Family & home'**
+  String get excusedIconsFamily;
+
+  /// Icon group
+  ///
+  /// In en, this message translates to:
+  /// **'Study & work'**
+  String get excusedIconsStudy;
+
+  /// Icon group
+  ///
+  /// In en, this message translates to:
+  /// **'Rest & mood'**
+  String get excusedIconsRest;
+
+  /// Icon group
+  ///
+  /// In en, this message translates to:
+  /// **'Worship'**
+  String get excusedIconsWorship;
+
+  /// Icon group
+  ///
+  /// In en, this message translates to:
+  /// **'Nature'**
+  String get excusedIconsNature;
+
+  /// End sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'End excused days'**
+  String get excusedEndTitle;
+
+  /// End sheet line
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} · day {day} · since {date}'**
+  String excusedEndSubtitle(String reason, String day, String date);
+
+  /// Label above the date chips
+  ///
+  /// In en, this message translates to:
+  /// **'When did it end?'**
+  String get excusedWhenEnded;
+
+  /// Question above amal chips: which of today's paused amals the user was still excused from
+  ///
+  /// In en, this message translates to:
+  /// **'Which of today\'s were excused?'**
+  String get excusedWhichToday;
+
+  /// Same for yesterday
+  ///
+  /// In en, this message translates to:
+  /// **'Which of yesterday\'s were excused?'**
+  String get excusedWhichYesterday;
+
+  /// Same for an earlier date
+  ///
+  /// In en, this message translates to:
+  /// **'Which were excused on {date}?'**
+  String excusedWhichOn(String date);
+
+  /// Note; no ruling
+  ///
+  /// In en, this message translates to:
+  /// **'Schools differ on which prayers are due when it ends partway through a day. Follow yours.'**
+  String get excusedEndNote;
+
+  /// Outcome: nothing ticked
+  ///
+  /// In en, this message translates to:
+  /// **'Everything counts as usual today.'**
+  String get excusedAllCountToday;
+
+  /// Outcome for yesterday
+  ///
+  /// In en, this message translates to:
+  /// **'Everything counts as usual yesterday.'**
+  String get excusedAllCountYesterday;
+
+  /// Outcome for an earlier date
+  ///
+  /// In en, this message translates to:
+  /// **'Everything counts as usual on {date}.'**
+  String excusedAllCountOn(String date);
+
+  /// Outcome label before the list of ticked amals
+  ///
+  /// In en, this message translates to:
+  /// **'Won\'t count as missed:'**
+  String get excusedWontCount;
+
+  /// Outcome label before the list of the rest
+  ///
+  /// In en, this message translates to:
+  /// **'Count as usual today:'**
+  String get excusedCountToday;
+
+  /// Same for yesterday
+  ///
+  /// In en, this message translates to:
+  /// **'Count as usual yesterday:'**
+  String get excusedCountYesterday;
+
+  /// Same for an earlier date
+  ///
+  /// In en, this message translates to:
+  /// **'Count as usual on {date}:'**
+  String excusedCountOn(String date);
+
+  /// Outcome: everything ticked
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing today counts as missed.'**
+  String get excusedNothingMissedToday;
+
+  /// Same for yesterday
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yesterday counts as missed.'**
+  String get excusedNothingMissedYesterday;
+
+  /// Same for an earlier date
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on {date} counts as missed.'**
+  String excusedNothingMissedOn(String date);
+
+  /// Closing outcome line when it ended yesterday
+  ///
+  /// In en, this message translates to:
+  /// **'Today counts as a normal day.'**
+  String get excusedTodayNormal;
+
+  /// Closing outcome line when it ended on an earlier date
+  ///
+  /// In en, this message translates to:
+  /// **'The days after it count as usual.'**
+  String get excusedDaysAfterNormal;
+
+  /// Separator between items of a list of amal names (keep the trailing space if the language uses one)
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get excusedListSeparator;
+
+  /// Joins the last amal name onto the rest of the list
+  ///
+  /// In en, this message translates to:
+  /// **'{items} and {last}'**
+  String excusedListAnd(String items, String last);
+
+  /// End sheet offer under the Ramadan challenge's name. Never says they are owed
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{countText} excused day came off its target. You can add it to your make-up fasts.} other{{countText} excused days came off its target. You can add them to your make-up fasts.}}'**
+  String excusedRamadanOffer(num count, String countText);
+
+  /// Button; title is the localized 'Make up missed fasts' challenge name
+  ///
+  /// In en, this message translates to:
+  /// **'Add {countText} to “{title}”'**
+  String excusedRamadanAdd(String countText, String title);
+
+  /// Pill after the button was used
+  ///
+  /// In en, this message translates to:
+  /// **'Added to “{title}”'**
+  String excusedRamadanAdded(String title);
+
+  /// Snackbar after ending
+  ///
+  /// In en, this message translates to:
+  /// **'Excused days ended. Everything counts as usual today.'**
+  String get excusedEndedSnack;
+
+  /// Snackbar when one amal stays paused today
+  ///
+  /// In en, this message translates to:
+  /// **'Excused days ended. {amal} stays paused for today.'**
+  String excusedEndedOneSnack(String amal);
+
+  /// Snackbar when several stay paused today
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{Excused days ended. {countText} amals stay paused for today.}}'**
+  String excusedEndedManySnack(num count, String countText);
+
+  /// Snackbar when the end was an earlier day
+  ///
+  /// In en, this message translates to:
+  /// **'Excused days ended. Today counts as usual.'**
+  String get excusedEndedEarlierSnack;
+
+  /// Empty state
+  ///
+  /// In en, this message translates to:
+  /// **'No excused days yet.'**
+  String get excusedPastEmpty;
+
+  /// Range of an ongoing stretch, e.g. 'Nov 20 – now'
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – now'**
+  String excusedRangeNow(String start);
+
+  /// Length of a stretch
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{countText} day} other{{countText} days}}'**
+  String excusedDayCount(num count, String countText);
+
+  /// Length of an ongoing stretch
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{countText} day so far} other{{countText} days so far}}'**
+  String excusedDaysSoFar(num count, String countText);
+
+  /// Button that records excused days afterwards
+  ///
+  /// In en, this message translates to:
+  /// **'Add days'**
+  String get excusedAddDays;
+
+  /// Sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Edit excused days'**
+  String get excusedEditTitle;
+
+  /// Sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Add excused days'**
+  String get excusedAddTitle;
+
+  /// Row label
+  ///
+  /// In en, this message translates to:
+  /// **'First day'**
+  String get excusedFirstDayLabel;
+
+  /// Row label
+  ///
+  /// In en, this message translates to:
+  /// **'Last day'**
+  String get excusedLastDayLabel;
+
+  /// Last day of an ongoing stretch
+  ///
+  /// In en, this message translates to:
+  /// **'Still going'**
+  String get excusedStillGoing;
+
+  /// Button that opens the End sheet
+  ///
+  /// In en, this message translates to:
+  /// **'End now'**
+  String get excusedEndNow;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get excusedDelete;
+
+  /// Snackbar (with Undo)
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted.'**
+  String get excusedDeletedSnack;
+
+  /// Snackbar
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get excusedSavedSnack;
+
+  /// Tooltip of the arrow that moves a date back a day
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get excusedPreviousDay;
+
+  /// Tooltip of the arrow that moves a date forward a day
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get excusedNextDay;
+
+  /// Information page title
+  ///
+  /// In en, this message translates to:
+  /// **'How excused days work'**
+  String get excusedInfoTitle;
+
+  /// Information page intro
+  ///
+  /// In en, this message translates to:
+  /// **'When you\'re excused from some worship, your amals can pause. Paused days count as neither done nor missed, so your streaks wait for you.'**
+  String get excusedInfoIntro;
+
+  /// Info section heading
+  ///
+  /// In en, this message translates to:
+  /// **'When to use it'**
+  String get excusedInfo1Title;
+
+  /// Info section
+  ///
+  /// In en, this message translates to:
+  /// **'When you\'re excused from some worship: during a period, after childbirth, while ill or travelling, or while pregnant or nursing.'**
+  String get excusedInfo1Body;
+
+  /// Info section heading
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get excusedInfo2Title;
+
+  /// Info section. Use the same translated labels as the buttons and screens it names
+  ///
+  /// In en, this message translates to:
+  /// **'On Today, tap ⋮ and then Start excused days, or start from Settings › Excused days. Choose the reason and the first day: today, yesterday or an earlier date. Only one reason runs at a time. If two apply, choose the one that pauses more.'**
+  String get excusedInfo2Body;
+
+  /// Info section heading
+  ///
+  /// In en, this message translates to:
+  /// **'While you\'re excused'**
+  String get excusedInfo3Title;
+
+  /// Info section
+  ///
+  /// In en, this message translates to:
+  /// **'Paused amals gather in one Paused group at the bottom of Today, and their reminders stop. Everything else works as usual.'**
+  String get excusedInfo3Body;
+
+  /// Info section heading
+  ///
+  /// In en, this message translates to:
+  /// **'If you do a paused amal'**
+  String get excusedInfo4Title;
+
+  /// Info section; Did it / Count it must match the buttons
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Did it, then Count it. It counts like a normal day, and your streak grows.'**
+  String get excusedInfo4Body;
+
+  /// Info section heading
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get excusedInfo5Title;
+
+  /// Info section
+  ///
+  /// In en, this message translates to:
+  /// **'Tap End on the banner on Today and choose when it ended. If it ended partway through a day, tick the amals that were still excused that day. The rest count as usual.'**
+  String get excusedInfo5Body;
+
+  /// Info section heading
+  ///
+  /// In en, this message translates to:
+  /// **'What pauses'**
+  String get excusedInfo6Title;
+
+  /// Info section
+  ///
+  /// In en, this message translates to:
+  /// **'Each reason has its own list, kept for next time. We suggest prayers and fasts for Period and Postpartum, fasting and Jumu\'ah for Illness and Travel, and fasting for Pregnancy & nursing. Change any list in Settings › Excused days. The five daily prayers pause only for Period and Postpartum. A change also applies to your past excused days.'**
+  String get excusedInfo6Body;
+
+  /// Info section heading
+  ///
+  /// In en, this message translates to:
+  /// **'Your own reasons'**
+  String get excusedInfo7Title;
+
+  /// Info section
+  ///
+  /// In en, this message translates to:
+  /// **'Add one with your own name and icon from the bottom of the reason list. Nothing pauses for it until you choose. Hide reasons you don\'t need from ⋮ beside the reason.'**
+  String get excusedInfo7Body;
+
+  /// Info section heading
+  ///
+  /// In en, this message translates to:
+  /// **'Challenges'**
+  String get excusedInfo8Title;
+
+  /// Info section; 'Make up missed fasts' is the library challenge's name
+  ///
+  /// In en, this message translates to:
+  /// **'A paused challenge waits too: its deadline moves back a day for each excused day. Challenges tied to dates, like Ramadan, can\'t move, so their target gets smaller instead. You can add missed Ramadan fasts to Make up missed fasts.'**
+  String get excusedInfo8Body;
+
+  /// Info section heading
+  ///
+  /// In en, this message translates to:
+  /// **'Past excused days'**
+  String get excusedInfo9Title;
+
+  /// Info section
+  ///
+  /// In en, this message translates to:
+  /// **'See, fix or add them in Settings › Excused days › Past excused days.'**
+  String get excusedInfo9Body;
+
+  /// Info section heading
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get excusedInfo10Title;
+
+  /// Info section; keep the meaning exact: the app never sends it anywhere, the phone's own backup still includes it
+  ///
+  /// In en, this message translates to:
+  /// **'Muhasaba never sends your excused days anywhere. Notifications never mention them, and the banner on Today never says why. Like the rest of your Muhasaba data, they\'re part of the backups you export and of your phone\'s own backup.'**
+  String get excusedInfo10Body;
+
+  /// Info section heading
+  ///
+  /// In en, this message translates to:
+  /// **'About rulings'**
+  String get excusedInfo11Title;
+
+  /// Info section
+  ///
+  /// In en, this message translates to:
+  /// **'Muhasaba doesn\'t give rulings. Scholars differ on some questions, such as reading Quran during a period, or which prayers are due when it ends partway through a day. Follow your school, and ask a scholar you trust.'**
+  String get excusedInfo11Body;
+
+  /// Chip on the Insights score card
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{countText} excused day not counted} other{{countText} excused days not counted}}'**
+  String excusedNotCounted(num count, String countText);
+
+  /// Line under the current streak: the streak waited over excused days
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{waited {countText} day} other{waited {countText} days}}'**
+  String excusedWaited(num count, String countText);
+
+  /// Heatmap legend entry for excused days
+  ///
+  /// In en, this message translates to:
+  /// **'Excused'**
+  String get excusedLegend;
+
+  /// Pill on a challenge card when today is excused for it
+  ///
+  /// In en, this message translates to:
+  /// **'Paused · excused'**
+  String get excusedChallengePill;
+
+  /// Challenge card line: the deadline moved back
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{+{countText} day for excused days} other{+{countText} days for excused days}}'**
+  String excusedDaysAdded(num count, String countText);
+
+  /// Challenge card line for date-bound challenges
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{countText} excused day came off its target} other{{countText} excused days came off its target}}'**
+  String excusedCameOff(num count, String countText);
+
+  /// Suffix joined with ' · ': progress was logged on an excused day
+  ///
+  /// In en, this message translates to:
+  /// **'today counted'**
+  String get excusedTodayCounted;
+
+  /// Row on the amal and challenge forms; its value lists the reasons
+  ///
+  /// In en, this message translates to:
+  /// **'Pauses when excused'**
+  String get excusedPausesWhen;
+
+  /// Value of that row when no reason pauses it
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get excusedNever;
 }
 
 class _AppLocalizationsDelegate

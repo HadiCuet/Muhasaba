@@ -1,7 +1,9 @@
 import 'package:drift/drift.dart';
 
+import '../../domain/models/excuse.dart';
 import '../../domain/models/frequency.dart';
 import '../../domain/models/seed_option_sets.dart';
+import '../../domain/services/excuse_rules.dart';
 import 'database.dart';
 
 /// Inserts the first-run default amal list: the five fard prayers plus a
@@ -196,6 +198,48 @@ Future<void> seedOptionSets(AppDatabase db) async {
           ),
         );
       }
+    });
+  }
+}
+
+/// Inserts the built-in excuse reasons and fills each one's pause list with
+/// the suggestions for the amals and challenges already there. Idempotent: does
+/// nothing once any built-in reason exists.
+Future<void> seedExcuseReasons(AppDatabase db) async {
+  final existing = await (db.select(
+    db.excuseReasons,
+  )..where((r) => r.builtinKey.isNotNull())).get();
+  if (existing.isNotEmpty) return;
+
+  final now = DateTime.now().toUtc();
+  final amals = await db.select(db.amals).get();
+  final challenges = await db.select(db.challenges).get();
+  for (var i = 0; i < BuiltinReason.values.length; i++) {
+    final reason = BuiltinReason.values[i];
+    final id = await db
+        .into(db.excuseReasons)
+        .insert(
+          ExcuseReasonsCompanion.insert(
+            builtinKey: Value(reason.key),
+            icon: reason.icon,
+            sortOrder: Value(i),
+            createdAt: now,
+          ),
+        );
+    await db.batch((b) {
+      b.insertAll(db.excuseAmalPauses, [
+        for (final a in amals)
+          if (isSuggestedAmal(reason, a))
+            ExcuseAmalPausesCompanion.insert(reasonId: id, amalId: a.id),
+      ], mode: InsertMode.insertOrIgnore);
+      b.insertAll(db.excuseChallengePauses, [
+        for (final c in challenges)
+          if (isSuggestedChallenge(reason, c))
+            ExcuseChallengePausesCompanion.insert(
+              reasonId: id,
+              challengeId: c.id,
+            ),
+      ], mode: InsertMode.insertOrIgnore);
     });
   }
 }

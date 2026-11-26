@@ -12,6 +12,7 @@ import '../../app/providers.dart';
 import '../../app/widgets/max_width_body.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../domain/models/app_settings.dart';
+import '../../domain/models/excuse.dart';
 import '../../domain/services/daily_reminder.dart';
 import '../../domain/services/reminder_scheduler.dart';
 import '../../domain/services/reminder_sync.dart';
@@ -66,6 +67,9 @@ class _SettingsList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final excused = ref.watch(excusedDaysProvider).value;
+    final ongoing = excused?.ongoing;
+    final excusedSeen = ref.watch(excusedScreenSeenProvider).value ?? true;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -115,6 +119,19 @@ class _SettingsList extends ConsumerWidget {
                   );
                 }
               },
+            ),
+            _SettingsItem(
+              icon: '⏸️',
+              iconColor: Colors.blue,
+              title: l.excusedDays,
+              subtitle: ongoing == null
+                  ? l.excusedNotNow
+                  : l.excusedNowDay(
+                      lnum(context, ongoing.lengthAsOf(excused!.today)),
+                    ),
+              trailing: '',
+              badge: excusedSeen ? null : l.excusedNew,
+              onTap: () => context.pushNamed('excused'),
             ),
           ],
         ),
@@ -557,6 +574,7 @@ class _SettingsItem extends StatelessWidget {
     this.showChevron = true,
     required this.onTap,
     this.onLongPress,
+    this.badge,
   });
 
   final String icon;
@@ -565,6 +583,7 @@ class _SettingsItem extends StatelessWidget {
   final String? subtitle;
   final String trailing;
   final bool showChevron;
+  final String? badge;
   final VoidCallback onTap;
   final VoidCallback? onLongPress;
 
@@ -613,6 +632,21 @@ class _SettingsItem extends StatelessWidget {
                 ],
               ),
             ),
+            if (badge != null)
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.primary,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  badge!,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: theme.colorScheme.onPrimary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
             // Trailing value.
             Text(
               trailing,

@@ -136,6 +136,7 @@ final enhancedStatsProvider = FutureProvider.autoDispose<EnhancedSnapshot>((
   final amals = await _filteredAmals(ref, filter);
   final optionSets = await ref.watch(optionSetsProvider.future);
   final optionSetItems = await ref.watch(optionSetItemsProvider.future);
+  final excused = await ref.watch(excusedDaysProvider.future);
 
   return const EnhancedStatsService().compute(
     filter: filter,
@@ -146,6 +147,7 @@ final enhancedStatsProvider = FutureProvider.autoDispose<EnhancedSnapshot>((
     optionSets: optionSets,
     optionSetItems: optionSetItems,
     periodOffset: periodOffset,
+    excused: excused,
   );
 });
 
@@ -206,6 +208,7 @@ final dailyBreakdownProvider = FutureProvider.autoDispose
       final date = ref.watch(currentMuhasabaDateProvider);
       final db = ref.watch(appDatabaseProvider);
       final amals = await _filteredAmals(ref, filter);
+      final excused = await ref.watch(excusedDaysProvider.future);
 
       return const EnhancedStatsService().dailyBreakdownOnly(
         filter: filter,
@@ -214,6 +217,7 @@ final dailyBreakdownProvider = FutureProvider.autoDispose
         amals: amals,
         periodCompletionsOf: db.completionDao.getForAmalBetween,
         periodOffset: periodOffset,
+        excused: excused,
       );
     });
 

@@ -2406,4 +2406,765 @@ class AppLocalizationsTk extends AppLocalizations {
 
   @override
   String get challengeOutOfDays => 'Galan günler ýetenok';
+
+  @override
+  String get excusedDays => 'Sebäpli günler';
+
+  @override
+  String get excusedReasonPeriod => 'Aýbaşy';
+
+  @override
+  String get excusedReasonPostpartum => 'Çille';
+
+  @override
+  String get excusedReasonIllness => 'Kesel';
+
+  @override
+  String get excusedReasonTravel => 'Sapar';
+
+  @override
+  String get excusedReasonPregnancy => 'Göwrelilik we emdirmek';
+
+  @override
+  String get excusedMenuStart => 'Sebäpli günleri başlatmak';
+
+  @override
+  String get excusedMenuEnd => 'Sebäpli günleri gutarmak';
+
+  @override
+  String get excusedMenuSettings => 'Sebäpli günleriň sazlamalary';
+
+  @override
+  String excusedBannerTitle(String day) {
+    return 'Sebäpli günler · $day gün';
+  }
+
+  @override
+  String excusedBannerSince(String date) {
+    return '$date senesinden bäri';
+  }
+
+  @override
+  String get excusedBannerSinceToday => 'Bu günden bäri';
+
+  @override
+  String excusedPausedToday(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amal bu gün togtadyldy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedPrayersStayOn => 'namazlar dowam edýär';
+
+  @override
+  String get excusedEnd => 'Gutarmak';
+
+  @override
+  String get excusedPausedGroup => 'Togtadylanlar';
+
+  @override
+  String excusedCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText hasaba alyndy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedShowLess => 'Azrak görkezmek';
+
+  @override
+  String get excusedRowHint =>
+      'Sebäpli günleriňizde togtadyldy. Eden bolsaňyz, «Etdim» düwmesine basyň.';
+
+  @override
+  String get excusedDidIt => 'Etdim';
+
+  @override
+  String get excusedCountItToday => 'Bu gün üçin hasaba alynsynmy?';
+
+  @override
+  String get excusedCountItDay => 'Bu sene üçin hasaba alynsynmy?';
+
+  @override
+  String get excusedCountItBody => 'Adaty gündäki ýaly tapgyryňyza goşulýar.';
+
+  @override
+  String get excusedCountIt => 'Hasaba almak';
+
+  @override
+  String get excusedNoLongerExcused => 'Sebäpli günler gutardymy?';
+
+  @override
+  String excusedCountedSnack(String amal) {
+    return '$amal bu gün üçin hasaba alyndy.';
+  }
+
+  @override
+  String get excusedCountedTag => 'Hasaba alyndy';
+
+  @override
+  String get excusedUndo => 'Yzyna almak';
+
+  @override
+  String get excusedTodayOnly =>
+      'Diňe bu gün sebäpli. Ertir hemme zat adatdakysy ýaly.';
+
+  @override
+  String get excusedDayLine => 'Sebäpli gün';
+
+  @override
+  String get excusedStartTitle => 'Sebäpli günleri başlatmak';
+
+  @override
+  String get excusedHowItWorks => 'Nähili işleýär';
+
+  @override
+  String get excusedReason => 'Sebäp';
+
+  @override
+  String get excusedNewReason => 'Täze sebäp';
+
+  @override
+  String get excusedFirstDay => 'Ilkinji sebäpli gün';
+
+  @override
+  String get excusedToday => 'Bu gün';
+
+  @override
+  String get excusedYesterday => 'Düýn';
+
+  @override
+  String get excusedPickDate => 'Sene saýlamak';
+
+  @override
+  String get excusedSuggestedSetup => 'Teklip edilen sazlama';
+
+  @override
+  String get excusedSetupLastTime => 'Geçen gezekki sazlamaňyz';
+
+  @override
+  String get excusedYourSetup => 'Öz sazlamaňyz';
+
+  @override
+  String excusedAmalsPause(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amal togtaýar',
+      one: '$countText amal togtaýar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChange => 'Üýtgetmek';
+
+  @override
+  String get excusedChoose => 'Saýlamak';
+
+  @override
+  String get excusedNothingPausesYet => 'Entek hiç zat togtamaýar';
+
+  @override
+  String get excusedChooseFirst =>
+      'Ilki bu sebäp üçin näme togtaýandygyny saýlaň.';
+
+  @override
+  String get excusedSavedForNextTime => 'Indiki gezek üçin saklandy.';
+
+  @override
+  String get excusedStart => 'Başlatmak';
+
+  @override
+  String excusedOverlaps(String range) {
+    return '$range aralygyndaky sebäpli günler bilen gabat gelýär.';
+  }
+
+  @override
+  String excusedStartedSnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amal togtadyldy. Tapgyrlaryňyz garaşar.',
+      one: '$countText amal togtadyldy. Tapgyrlaryňyz garaşar.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedWhatPauses => 'Näme togtaýar';
+
+  @override
+  String get excusedDone => 'Taýýar';
+
+  @override
+  String get excusedCategoryHeader => 'Kategoriýa';
+
+  @override
+  String get excusedPauseHeader => 'Togtatmak';
+
+  @override
+  String excusedStateAll(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amalyň hemmesi togtaýar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedStateSome(num count, String countText, String totalText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$totalText amaldan $countText togtaýar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedStateNone => 'Hiç biri togtamaýar';
+
+  @override
+  String excusedStateOne(String amal) {
+    return '$amal togtaýar';
+  }
+
+  @override
+  String excusedAlwaysOn(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amal hemişe dowam edýär',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChallenges => 'Maksatlar';
+
+  @override
+  String get excusedLockedSnack =>
+      'Bäş wagt namaz diňe Aýbaşy we Çille üçin togtaýar.';
+
+  @override
+  String get excusedNoteQuranPeriod =>
+      'Aýbaşy döwründe Kuran okamak barada alymlar dürli pikirde. Öz mezhebiňize eýeriň.';
+
+  @override
+  String get excusedNoteQuranPostpartum =>
+      'Çaga dogurandan soň Kuran okamak barada alymlar dürli pikirde. Öz mezhebiňize eýeriň.';
+
+  @override
+  String get excusedNoteSalahIllness =>
+      'Bäş wagt namaz dowam edýär. Oturyp ýa-da ýatyp okalan namaz hem hasaba alynýar.';
+
+  @override
+  String get excusedNoteSalahTravel =>
+      'Bäş wagt namaz dowam edýär. Gysgaldyp okalan namaz hem hasaba alynýar.';
+
+  @override
+  String get excusedNoteSunnahTravel =>
+      'Köp adam saparda Bamdat namazynyň sünnetinden we Witr namazyndan başga nafyl namazlary okamaýar.';
+
+  @override
+  String get excusedNoteSalahPregnancy =>
+      'Göwrelilik we emdirmek oraza tutmazlyga sebäp bolýar, namaz okamazlyga däl.';
+
+  @override
+  String get excusedNoteSalahCustom =>
+      'Bäş wagt namazy diňe Aýbaşy we Çille togtadýar.';
+
+  @override
+  String get excusedNew => 'TÄZE';
+
+  @override
+  String excusedNowDay(String day) {
+    return 'Sebäpli günler dowam edýär · $day gün';
+  }
+
+  @override
+  String get excusedNotNow => 'Häzir sebäpli gün däl';
+
+  @override
+  String get excusedNotNowBody =>
+      'Sebäpli günleriňiz başlanda, şu ýerden ýa-da «Bu gün» sahypasyndaky menýudan başladyň. Aşakdaky amallar togtaýar we hiç zat sypdyrylan hasaplanmaýar.';
+
+  @override
+  String excusedSince(String date) {
+    return '$date senesinden bäri';
+  }
+
+  @override
+  String get excusedResetToSuggested => 'Teklip edileni dikeltmek';
+
+  @override
+  String get excusedHide => 'Başlanda gizlemek';
+
+  @override
+  String get excusedShow => 'Başlanda görkezmek';
+
+  @override
+  String get excusedRename => 'Adyny üýtgetmek';
+
+  @override
+  String get excusedDeleteReason => 'Sebäbi pozmak';
+
+  @override
+  String get excusedEndFirst => 'Ilki sebäpli günleri gutaryň.';
+
+  @override
+  String get excusedHidden => 'Gizlenen';
+
+  @override
+  String get excusedHiddenLine =>
+      'Başlanda görkezilmeýär. Ýene görkezmek üçin menýuny ulanyň.';
+
+  @override
+  String excusedPauseForReason(num count, String countText, String reason) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$reason üçin $countText amal togtaýar',
+      one: '$reason üçin $countText amal togtaýar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedNothingForReason(String reason) {
+    return '$reason üçin entek hiç zat togtamaýar';
+  }
+
+  @override
+  String get excusedSuggested => 'Teklip edilen';
+
+  @override
+  String get excusedResetSnack => 'Teklip edilen sazlama dikeldildi.';
+
+  @override
+  String get excusedSavedAsYouGo =>
+      'Üýtgeşmeler derrew saklanýar we indiki gezek ulanylýar.';
+
+  @override
+  String get excusedChoicesReplace =>
+      'Siziň saýlanlaryňyz biziň tekliplerimiziň ýerini tutýar.';
+
+  @override
+  String get excusedPast => 'Geçen sebäpli günler';
+
+  @override
+  String excusedPastSummary(num count, String countText, String range) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText ýazgy · iň soňkusy $range',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedNoneYet => 'Entek ýok';
+
+  @override
+  String get excusedFooter =>
+      'Bildirişlerde sebäpli günler hiç haçan agzalmaýar.';
+
+  @override
+  String excusedAddedSnack(String name) {
+    return '«$name» goşuldy. Onuň üçin näme togtaýandygyny saýlaň.';
+  }
+
+  @override
+  String excusedDeletedReasonSnack(String name) {
+    return '«$name» pozuldy.';
+  }
+
+  @override
+  String get excusedRenameReason => 'Sebäbiň adyny üýtgetmek';
+
+  @override
+  String get excusedName => 'At';
+
+  @override
+  String get excusedIcon => 'Nyşan';
+
+  @override
+  String get excusedMore => 'Köpräk';
+
+  @override
+  String get excusedCreate => 'Döretmek';
+
+  @override
+  String get excusedNameTaken => 'Sizde bu atly sebäp eýýäm bar.';
+
+  @override
+  String get excusedChooseIcon => 'Nyşan saýlaň';
+
+  @override
+  String get excusedIconsHealth => 'Saglyk';
+
+  @override
+  String get excusedIconsTravel => 'Sapar';
+
+  @override
+  String get excusedIconsFamily => 'Maşgala we öý';
+
+  @override
+  String get excusedIconsStudy => 'Okuw we iş';
+
+  @override
+  String get excusedIconsRest => 'Dynç alyş we keýp';
+
+  @override
+  String get excusedIconsWorship => 'Ybadat';
+
+  @override
+  String get excusedIconsNature => 'Tebigat';
+
+  @override
+  String get excusedEndTitle => 'Sebäpli günleri gutarmak';
+
+  @override
+  String excusedEndSubtitle(String reason, String day, String date) {
+    return '$reason · $day gün · $date senesinden bäri';
+  }
+
+  @override
+  String get excusedWhenEnded => 'Haçan gutardy?';
+
+  @override
+  String get excusedWhichToday => 'Bu gün haýsy amallar üçin sebäbiňiz bardy?';
+
+  @override
+  String get excusedWhichYesterday =>
+      'Düýn haýsy amallar üçin sebäbiňiz bardy?';
+
+  @override
+  String excusedWhichOn(String date) {
+    return '$date senesinde haýsy amallar üçin sebäbiňiz bardy?';
+  }
+
+  @override
+  String get excusedEndNote =>
+      'Sebäpli günler günüň ortasynda gutaranda haýsy namazlaryň okalmalydygy barada mezhepler dürli pikirde. Öz mezhebiňize eýeriň.';
+
+  @override
+  String get excusedAllCountToday =>
+      'Bu gün hemme zat adatdakysy ýaly hasaplanýar.';
+
+  @override
+  String get excusedAllCountYesterday =>
+      'Düýn üçin hemme zat adatdakysy ýaly hasaplanýar.';
+
+  @override
+  String excusedAllCountOn(String date) {
+    return '$date senesi üçin hemme zat adatdakysy ýaly hasaplanýar.';
+  }
+
+  @override
+  String get excusedWontCount => 'Sypdyrylan hasaplanmaz:';
+
+  @override
+  String get excusedCountToday => 'Bu gün adatdakysy ýaly hasaplanýar:';
+
+  @override
+  String get excusedCountYesterday => 'Düýn üçin adatdakysy ýaly hasaplanýar:';
+
+  @override
+  String excusedCountOn(String date) {
+    return '$date senesi üçin adatdakysy ýaly hasaplanýar:';
+  }
+
+  @override
+  String get excusedNothingMissedToday =>
+      'Bu gün hiç zat sypdyrylan hasaplanmaýar.';
+
+  @override
+  String get excusedNothingMissedYesterday =>
+      'Düýn üçin hiç zat sypdyrylan hasaplanmaýar.';
+
+  @override
+  String excusedNothingMissedOn(String date) {
+    return '$date senesi üçin hiç zat sypdyrylan hasaplanmaýar.';
+  }
+
+  @override
+  String get excusedTodayNormal => 'Bu gün adaty gün hasaplanýar.';
+
+  @override
+  String get excusedDaysAfterNormal =>
+      'Ondan soňky günler adatdakysy ýaly hasaplanýar.';
+
+  @override
+  String get excusedListSeparator => ', ';
+
+  @override
+  String excusedListAnd(String items, String last) {
+    return '$items we $last';
+  }
+
+  @override
+  String excusedRamadanOffer(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$countText sebäpli gün ýetilmeli sandan aýryldy. Olary kaza orazalaryňyza goşup bilersiňiz.',
+      one:
+          '$countText sebäpli gün ýetilmeli sandan aýryldy. Ony kaza orazalaryňyza goşup bilersiňiz.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedRamadanAdd(String countText, String title) {
+    return '«$title» maksadyna $countText goşmak';
+  }
+
+  @override
+  String excusedRamadanAdded(String title) {
+    return '«$title» maksadyna goşuldy';
+  }
+
+  @override
+  String get excusedEndedSnack =>
+      'Sebäpli günler gutardy. Bu gün hemme zat adatdakysy ýaly hasaplanýar.';
+
+  @override
+  String excusedEndedOneSnack(String amal) {
+    return 'Sebäpli günler gutardy. $amal bu gün üçin togtadylan bolup galýar.';
+  }
+
+  @override
+  String excusedEndedManySnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Sebäpli günler gutardy. $countText amal bu gün üçin togtadylan bolup galýar.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedEndedEarlierSnack =>
+      'Sebäpli günler gutardy. Bu gün adatdakysy ýaly hasaplanýar.';
+
+  @override
+  String get excusedPastEmpty => 'Entek sebäpli gün ýok.';
+
+  @override
+  String excusedRangeNow(String start) {
+    return '$start – häzir';
+  }
+
+  @override
+  String excusedDayCount(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText gün',
+      one: '$countText gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedDaysSoFar(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText gün boldy',
+      one: '$countText gün boldy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedAddDays => 'Günleri goşmak';
+
+  @override
+  String get excusedEditTitle => 'Sebäpli günleri üýtgetmek';
+
+  @override
+  String get excusedAddTitle => 'Sebäpli günleri goşmak';
+
+  @override
+  String get excusedFirstDayLabel => 'Ilkinji gün';
+
+  @override
+  String get excusedLastDayLabel => 'Soňky gün';
+
+  @override
+  String get excusedStillGoing => 'Dowam edýär';
+
+  @override
+  String get excusedEndNow => 'Häzir gutarmak';
+
+  @override
+  String get excusedDelete => 'Pozmak';
+
+  @override
+  String get excusedDeletedSnack => 'Pozuldy.';
+
+  @override
+  String get excusedSavedSnack => 'Saklandy.';
+
+  @override
+  String get excusedPreviousDay => 'Öňki gün';
+
+  @override
+  String get excusedNextDay => 'Indiki gün';
+
+  @override
+  String get excusedInfoTitle => 'Sebäpli günler nähili işleýär';
+
+  @override
+  String get excusedInfoIntro =>
+      'Käbir ybadatlary etmezlige sebäbiňiz bolanda, amallaryňyz togtap biler. Togtadylan günler ne ýerine ýetirilen, ne-de sypdyrylan hasaplanýar, şonuň üçin tapgyrlaryňyz size garaşýar.';
+
+  @override
+  String get excusedInfo1Title => 'Haçan ulanmaly';
+
+  @override
+  String get excusedInfo1Body =>
+      'Käbir ybadatlary etmezlige sebäbiňiz bolanda: aýbaşy döwründe, çaga dogurandan soň, kesel ýa-da saparda bolanyňyzda, göwreli ýa-da çaga emdirýän wagtyňyzda.';
+
+  @override
+  String get excusedInfo2Title => 'Başlatmak';
+
+  @override
+  String get excusedInfo2Body =>
+      '«Bu gün» sahypasynda ⋮ basyp, «Sebäpli günleri başlatmak» saýlaň ýa-da «Sazlamalar › Sebäpli günler» bölüminden başladyň. Sebäbi we ilkinji güni saýlaň: bu gün, düýn ýa-da has öňki bir sene. Bir wagtda diňe bir sebäp işjeň bolup bilýär. Iki sebäp gabat gelse, köpräk zady togtadýanyny saýlaň.';
+
+  @override
+  String get excusedInfo3Title => 'Sebäpli günlerde';
+
+  @override
+  String get excusedInfo3Body =>
+      'Togtadylan amallar «Bu gün» sahypasynyň aşagyndaky «Togtadylanlar» toparyna ýygnanýar we olar üçin ýatlatma gelmeýär. Galan ähli zat adatdakysy ýaly işleýär.';
+
+  @override
+  String get excusedInfo4Title => 'Togtadylan amaly ýerine ýetirseňiz';
+
+  @override
+  String get excusedInfo4Body =>
+      'Ilki «Etdim», soňra «Hasaba almak» düwmesine basyň. Ol adaty gündäki ýaly hasaplanýar we tapgyryňyz uzalýar.';
+
+  @override
+  String get excusedInfo5Title => 'Gutarmak';
+
+  @override
+  String get excusedInfo5Body =>
+      '«Bu gün» sahypasyndaky zolakda «Gutarmak» düwmesine basyň we haçan gutarandygyny saýlaň. Eger günüň ortasynda gutaran bolsa, şol gün entek sebäbiňiz bolan amallary belläň. Galanlary adatdakysy ýaly hasaplanýar.';
+
+  @override
+  String get excusedInfo6Title => 'Näme togtaýar';
+
+  @override
+  String get excusedInfo6Body =>
+      'Her sebäbiň öz sanawy bar we ol indiki gezek üçin saklanýar. Aýbaşy we Çille üçin namazlary we orazalary, Kesel we Sapar üçin orazany we Juma namazyny, Göwrelilik we emdirmek üçin bolsa orazany teklip edýäris. Islendik sanawy «Sazlamalar › Sebäpli günler» bölüminde üýtgedip bilersiňiz. Bäş wagt namaz diňe Aýbaşy we Çille üçin togtaýar. Üýtgeşme geçen sebäpli günleriňize-de degişli bolýar.';
+
+  @override
+  String get excusedInfo7Title => 'Öz sebäpleriňiz';
+
+  @override
+  String get excusedInfo7Body =>
+      'Sebäpler sanawynyň aşagyndan islän adyňyzy we nyşanyňyzy berip, täze sebäp goşuň. Siz saýlaýançaňyz onuň üçin hiç zat togtamaýar. Gerek däl sebäpleri ýanyndaky ⋮ arkaly gizläň.';
+
+  @override
+  String get excusedInfo8Title => 'Maksatlar';
+
+  @override
+  String get excusedInfo8Body =>
+      'Togtadylan maksat hem garaşýar: her sebäpli gün üçin onuň möhleti bir gün uzalýar. Ramazan ýaly belli senelere bagly maksatlar süýşüp bilmeýär, şonuň üçin olaryň ýetilmeli sany azalýar. Ramazanda tutulmadyk orazalary «Kaza orazalaryny tutmak» maksadyna goşup bilersiňiz.';
+
+  @override
+  String get excusedInfo9Title => 'Geçen sebäpli günler';
+
+  @override
+  String get excusedInfo9Body =>
+      'Olary «Sazlamalar › Sebäpli günler › Geçen sebäpli günler» bölüminde görüp, düzedip ýa-da goşup bilersiňiz.';
+
+  @override
+  String get excusedInfo10Title => 'Gizlilik';
+
+  @override
+  String get excusedInfo10Body =>
+      'Muhasaba sebäpli günleriňizi hiç ýere ibermeýär. Bildirişlerde olar hiç haçan agzalmaýar, «Bu gün» sahypasyndaky zolak hem sebäbini hiç haçan görkezmeýär. Muhasabadaky beýleki maglumatlaryňyz ýaly, olar hem özüňiz döredýän ätiýaçlyk nusgalaryna we telefonyňyzyň öz ätiýaçlyk nusgasyna girýär.';
+
+  @override
+  String get excusedInfo11Title => 'Hökümler barada';
+
+  @override
+  String get excusedInfo11Body =>
+      'Muhasaba höküm bermeýär. Käbir meselelerde alymlar dürli pikirde, meselem, aýbaşy döwründe Kuran okamak ýa-da sebäpli günler günüň ortasynda gutaranda haýsy namazlaryň okalmalydygy barada. Öz mezhebiňize eýeriň we ynanýan alymyňyzdan soraň.';
+
+  @override
+  String excusedNotCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText sebäpli gün hasaba alynmady',
+      one: '$countText sebäpli gün hasaba alynmady',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedWaited(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText gün garaşdy',
+      one: '$countText gün garaşdy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedLegend => 'Sebäpli';
+
+  @override
+  String get excusedChallengePill => 'Togtadyldy · sebäpli';
+
+  @override
+  String excusedDaysAdded(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sebäpli günler üçin +$countText gün',
+      one: 'Sebäpli günler üçin +$countText gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedCameOff(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText sebäpli gün ýetilmeli sandan aýryldy',
+      one: '$countText sebäpli gün ýetilmeli sandan aýryldy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedTodayCounted => 'bu gün hasaba alyndy';
+
+  @override
+  String get excusedPausesWhen => 'Sebäpli günlerde togtaýar';
+
+  @override
+  String get excusedNever => 'Hiç haçan';
 }

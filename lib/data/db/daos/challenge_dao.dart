@@ -66,6 +66,31 @@ class ChallengeDao extends DatabaseAccessor<AppDatabase>
         .watch();
   }
 
+  Future<List<ChallengeEntryRow>> getEntries(int challengeId) {
+    return (select(
+      challengeEntries,
+    )..where((e) => e.challengeId.equals(challengeId))).get();
+  }
+
+  /// challengeId → day keys (`ExcusedDays.dayKey`) with progress logged.
+  Stream<Map<int, Set<int>>> watchLoggedDays() =>
+      select(challengeEntries).watch().map(_loggedDays);
+
+  Future<Map<int, Set<int>>> getLoggedDays() async =>
+      _loggedDays(await select(challengeEntries).get());
+
+  static Map<int, Set<int>> _loggedDays(List<ChallengeEntryRow> rows) {
+    final byChallenge = <int, Set<int>>{};
+    for (final e in rows) {
+      if (e.amount <= 0) continue;
+      final d = e.muhasabaDate;
+      (byChallenge[e.challengeId] ??= <int>{}).add(
+        d.year * 10000 + d.month * 100 + d.day,
+      );
+    }
+    return byChallenge;
+  }
+
   Future<ChallengeEntryRow?> getEntry(int challengeId, DateTime date) {
     return (select(challengeEntries)..where(
           (e) =>

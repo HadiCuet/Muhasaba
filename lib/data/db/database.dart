@@ -7,6 +7,7 @@ import 'daos/amal_dao.dart';
 import 'daos/category_dao.dart';
 import 'daos/challenge_dao.dart';
 import 'daos/completion_dao.dart';
+import 'daos/excuse_dao.dart';
 import 'daos/hidden_day_dao.dart';
 import 'daos/option_set_dao.dart';
 import 'daos/settings_dao.dart';
@@ -26,6 +27,11 @@ part 'database.g.dart';
     ChallengeEntries,
     OptionSets,
     OptionSetItems,
+    ExcuseReasons,
+    ExcuseAmalPauses,
+    ExcuseChallengePauses,
+    ExcusedSpans,
+    ExcusedSpanLastDay,
   ],
   daos: [
     AmalDao,
@@ -35,6 +41,7 @@ part 'database.g.dart';
     SettingsDao,
     ChallengeDao,
     OptionSetDao,
+    ExcuseDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -42,7 +49,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'muhasaba'));
 
   @override
-  int get schemaVersion => 12;
+  int get schemaVersion => 13;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -51,6 +58,7 @@ class AppDatabase extends _$AppDatabase {
       await seedInitialAmals(this);
       await seedCategories(this);
       await seedOptionSets(this);
+      await seedExcuseReasons(this);
     },
     onUpgrade: (m, from, to) async {
       // All DDL below is guarded with existence checks so the migration is
@@ -217,6 +225,18 @@ class AppDatabase extends _$AppDatabase {
             [name, icon],
           );
         }
+      }
+      if (from < 13) {
+        for (final (name, table) in <(String, TableInfo)>[
+          ('excuse_reasons', excuseReasons),
+          ('excuse_amal_pauses', excuseAmalPauses),
+          ('excuse_challenge_pauses', excuseChallengePauses),
+          ('excused_spans', excusedSpans),
+          ('excused_span_last_day', excusedSpanLastDay),
+        ]) {
+          if (!await _hasTable(name)) await m.createTable(table);
+        }
+        await seedExcuseReasons(this);
       }
     },
     beforeOpen: (details) async {

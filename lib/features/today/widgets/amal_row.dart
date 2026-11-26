@@ -13,6 +13,7 @@ import '../../../domain/utils/localized_option_label.dart';
 import '../../../app/providers.dart';
 import '../../../app/widgets/option_chip_row.dart';
 import '../../../app/widgets/stepper_field.dart';
+import 'dashed_border.dart';
 
 /// Single amal row rendered as a tappable card.
 ///
@@ -40,6 +41,9 @@ class AmalRowTile extends ConsumerStatefulWidget {
     required this.onChoiceChanged,
     this.streak,
     this.stepperKey,
+    this.onCount,
+    this.onEndExcused,
+    this.pastDay = false,
   });
 
   final TodayRow row;
@@ -66,12 +70,24 @@ class AmalRowTile extends ConsumerStatefulWidget {
   /// Tutorial anchor for the count stepper. Non-null on exactly one row.
   final Key? stepperKey;
 
+  /// Counts a paused amal from its "Count it" panel, with the option picked
+  /// when it needs one.
+  final ValueChanged<int?>? onCount;
+
+  /// The panel's "End excused days" link; hidden when null.
+  final VoidCallback? onEndExcused;
+
+  /// A date other than today (Insights › Daily): the panel asks about "this
+  /// day".
+  final bool pastDay;
+
   @override
   ConsumerState<AmalRowTile> createState() => _AmalRowTileState();
 }
 
 class _AmalRowTileState extends ConsumerState<AmalRowTile> {
   bool _noteExpanded = false;
+  bool _countOpen = false;
   late TextEditingController _noteController;
 
   @override
@@ -83,6 +99,7 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
   @override
   void didUpdateWidget(AmalRowTile oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (!widget.row.isPausedIdle) _countOpen = false;
     // Sync controller when note changes externally and we're not editing.
     if (!_noteExpanded && widget.row.note != oldWidget.row.note) {
       _noteController.text = widget.row.note ?? '';
@@ -130,6 +147,19 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
       HapticFeedback.selectionClick();
     }
     widget.onProgressChanged(newProgress);
+  }
+
+  void _pausedHint() {
+    final l = AppLocalizations.of(context);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(l.excusedRowHint)));
+  }
+
+  void _count([int? itemId]) {
+    HapticFeedback.mediumImpact();
+    setState(() => _countOpen = false);
+    widget.onCount?.call(itemId);
   }
 
   void _expandNote() {
@@ -185,6 +215,7 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
     final amal = row.amal;
     final theme = Theme.of(context);
     final isDone = row.isCompleted;
+    final pausedIdle = row.isPausedIdle;
 
     // Progressive tint: lerp surface → primaryContainer by progress ratio.
     final progress01 = row.fraction;
@@ -206,6 +237,10 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
         : amal.isSimple
         ? '$title, ${isDone ? l.completed : l.notCompleted}'
         : '$title, ${l.progressOf(lnum(context, row.progress), lnum(context, amal.target))}';
+    if (pausedIdle) semanticsLabel = '$title, ${l.excusedPausedGroup}';
+    if (row.isCounted) {
+      semanticsLabel = '$semanticsLabel, ${l.excusedCountedTag}';
+    }
     if (row.optionItemId != null) {
       final items =
           ref.watch(optionSetItemsProvider).value ?? const <OptionSetItemRow>[];
@@ -240,11 +275,16 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
         label: semanticsLabel,
         button: true,
         child: Card(
-          color: cardColor,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-            side: BorderSide(color: borderColor),
-          ),
+          color: pausedIdle ? theme.colorScheme.surface : cardColor,
+          shape: pausedIdle
+              ? DashedBorder(
+                  color: theme.colorScheme.outline,
+                  borderRadius: BorderRadius.circular(12),
+                )
+              : RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: BorderSide(color: borderColor),
+                ),
           clipBehavior: Clip.antiAlias,
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -252,7 +292,7 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
               // Main tappable row.
               InkWell(
                 borderRadius: BorderRadius.circular(12),
-                onTap: _toggleCompletion,
+                onTap: pausedIdle ? _pausedHint : _toggleCompletion,
                 onDoubleTap: widget.onEdit,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
@@ -262,7 +302,13 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
                   child: Row(
                     children: [
                       // Leading amal icon (emoji) — always present since v4.
-                      Text(amal.icon, style: const TextStyle(fontSize: 22)),
+                      Opacity(
+                        opacity: pausedIdle ? 0.5 : 1,
+                        child: Text(
+                          amal.icon,
+                          style: const TextStyle(fontSize: 22),
+                        ),
+                      ),
                       const SizedBox(width: 10),
 
                       // Title + optional note preview + streak badge.
@@ -278,7 +324,10 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
                                     style: theme.textTheme.bodyLarge?.copyWith(
                                       fontWeight: FontWeight.w600,
                                       // No strikethrough — just dim when done.
-                                      color: isDone
+                                      color: pausedIdle
+                                          ? theme.colorScheme.onSurfaceVariant
+                                                .withValues(alpha: 0.7)
+                                          : isDone
                                           ? theme.colorScheme.onSurfaceVariant
                                           : theme.colorScheme.onSurface,
                                     ),
@@ -291,7 +340,12 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
                                   _StreakBadge(
                                     streak: widget.streak!,
                                     row: row,
+                                    paused: pausedIdle,
                                   ),
+                                ],
+                                if (row.isCounted) ...[
+                                  const SizedBox(width: 6),
+                                  _CountedTag(label: l.excusedCountedTag),
                                 ],
                               ],
                             ),
@@ -332,7 +386,8 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
                             if (amal.optionSetId != null &&
                                 amal.requireChoice &&
                                 row.optionItemId == null &&
-                                !isDone)
+                                !isDone &&
+                                !pausedIdle)
                               Text(
                                 l.choiceNeeded,
                                 style: theme.textTheme.labelSmall?.copyWith(
@@ -358,7 +413,15 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
                       ),
 
                       // Trailing controls.
-                      if (!amal.isSimple) ...[
+                      if (pausedIdle) ...[
+                        ExcludeSemantics(child: _noteToggle(theme)),
+                        _DidItButton(
+                          label: l.excusedDidIt,
+                          pressed: _countOpen,
+                          onPressed: () =>
+                              setState(() => _countOpen = !_countOpen),
+                        ),
+                      ] else if (!amal.isSimple) ...[
                         // Note toggle for amals whose amount is stepped.
                         ExcludeSemantics(child: _noteToggle(theme)),
                         ExcludeSemantics(
@@ -402,12 +465,20 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
                 ),
               ),
 
-              if (amal.optionSetId != null)
+              if (amal.optionSetId != null && !pausedIdle)
                 OptionChipRow(
                   setId: amal.optionSetId!,
                   selectedItemId: row.optionItemId,
                   onChanged: widget.onChoiceChanged,
                 ),
+
+              AnimatedSize(
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeInOut,
+                child: _countOpen
+                    ? _buildCountPanel(theme)
+                    : const SizedBox.shrink(),
+              ),
 
               // Inline note section (expandable).
               AnimatedSize(
@@ -420,6 +491,101 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildCountPanel(ThemeData theme) {
+    final l = AppLocalizations.of(context);
+    final amal = widget.row.amal;
+    final needsChoice = amal.optionSetId != null && amal.requireChoice;
+    final muted = theme.colorScheme.onSurfaceVariant;
+    return Container(
+      width: double.infinity,
+      color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.6),
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 12, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            widget.pastDay ? l.excusedCountItDay : l.excusedCountItToday,
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 6),
+            child: Text(
+              l.excusedCountItBody,
+              style: theme.textTheme.bodySmall?.copyWith(color: muted),
+            ),
+          ),
+          if (needsChoice) ...[
+            const SizedBox(height: 10),
+            OptionChipRow(
+              setId: amal.optionSetId!,
+              selectedItemId: null,
+              onChanged: (itemId) {
+                if (itemId != null) _count(itemId);
+              },
+            ),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: TextButton(
+                onPressed: () => setState(() => _countOpen = false),
+                child: Text(l.cancel),
+              ),
+            ),
+          ] else
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButton(
+                  onPressed: () => setState(() => _countOpen = false),
+                  child: Text(l.cancel),
+                ),
+                const SizedBox(width: 4),
+                FilledButton.tonal(
+                  onPressed: () => _count(),
+                  child: Text(l.excusedCountIt),
+                ),
+              ],
+            ),
+          if (widget.onEndExcused != null) ...[
+            Divider(height: 12, color: theme.colorScheme.outlineVariant),
+            Padding(
+              padding: const EdgeInsetsDirectional.only(bottom: 2),
+              child: Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    '${l.excusedNoLongerExcused} ',
+                    style: theme.textTheme.bodySmall?.copyWith(color: muted),
+                  ),
+                  InkWell(
+                    onTap: () {
+                      setState(() => _countOpen = false);
+                      widget.onEndExcused!();
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        l.excusedMenuEnd,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.primary,
+                          fontWeight: FontWeight.w700,
+                          decoration: TextDecoration.underline,
+                          decorationColor: theme.colorScheme.primary,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }
@@ -483,10 +649,17 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
 // ---------------------------------------------------------------------------
 
 class _StreakBadge extends StatelessWidget {
-  const _StreakBadge({required this.streak, required this.row});
+  const _StreakBadge({
+    required this.streak,
+    required this.row,
+    this.paused = false,
+  });
 
   final int streak;
   final TodayRow row;
+
+  /// Paused today: the streak waits, so it shows a pause sign.
+  final bool paused;
 
   @override
   Widget build(BuildContext context) {
@@ -497,19 +670,92 @@ class _StreakBadge extends StatelessWidget {
       Frequency.weekly => l.streakUnitW,
       Frequency.monthly => l.streakUnitM,
     };
+    final fg = paused
+        ? theme.colorScheme.onSurfaceVariant
+        : theme.colorScheme.onTertiaryContainer;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
       decoration: BoxDecoration(
-        color: theme.colorScheme.tertiaryContainer,
+        color: paused
+            ? theme.colorScheme.surfaceContainerHighest
+            : theme.colorScheme.tertiaryContainer,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (paused) ...[
+            Icon(Icons.pause_rounded, size: 11, color: fg),
+            const SizedBox(width: 2),
+          ],
+          Text(
+            '${lnum(context, streak)}$unit',
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: fg,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CountedTag extends StatelessWidget {
+  const _CountedTag({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.secondaryContainer,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(
-        '${lnum(context, streak)}$unit',
+        label,
         style: theme.textTheme.labelSmall?.copyWith(
-          color: theme.colorScheme.onTertiaryContainer,
-          fontWeight: FontWeight.w600,
+          color: theme.colorScheme.onSecondaryContainer,
+          fontWeight: FontWeight.w700,
         ),
       ),
+    );
+  }
+}
+
+class _DidItButton extends StatelessWidget {
+  const _DidItButton({
+    required this.label,
+    required this.pressed,
+    required this.onPressed,
+  });
+
+  final String label;
+  final bool pressed;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    const style = ButtonStyle(
+      visualDensity: VisualDensity.compact,
+      padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 14)),
+    );
+    return Semantics(
+      toggled: pressed,
+      child: pressed
+          ? FilledButton.tonal(
+              style: style,
+              onPressed: onPressed,
+              child: Text(label),
+            )
+          : OutlinedButton(
+              style: style,
+              onPressed: onPressed,
+              child: Text(label),
+            ),
     );
   }
 }

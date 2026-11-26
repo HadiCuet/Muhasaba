@@ -45,9 +45,11 @@ class ChallengeCard extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final row = view.row;
-    final fraction = row.target == 0
+    final fraction = view.target == 0
         ? 0.0
-        : (view.progress / row.target).clamp(0.0, 1.0);
+        : (view.progress / view.target).clamp(0.0, 1.0);
+    final excuse = view.excuse;
+    final excuseLine = view.isPast ? null : _excuseLine(context, l);
 
     return Dismissible(
       key: ValueKey('challenge-${row.id}'),
@@ -108,6 +110,14 @@ class ChallengeCard extends StatelessWidget {
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
                             ),
+                            if (excuseLine != null)
+                              Text(
+                                excuseLine,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.primary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
                           ],
                         ),
                       ),
@@ -131,7 +141,10 @@ class ChallengeCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    _PaceChip(pace: view.pace),
+                    if (excuse != null && excuse.pausedToday)
+                      const _PausedChip()
+                    else
+                      _PaceChip(pace: view.pace),
                   ],
                 ],
               ),
@@ -160,9 +173,27 @@ class ChallengeCard extends StatelessWidget {
     );
   }
 
+  /// "+3 days for excused days" or "7 excused days came off its target",
+  /// with "today counted" when progress was logged on an excused day.
+  String? _excuseLine(BuildContext context, AppLocalizations l) {
+    final excuse = view.excuse;
+    if (excuse == null) return null;
+    final parts = [
+      if (excuse.addedDays > 0)
+        l.excusedDaysAdded(excuse.addedDays, lnum(context, excuse.addedDays)),
+      if (excuse.cutFromTarget > 0)
+        l.excusedCameOff(
+          excuse.cutFromTarget,
+          lnum(context, excuse.cutFromTarget),
+        ),
+      if (excuse.countedToday) l.excusedTodayCounted,
+    ];
+    return parts.isEmpty ? null : parts.join(l.listSeparator);
+  }
+
   String _progressLine(BuildContext context, AppLocalizations l) {
     final done = lnum(context, view.progress);
-    final target = lnum(context, view.row.target);
+    final target = lnum(context, view.target);
     final base = switch (view.row.mode) {
       ChallengeMode.days => l.challengeProgressDays(done, target),
       ChallengeMode.count =>
@@ -179,7 +210,7 @@ class ChallengeCard extends StatelessWidget {
     // would repeat the count a third time.
     if (view.isPast) return base;
     final sep = l.listSeparator;
-    if (view.row.endExclusive == null) return base;
+    if (view.endExclusive == null) return base;
     return switch (view.pace.state) {
       PaceState.onTrack ||
       PaceState.behind ||
@@ -253,6 +284,43 @@ class _PaceChip extends StatelessWidget {
       child: Text(
         label,
         style: Theme.of(context).textTheme.labelSmall?.copyWith(color: fg),
+      ),
+    );
+  }
+}
+
+class _PausedChip extends StatelessWidget {
+  const _PausedChip();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsetsDirectional.symmetric(
+        horizontal: 8,
+        vertical: 3,
+      ),
+      decoration: BoxDecoration(
+        color: scheme.secondaryContainer,
+        borderRadius: BorderRadius.circular(99),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.pause_rounded,
+            size: 12,
+            color: scheme.onSecondaryContainer,
+          ),
+          const SizedBox(width: 3),
+          Text(
+            l.excusedChallengePill,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: scheme.onSecondaryContainer,
+            ),
+          ),
+        ],
       ),
     );
   }

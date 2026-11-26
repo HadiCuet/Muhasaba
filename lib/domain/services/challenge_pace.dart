@@ -50,6 +50,10 @@ class ChallengePace {
 ///
 /// [today], [startDate] and [endExclusive] are date-only UTC-midnight values,
 /// the convention used everywhere in this app (see `core/time/day_boundary.dart`).
+///
+/// With excused days, pass the moved deadline or lowered target, and the
+/// [excusedDays] in the window ([excusedBeforeToday] of them before today):
+/// they drop out of the schedule, so pace is judged on the days that count.
 ChallengePace computePace({
   required ChallengeMode mode,
   required int target,
@@ -57,6 +61,8 @@ ChallengePace computePace({
   required DateTime startDate,
   required DateTime? endExclusive,
   required DateTime today,
+  int excusedDays = 0,
+  int excusedBeforeToday = 0,
 }) {
   final remaining = math.max(0, target - progress);
 
@@ -107,8 +113,12 @@ ChallengePace computePace({
     );
   }
 
-  final totalDays = math.max(1, endExclusive.difference(startDate).inDays);
-  final elapsed = today.difference(startDate).inDays.clamp(0, totalDays);
+  final totalDays = math.max(
+    1,
+    endExclusive.difference(startDate).inDays - excusedDays,
+  );
+  final elapsed = (today.difference(startDate).inDays - excusedBeforeToday)
+      .clamp(0, totalDays);
   final fairShare = target / totalDays;
   final expected = target * elapsed / totalDays;
 

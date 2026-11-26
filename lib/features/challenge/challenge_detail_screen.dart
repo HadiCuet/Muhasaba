@@ -59,9 +59,9 @@ class _ChallengeDetailScreenState extends ConsumerState<ChallengeDetailScreen> {
   ) {
     final theme = Theme.of(context);
     final entriesAsync = ref.watch(challengeEntriesProvider(challengeId));
-    final fraction = view.row.target == 0
+    final fraction = view.target == 0
         ? 0.0
-        : (view.progress / view.row.target).clamp(0.0, 1.0);
+        : (view.progress / view.target).clamp(0.0, 1.0);
     final locale = Localizations.localeOf(context).toString();
 
     return Scaffold(
@@ -126,6 +126,20 @@ class _ChallengeDetailScreenState extends ConsumerState<ChallengeDetailScreen> {
                         ),
                       ),
                     ),
+                    if (_excuseLine(context, l, view) case final line?)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Center(
+                          child: Text(
+                            line,
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: theme.colorScheme.primary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ),
                     const SizedBox(height: 24),
                     Text(
                       l.challengeDailyBreakdown.toUpperCase(),
@@ -161,7 +175,7 @@ class _ChallengeDetailScreenState extends ConsumerState<ChallengeDetailScreen> {
                 final today = ref.watch(currentMuhasabaDateProvider);
                 final days = _logDays(
                   startDate: view.row.startDate,
-                  endExclusive: view.row.endExclusive,
+                  endExclusive: view.endExclusive,
                   today: today,
                 );
                 return <Widget>[
@@ -218,13 +232,34 @@ class _ChallengeDetailScreenState extends ConsumerState<ChallengeDetailScreen> {
     await refreshChallengeNudges(ref);
   }
 
+  String? _excuseLine(
+    BuildContext context,
+    AppLocalizations l,
+    ChallengeView view,
+  ) {
+    final excuse = view.excuse;
+    if (excuse == null) return null;
+    final parts = [
+      if (excuse.pausedToday) l.excusedChallengePill,
+      if (excuse.addedDays > 0)
+        l.excusedDaysAdded(excuse.addedDays, lnum(context, excuse.addedDays)),
+      if (excuse.cutFromTarget > 0)
+        l.excusedCameOff(
+          excuse.cutFromTarget,
+          lnum(context, excuse.cutFromTarget),
+        ),
+      if (excuse.countedToday) l.excusedTodayCounted,
+    ];
+    return parts.isEmpty ? null : parts.join(l.listSeparator);
+  }
+
   String _progressLabel(
     BuildContext context,
     AppLocalizations l,
     ChallengeView view,
   ) {
     final done = lnum(context, view.progress);
-    final target = lnum(context, view.row.target);
+    final target = lnum(context, view.target);
     return switch (view.row.mode) {
       ChallengeMode.days => l.challengeProgressDays(done, target),
       ChallengeMode.count =>

@@ -11,6 +11,7 @@ import '../../../domain/services/enhanced_stats_service.dart';
 import '../../../domain/utils/localized_number.dart';
 import '../../../l10n/app_localizations.dart';
 import '../stats_providers.dart';
+import 'heatmap_card.dart' show ExcusedHatch;
 
 /// The Daily Breakdown chart.
 ///
@@ -540,6 +541,17 @@ class _SingleBar extends StatelessWidget {
       // Today is drawn like any other day; its bold primary day number is the
       // only marker, matching how the challenge detail screen marks today.
       if (barHeight > 0) _bar(theme, barHeight),
+      if (day.expected == 0 && day.hasExcused)
+        Container(
+          height: maxBarHeight,
+          margin: const EdgeInsetsDirectional.symmetric(horizontal: 1.5),
+          child: CustomPaint(
+            painter: ExcusedHatch(
+              color: theme.colorScheme.outline,
+              radius: _kBarRadius,
+            ),
+          ),
+        ),
     ];
   }
 

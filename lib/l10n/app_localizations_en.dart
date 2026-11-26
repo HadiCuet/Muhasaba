@@ -2435,4 +2435,756 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get challengeOutOfDays => 'Not enough days left';
+
+  @override
+  String get excusedDays => 'Excused days';
+
+  @override
+  String get excusedReasonPeriod => 'Period';
+
+  @override
+  String get excusedReasonPostpartum => 'Postpartum';
+
+  @override
+  String get excusedReasonIllness => 'Illness';
+
+  @override
+  String get excusedReasonTravel => 'Travel';
+
+  @override
+  String get excusedReasonPregnancy => 'Pregnancy & nursing';
+
+  @override
+  String get excusedMenuStart => 'Start excused days';
+
+  @override
+  String get excusedMenuEnd => 'End excused days';
+
+  @override
+  String get excusedMenuSettings => 'Excused days settings';
+
+  @override
+  String excusedBannerTitle(String day) {
+    return 'Excused days · day $day';
+  }
+
+  @override
+  String excusedBannerSince(String date) {
+    return 'Since $date';
+  }
+
+  @override
+  String get excusedBannerSinceToday => 'Since today';
+
+  @override
+  String excusedPausedToday(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText paused today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedPrayersStayOn => 'prayers stay on';
+
+  @override
+  String get excusedEnd => 'End';
+
+  @override
+  String get excusedPausedGroup => 'Paused';
+
+  @override
+  String excusedCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText counted',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedShowLess => 'Show less';
+
+  @override
+  String get excusedRowHint =>
+      'Paused while you\'re excused. Use \"Did it\" if you did it.';
+
+  @override
+  String get excusedDidIt => 'Did it';
+
+  @override
+  String get excusedCountItToday => 'Count it for today?';
+
+  @override
+  String get excusedCountItDay => 'Count it for this day?';
+
+  @override
+  String get excusedCountItBody =>
+      'It adds to your streak, just like on a normal day.';
+
+  @override
+  String get excusedCountIt => 'Count it';
+
+  @override
+  String get excusedNoLongerExcused => 'No longer excused?';
+
+  @override
+  String excusedCountedSnack(String amal) {
+    return '$amal counted for today.';
+  }
+
+  @override
+  String get excusedCountedTag => 'Counted';
+
+  @override
+  String get excusedUndo => 'Undo';
+
+  @override
+  String get excusedTodayOnly => 'Excused today only. Back to normal tomorrow.';
+
+  @override
+  String get excusedDayLine => 'Excused day';
+
+  @override
+  String get excusedStartTitle => 'Start excused days';
+
+  @override
+  String get excusedHowItWorks => 'How it works';
+
+  @override
+  String get excusedReason => 'Reason';
+
+  @override
+  String get excusedNewReason => 'New reason';
+
+  @override
+  String get excusedFirstDay => 'First excused day';
+
+  @override
+  String get excusedToday => 'Today';
+
+  @override
+  String get excusedYesterday => 'Yesterday';
+
+  @override
+  String get excusedPickDate => 'Pick a date';
+
+  @override
+  String get excusedSuggestedSetup => 'Suggested setup';
+
+  @override
+  String get excusedSetupLastTime => 'Your setup from last time';
+
+  @override
+  String get excusedYourSetup => 'Your setup';
+
+  @override
+  String excusedAmalsPause(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amals pause',
+      one: '$countText amal pauses',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChange => 'Change';
+
+  @override
+  String get excusedChoose => 'Choose';
+
+  @override
+  String get excusedNothingPausesYet => 'Nothing pauses yet';
+
+  @override
+  String get excusedChooseFirst => 'Choose what pauses for this reason first.';
+
+  @override
+  String get excusedSavedForNextTime => 'Saved for next time.';
+
+  @override
+  String get excusedStart => 'Start';
+
+  @override
+  String excusedOverlaps(String range) {
+    return 'Overlaps excused days from $range.';
+  }
+
+  @override
+  String excusedStartedSnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amals paused. Your streaks will wait.',
+      one: '$countText amal paused. Your streaks will wait.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedWhatPauses => 'What pauses';
+
+  @override
+  String get excusedDone => 'Done';
+
+  @override
+  String get excusedCategoryHeader => 'Category';
+
+  @override
+  String get excusedPauseHeader => 'Pause';
+
+  @override
+  String excusedStateAll(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'All $countText pause',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedStateSome(num count, String countText, String totalText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText of $totalText pause',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedStateNone => 'None pause';
+
+  @override
+  String excusedStateOne(String amal) {
+    return '$amal pauses';
+  }
+
+  @override
+  String excusedAlwaysOn(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText always on',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChallenges => 'Challenges';
+
+  @override
+  String get excusedLockedSnack =>
+      'The five daily prayers only pause for Period and Postpartum.';
+
+  @override
+  String get excusedNoteQuranPeriod =>
+      'Scholars differ on reciting Quran during a period. Follow your school.';
+
+  @override
+  String get excusedNoteQuranPostpartum =>
+      'Scholars differ on reciting Quran after childbirth. Follow your school.';
+
+  @override
+  String get excusedNoteSalahIllness =>
+      'The five daily prayers stay on. Prayed sitting or lying down, they count.';
+
+  @override
+  String get excusedNoteSalahTravel =>
+      'The five daily prayers stay on. Shortened, they count.';
+
+  @override
+  String get excusedNoteSunnahTravel =>
+      'Many leave voluntary prayers on a journey, except Fajr Sunnah and Witr.';
+
+  @override
+  String get excusedNoteSalahPregnancy =>
+      'Pregnancy and nursing excuse fasting, not prayer.';
+
+  @override
+  String get excusedNoteSalahCustom =>
+      'Only Period and Postpartum pause the five daily prayers.';
+
+  @override
+  String get excusedNew => 'NEW';
+
+  @override
+  String excusedNowDay(String day) {
+    return 'Excused now · day $day';
+  }
+
+  @override
+  String get excusedNotNow => 'Not excused right now';
+
+  @override
+  String get excusedNotNowBody =>
+      'When your excused days begin, start here or from the menu on Today. The amals below pause, and nothing counts as missed.';
+
+  @override
+  String excusedSince(String date) {
+    return 'since $date';
+  }
+
+  @override
+  String get excusedResetToSuggested => 'Reset to suggested';
+
+  @override
+  String get excusedHide => 'Hide when starting';
+
+  @override
+  String get excusedShow => 'Show when starting';
+
+  @override
+  String get excusedRename => 'Rename';
+
+  @override
+  String get excusedDeleteReason => 'Delete reason';
+
+  @override
+  String get excusedEndFirst => 'End excused days first.';
+
+  @override
+  String get excusedHidden => 'Hidden';
+
+  @override
+  String get excusedHiddenLine =>
+      'Hidden from the Start sheet. Use the menu to show it again.';
+
+  @override
+  String excusedPauseForReason(num count, String countText, String reason) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amals pause for $reason',
+      one: '$countText amal pauses for $reason',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedNothingForReason(String reason) {
+    return 'Nothing pauses for $reason yet';
+  }
+
+  @override
+  String get excusedSuggested => 'Suggested';
+
+  @override
+  String get excusedResetSnack => 'Back to the suggested setup.';
+
+  @override
+  String get excusedSavedAsYouGo => 'Saved as you go and used next time.';
+
+  @override
+  String get excusedChoicesReplace => 'Your choices replace our suggestions.';
+
+  @override
+  String get excusedPast => 'Past excused days';
+
+  @override
+  String excusedPastSummary(num count, String countText, String range) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText recorded · latest $range',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedNoneYet => 'None yet';
+
+  @override
+  String get excusedFooter => 'Notifications never mention excused days.';
+
+  @override
+  String excusedAddedSnack(String name) {
+    return 'Added “$name”. Choose what pauses for it.';
+  }
+
+  @override
+  String excusedDeletedReasonSnack(String name) {
+    return 'Deleted “$name”.';
+  }
+
+  @override
+  String get excusedRenameReason => 'Rename reason';
+
+  @override
+  String get excusedName => 'Name';
+
+  @override
+  String get excusedIcon => 'Icon';
+
+  @override
+  String get excusedMore => 'More';
+
+  @override
+  String get excusedCreate => 'Create';
+
+  @override
+  String get excusedNameTaken => 'You already have a reason with this name.';
+
+  @override
+  String get excusedChooseIcon => 'Choose an icon';
+
+  @override
+  String get excusedIconsHealth => 'Health';
+
+  @override
+  String get excusedIconsTravel => 'Travel';
+
+  @override
+  String get excusedIconsFamily => 'Family & home';
+
+  @override
+  String get excusedIconsStudy => 'Study & work';
+
+  @override
+  String get excusedIconsRest => 'Rest & mood';
+
+  @override
+  String get excusedIconsWorship => 'Worship';
+
+  @override
+  String get excusedIconsNature => 'Nature';
+
+  @override
+  String get excusedEndTitle => 'End excused days';
+
+  @override
+  String excusedEndSubtitle(String reason, String day, String date) {
+    return '$reason · day $day · since $date';
+  }
+
+  @override
+  String get excusedWhenEnded => 'When did it end?';
+
+  @override
+  String get excusedWhichToday => 'Which of today\'s were excused?';
+
+  @override
+  String get excusedWhichYesterday => 'Which of yesterday\'s were excused?';
+
+  @override
+  String excusedWhichOn(String date) {
+    return 'Which were excused on $date?';
+  }
+
+  @override
+  String get excusedEndNote =>
+      'Schools differ on which prayers are due when it ends partway through a day. Follow yours.';
+
+  @override
+  String get excusedAllCountToday => 'Everything counts as usual today.';
+
+  @override
+  String get excusedAllCountYesterday =>
+      'Everything counts as usual yesterday.';
+
+  @override
+  String excusedAllCountOn(String date) {
+    return 'Everything counts as usual on $date.';
+  }
+
+  @override
+  String get excusedWontCount => 'Won\'t count as missed:';
+
+  @override
+  String get excusedCountToday => 'Count as usual today:';
+
+  @override
+  String get excusedCountYesterday => 'Count as usual yesterday:';
+
+  @override
+  String excusedCountOn(String date) {
+    return 'Count as usual on $date:';
+  }
+
+  @override
+  String get excusedNothingMissedToday => 'Nothing today counts as missed.';
+
+  @override
+  String get excusedNothingMissedYesterday =>
+      'Nothing yesterday counts as missed.';
+
+  @override
+  String excusedNothingMissedOn(String date) {
+    return 'Nothing on $date counts as missed.';
+  }
+
+  @override
+  String get excusedTodayNormal => 'Today counts as a normal day.';
+
+  @override
+  String get excusedDaysAfterNormal => 'The days after it count as usual.';
+
+  @override
+  String get excusedListSeparator => ', ';
+
+  @override
+  String excusedListAnd(String items, String last) {
+    return '$items and $last';
+  }
+
+  @override
+  String excusedRamadanOffer(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$countText excused days came off its target. You can add them to your make-up fasts.',
+      one:
+          '$countText excused day came off its target. You can add it to your make-up fasts.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedRamadanAdd(String countText, String title) {
+    return 'Add $countText to “$title”';
+  }
+
+  @override
+  String excusedRamadanAdded(String title) {
+    return 'Added to “$title”';
+  }
+
+  @override
+  String get excusedEndedSnack =>
+      'Excused days ended. Everything counts as usual today.';
+
+  @override
+  String excusedEndedOneSnack(String amal) {
+    return 'Excused days ended. $amal stays paused for today.';
+  }
+
+  @override
+  String excusedEndedManySnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Excused days ended. $countText amals stay paused for today.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedEndedEarlierSnack =>
+      'Excused days ended. Today counts as usual.';
+
+  @override
+  String get excusedPastEmpty => 'No excused days yet.';
+
+  @override
+  String excusedRangeNow(String start) {
+    return '$start – now';
+  }
+
+  @override
+  String excusedDayCount(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText days',
+      one: '$countText day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedDaysSoFar(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText days so far',
+      one: '$countText day so far',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedAddDays => 'Add days';
+
+  @override
+  String get excusedEditTitle => 'Edit excused days';
+
+  @override
+  String get excusedAddTitle => 'Add excused days';
+
+  @override
+  String get excusedFirstDayLabel => 'First day';
+
+  @override
+  String get excusedLastDayLabel => 'Last day';
+
+  @override
+  String get excusedStillGoing => 'Still going';
+
+  @override
+  String get excusedEndNow => 'End now';
+
+  @override
+  String get excusedDelete => 'Delete';
+
+  @override
+  String get excusedDeletedSnack => 'Deleted.';
+
+  @override
+  String get excusedSavedSnack => 'Saved.';
+
+  @override
+  String get excusedPreviousDay => 'Previous day';
+
+  @override
+  String get excusedNextDay => 'Next day';
+
+  @override
+  String get excusedInfoTitle => 'How excused days work';
+
+  @override
+  String get excusedInfoIntro =>
+      'When you\'re excused from some worship, your amals can pause. Paused days count as neither done nor missed, so your streaks wait for you.';
+
+  @override
+  String get excusedInfo1Title => 'When to use it';
+
+  @override
+  String get excusedInfo1Body =>
+      'When you\'re excused from some worship: during a period, after childbirth, while ill or travelling, or while pregnant or nursing.';
+
+  @override
+  String get excusedInfo2Title => 'Start';
+
+  @override
+  String get excusedInfo2Body =>
+      'On Today, tap ⋮ and then Start excused days, or start from Settings › Excused days. Choose the reason and the first day: today, yesterday or an earlier date. Only one reason runs at a time. If two apply, choose the one that pauses more.';
+
+  @override
+  String get excusedInfo3Title => 'While you\'re excused';
+
+  @override
+  String get excusedInfo3Body =>
+      'Paused amals gather in one Paused group at the bottom of Today, and their reminders stop. Everything else works as usual.';
+
+  @override
+  String get excusedInfo4Title => 'If you do a paused amal';
+
+  @override
+  String get excusedInfo4Body =>
+      'Tap Did it, then Count it. It counts like a normal day, and your streak grows.';
+
+  @override
+  String get excusedInfo5Title => 'End';
+
+  @override
+  String get excusedInfo5Body =>
+      'Tap End on the banner on Today and choose when it ended. If it ended partway through a day, tick the amals that were still excused that day. The rest count as usual.';
+
+  @override
+  String get excusedInfo6Title => 'What pauses';
+
+  @override
+  String get excusedInfo6Body =>
+      'Each reason has its own list, kept for next time. We suggest prayers and fasts for Period and Postpartum, fasting and Jumu\'ah for Illness and Travel, and fasting for Pregnancy & nursing. Change any list in Settings › Excused days. The five daily prayers pause only for Period and Postpartum. A change also applies to your past excused days.';
+
+  @override
+  String get excusedInfo7Title => 'Your own reasons';
+
+  @override
+  String get excusedInfo7Body =>
+      'Add one with your own name and icon from the bottom of the reason list. Nothing pauses for it until you choose. Hide reasons you don\'t need from ⋮ beside the reason.';
+
+  @override
+  String get excusedInfo8Title => 'Challenges';
+
+  @override
+  String get excusedInfo8Body =>
+      'A paused challenge waits too: its deadline moves back a day for each excused day. Challenges tied to dates, like Ramadan, can\'t move, so their target gets smaller instead. You can add missed Ramadan fasts to Make up missed fasts.';
+
+  @override
+  String get excusedInfo9Title => 'Past excused days';
+
+  @override
+  String get excusedInfo9Body =>
+      'See, fix or add them in Settings › Excused days › Past excused days.';
+
+  @override
+  String get excusedInfo10Title => 'Private';
+
+  @override
+  String get excusedInfo10Body =>
+      'Muhasaba never sends your excused days anywhere. Notifications never mention them, and the banner on Today never says why. Like the rest of your Muhasaba data, they\'re part of the backups you export and of your phone\'s own backup.';
+
+  @override
+  String get excusedInfo11Title => 'About rulings';
+
+  @override
+  String get excusedInfo11Body =>
+      'Muhasaba doesn\'t give rulings. Scholars differ on some questions, such as reading Quran during a period, or which prayers are due when it ends partway through a day. Follow your school, and ask a scholar you trust.';
+
+  @override
+  String excusedNotCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText excused days not counted',
+      one: '$countText excused day not counted',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedWaited(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'waited $countText days',
+      one: 'waited $countText day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedLegend => 'Excused';
+
+  @override
+  String get excusedChallengePill => 'Paused · excused';
+
+  @override
+  String excusedDaysAdded(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$countText days for excused days',
+      one: '+$countText day for excused days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedCameOff(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText excused days came off its target',
+      one: '$countText excused day came off its target',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedTodayCounted => 'today counted';
+
+  @override
+  String get excusedPausesWhen => 'Pauses when excused';
+
+  @override
+  String get excusedNever => 'Never';
 }

@@ -2458,4 +2458,788 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get challengeOutOfDays => 'Nema dovoljno dana';
+
+  @override
+  String get excusedDays => 'Opravdani dani';
+
+  @override
+  String get excusedReasonPeriod => 'Mjesečnica';
+
+  @override
+  String get excusedReasonPostpartum => 'Babinje';
+
+  @override
+  String get excusedReasonIllness => 'Bolest';
+
+  @override
+  String get excusedReasonTravel => 'Putovanje';
+
+  @override
+  String get excusedReasonPregnancy => 'Trudnoća i dojenje';
+
+  @override
+  String get excusedMenuStart => 'Započni opravdane dane';
+
+  @override
+  String get excusedMenuEnd => 'Završi opravdane dane';
+
+  @override
+  String get excusedMenuSettings => 'Postavke opravdanih dana';
+
+  @override
+  String excusedBannerTitle(String day) {
+    return 'Opravdani dani · $day. dan';
+  }
+
+  @override
+  String excusedBannerSince(String date) {
+    return 'Od $date';
+  }
+
+  @override
+  String get excusedBannerSinceToday => 'Od danas';
+
+  @override
+  String excusedPausedToday(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amela pauzirano danas',
+      few: '$countText amela pauzirana danas',
+      one: '$countText amel pauziran danas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedPrayersStayOn => 'namazi se ne pauziraju';
+
+  @override
+  String get excusedEnd => 'Završi';
+
+  @override
+  String get excusedPausedGroup => 'Na pauzi';
+
+  @override
+  String excusedCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText uračunato',
+      few: '$countText uračunata',
+      one: '$countText uračunat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedShowLess => 'Prikaži manje';
+
+  @override
+  String get excusedRowHint =>
+      'Pauzirano dok imate opravdanje. Ako ste ga obavili, dodirnite „Obavljeno“.';
+
+  @override
+  String get excusedDidIt => 'Obavljeno';
+
+  @override
+  String get excusedCountItToday => 'Uračunati za danas?';
+
+  @override
+  String get excusedCountItDay => 'Uračunati za ovaj dan?';
+
+  @override
+  String get excusedCountItBody => 'Dodaje se vašem nizu, kao i na običan dan.';
+
+  @override
+  String get excusedCountIt => 'Uračunaj';
+
+  @override
+  String get excusedNoLongerExcused => 'Više nemate opravdanje?';
+
+  @override
+  String excusedCountedSnack(String amal) {
+    return '$amal se računa za danas.';
+  }
+
+  @override
+  String get excusedCountedTag => 'Uračunato';
+
+  @override
+  String get excusedUndo => 'Poništi';
+
+  @override
+  String get excusedTodayOnly =>
+      'Samo danas je opravdan dan. Sutra je sve kao inače.';
+
+  @override
+  String get excusedDayLine => 'Opravdan dan';
+
+  @override
+  String get excusedStartTitle => 'Započni opravdane dane';
+
+  @override
+  String get excusedHowItWorks => 'Kako funkcioniše';
+
+  @override
+  String get excusedReason => 'Razlog';
+
+  @override
+  String get excusedNewReason => 'Novi razlog';
+
+  @override
+  String get excusedFirstDay => 'Prvi opravdani dan';
+
+  @override
+  String get excusedToday => 'Danas';
+
+  @override
+  String get excusedYesterday => 'Jučer';
+
+  @override
+  String get excusedPickDate => 'Odaberi datum';
+
+  @override
+  String get excusedSuggestedSetup => 'Predloženi izbor';
+
+  @override
+  String get excusedSetupLastTime => 'Vaš izbor od prošlog puta';
+
+  @override
+  String get excusedYourSetup => 'Vaš izbor';
+
+  @override
+  String excusedAmalsPause(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amela pauzira',
+      few: '$countText amela pauziraju',
+      one: '$countText amel pauzira',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChange => 'Promijeni';
+
+  @override
+  String get excusedChoose => 'Odaberi';
+
+  @override
+  String get excusedNothingPausesYet => 'Još ništa ne pauzira';
+
+  @override
+  String get excusedChooseFirst =>
+      'Prvo odaberite šta pauzira kod ovog razloga.';
+
+  @override
+  String get excusedSavedForNextTime => 'Sačuvano za sljedeći put.';
+
+  @override
+  String get excusedStart => 'Započni';
+
+  @override
+  String excusedOverlaps(String range) {
+    return 'Preklapa se s opravdanim danima $range.';
+  }
+
+  @override
+  String excusedStartedSnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amela je pauzirano. Vaši nizovi će čekati.',
+      few: '$countText amela su pauzirana. Vaši nizovi će čekati.',
+      one: '$countText amel je pauziran. Vaši nizovi će čekati.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedWhatPauses => 'Šta pauzira';
+
+  @override
+  String get excusedDone => 'Gotovo';
+
+  @override
+  String get excusedCategoryHeader => 'Kategorija';
+
+  @override
+  String get excusedPauseHeader => 'Pauza';
+
+  @override
+  String excusedStateAll(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Svih $countText pauzira',
+      few: 'Sva $countText pauziraju',
+      one: 'Svih $countText pauzira',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedStateSome(num count, String countText, String totalText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText od $totalText pauzira',
+      few: '$countText od $totalText pauziraju',
+      one: '$countText od $totalText pauzira',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedStateNone => 'Nijedan ne pauzira';
+
+  @override
+  String excusedStateOne(String amal) {
+    return '$amal pauzira';
+  }
+
+  @override
+  String excusedAlwaysOn(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText nikad ne pauzira',
+      few: '$countText nikad ne pauziraju',
+      one: '$countText nikad ne pauzira',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChallenges => 'Izazovi';
+
+  @override
+  String get excusedLockedSnack =>
+      'Pet dnevnih namaza pauzira samo za Mjesečnicu i Babinje.';
+
+  @override
+  String get excusedNoteQuranPeriod =>
+      'Alimi se razilaze oko učenja Kur\'ana za vrijeme mjesečnice. Slijedite svoj mezheb.';
+
+  @override
+  String get excusedNoteQuranPostpartum =>
+      'Alimi se razilaze oko učenja Kur\'ana nakon poroda. Slijedite svoj mezheb.';
+
+  @override
+  String get excusedNoteSalahIllness =>
+      'Pet dnevnih namaza ne pauzira. Klanjani sjedeći ili ležeći, računaju se.';
+
+  @override
+  String get excusedNoteSalahTravel =>
+      'Pet dnevnih namaza ne pauzira. Skraćeni, računaju se.';
+
+  @override
+  String get excusedNoteSunnahTravel =>
+      'Mnogi na putovanju izostavljaju nafile, osim sabahskog sunneta i vitr-namaza.';
+
+  @override
+  String get excusedNoteSalahPregnancy =>
+      'Trudnoća i dojenje opravdavaju izostavljanje posta, ne namaza.';
+
+  @override
+  String get excusedNoteSalahCustom =>
+      'Samo Mjesečnica i Babinje pauziraju pet dnevnih namaza.';
+
+  @override
+  String get excusedNew => 'NOVO';
+
+  @override
+  String excusedNowDay(String day) {
+    return 'Opravdani dani u toku · $day. dan';
+  }
+
+  @override
+  String get excusedNotNow => 'Trenutno nemate opravdane dane';
+
+  @override
+  String get excusedNotNowBody =>
+      'Kada vam počnu opravdani dani, započnite ih ovdje ili iz menija na ekranu Danas. Ameli ispod tada pauziraju i ništa se ne računa kao propušteno.';
+
+  @override
+  String excusedSince(String date) {
+    return 'od $date';
+  }
+
+  @override
+  String get excusedResetToSuggested => 'Vrati predloženi izbor';
+
+  @override
+  String get excusedHide => 'Sakrij kod započinjanja';
+
+  @override
+  String get excusedShow => 'Prikaži kod započinjanja';
+
+  @override
+  String get excusedRename => 'Preimenuj';
+
+  @override
+  String get excusedDeleteReason => 'Izbriši razlog';
+
+  @override
+  String get excusedEndFirst => 'Prvo završite opravdane dane.';
+
+  @override
+  String get excusedHidden => 'Skriven';
+
+  @override
+  String get excusedHiddenLine =>
+      'Skriven kod započinjanja. Ponovo ga prikažite preko menija.';
+
+  @override
+  String excusedPauseForReason(num count, String countText, String reason) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amela pauzira kod razloga $reason',
+      few: '$countText amela pauziraju kod razloga $reason',
+      one: '$countText amel pauzira kod razloga $reason',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedNothingForReason(String reason) {
+    return 'Kod razloga $reason još ništa ne pauzira';
+  }
+
+  @override
+  String get excusedSuggested => 'Predloženo';
+
+  @override
+  String get excusedResetSnack => 'Vraćen je predloženi izbor.';
+
+  @override
+  String get excusedSavedAsYouGo =>
+      'Promjene se odmah čuvaju i koriste sljedeći put.';
+
+  @override
+  String get excusedChoicesReplace => 'Vaš izbor zamjenjuje naše prijedloge.';
+
+  @override
+  String get excusedPast => 'Prošli opravdani dani';
+
+  @override
+  String excusedPastSummary(num count, String countText, String range) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText zapisa · posljednji $range',
+      few: '$countText zapisa · posljednji $range',
+      one: '$countText zapis · posljednji $range',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedNoneYet => 'Još nema';
+
+  @override
+  String get excusedFooter => 'Obavještenja nikad ne spominju opravdane dane.';
+
+  @override
+  String excusedAddedSnack(String name) {
+    return 'Razlog „$name“ je dodan. Odaberite šta kod njega pauzira.';
+  }
+
+  @override
+  String excusedDeletedReasonSnack(String name) {
+    return 'Razlog „$name“ je izbrisan.';
+  }
+
+  @override
+  String get excusedRenameReason => 'Preimenuj razlog';
+
+  @override
+  String get excusedName => 'Naziv';
+
+  @override
+  String get excusedIcon => 'Ikona';
+
+  @override
+  String get excusedMore => 'Više';
+
+  @override
+  String get excusedCreate => 'Napravi';
+
+  @override
+  String get excusedNameTaken => 'Već imate razlog s ovim nazivom.';
+
+  @override
+  String get excusedChooseIcon => 'Odaberi ikonu';
+
+  @override
+  String get excusedIconsHealth => 'Zdravlje';
+
+  @override
+  String get excusedIconsTravel => 'Putovanje';
+
+  @override
+  String get excusedIconsFamily => 'Porodica i dom';
+
+  @override
+  String get excusedIconsStudy => 'Učenje i posao';
+
+  @override
+  String get excusedIconsRest => 'Odmor i raspoloženje';
+
+  @override
+  String get excusedIconsWorship => 'Ibadet';
+
+  @override
+  String get excusedIconsNature => 'Priroda';
+
+  @override
+  String get excusedEndTitle => 'Završi opravdane dane';
+
+  @override
+  String excusedEndSubtitle(String reason, String day, String date) {
+    return '$reason · $day. dan · od $date';
+  }
+
+  @override
+  String get excusedWhenEnded => 'Kada se završilo?';
+
+  @override
+  String get excusedWhichToday =>
+      'Za koje današnje amele ste imali opravdanje?';
+
+  @override
+  String get excusedWhichYesterday =>
+      'Za koje jučerašnje amele ste imali opravdanje?';
+
+  @override
+  String excusedWhichOn(String date) {
+    return 'Za koje amele ste imali opravdanje na dan $date?';
+  }
+
+  @override
+  String get excusedEndNote =>
+      'Mezhebi se razilaze oko toga koje namaze treba klanjati kada se opravdanje završi usred dana. Slijedite svoj mezheb.';
+
+  @override
+  String get excusedAllCountToday => 'Danas se sve računa kao inače.';
+
+  @override
+  String get excusedAllCountYesterday => 'Jučer se sve računa kao inače.';
+
+  @override
+  String excusedAllCountOn(String date) {
+    return 'Na dan $date sve se računa kao inače.';
+  }
+
+  @override
+  String get excusedWontCount => 'Neće se računati kao propušteno:';
+
+  @override
+  String get excusedCountToday => 'Danas se računa kao inače:';
+
+  @override
+  String get excusedCountYesterday => 'Jučer se računa kao inače:';
+
+  @override
+  String excusedCountOn(String date) {
+    return 'Na dan $date računa se kao inače:';
+  }
+
+  @override
+  String get excusedNothingMissedToday =>
+      'Danas se ništa ne računa kao propušteno.';
+
+  @override
+  String get excusedNothingMissedYesterday =>
+      'Jučer se ništa ne računa kao propušteno.';
+
+  @override
+  String excusedNothingMissedOn(String date) {
+    return 'Na dan $date ništa se ne računa kao propušteno.';
+  }
+
+  @override
+  String get excusedTodayNormal => 'Danas se računa kao običan dan.';
+
+  @override
+  String get excusedDaysAfterNormal => 'Dani nakon toga računaju se kao inače.';
+
+  @override
+  String get excusedListSeparator => ', ';
+
+  @override
+  String excusedListAnd(String items, String last) {
+    return '$items i $last';
+  }
+
+  @override
+  String excusedRamadanOffer(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$countText opravdanih dana oduzeto je od cilja. Možete ih dodati svojim kaza-postovima.',
+      few:
+          '$countText opravdana dana oduzeta su od cilja. Možete ih dodati svojim kaza-postovima.',
+      one:
+          '$countText opravdani dan oduzet je od cilja. Možete ga dodati svojim kaza-postovima.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedRamadanAdd(String countText, String title) {
+    return 'Dodaj $countText u „$title“';
+  }
+
+  @override
+  String excusedRamadanAdded(String title) {
+    return 'Dodano u „$title“';
+  }
+
+  @override
+  String get excusedEndedSnack =>
+      'Opravdani dani su završeni. Danas se sve računa kao inače.';
+
+  @override
+  String excusedEndedOneSnack(String amal) {
+    return 'Opravdani dani su završeni. $amal ostaje na pauzi za danas.';
+  }
+
+  @override
+  String excusedEndedManySnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Opravdani dani su završeni. $countText amela ostaje na pauzi za danas.',
+      few:
+          'Opravdani dani su završeni. $countText amela ostaju na pauzi za danas.',
+      one:
+          'Opravdani dani su završeni. $countText amel ostaje na pauzi za danas.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedEndedEarlierSnack =>
+      'Opravdani dani su završeni. Danas se računa kao inače.';
+
+  @override
+  String get excusedPastEmpty => 'Još nema opravdanih dana.';
+
+  @override
+  String excusedRangeNow(String start) {
+    return '$start do sada';
+  }
+
+  @override
+  String excusedDayCount(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText dana',
+      few: '$countText dana',
+      one: '$countText dan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedDaysSoFar(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText dana dosad',
+      few: '$countText dana dosad',
+      one: '$countText dan dosad',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedAddDays => 'Dodaj dane';
+
+  @override
+  String get excusedEditTitle => 'Uredi opravdane dane';
+
+  @override
+  String get excusedAddTitle => 'Dodaj opravdane dane';
+
+  @override
+  String get excusedFirstDayLabel => 'Prvi dan';
+
+  @override
+  String get excusedLastDayLabel => 'Zadnji dan';
+
+  @override
+  String get excusedStillGoing => 'U toku';
+
+  @override
+  String get excusedEndNow => 'Završi sada';
+
+  @override
+  String get excusedDelete => 'Izbriši';
+
+  @override
+  String get excusedDeletedSnack => 'Izbrisano.';
+
+  @override
+  String get excusedSavedSnack => 'Sačuvano.';
+
+  @override
+  String get excusedPreviousDay => 'Prethodni dan';
+
+  @override
+  String get excusedNextDay => 'Sljedeći dan';
+
+  @override
+  String get excusedInfoTitle => 'Kako funkcionišu opravdani dani';
+
+  @override
+  String get excusedInfoIntro =>
+      'Kada ste oslobođeni nekih ibadeta, vaši ameli mogu pauzirati. Pauzirani dani ne računaju se ni kao obavljeni ni kao propušteni, pa vaši nizovi čekaju na vas.';
+
+  @override
+  String get excusedInfo1Title => 'Kada ga koristiti';
+
+  @override
+  String get excusedInfo1Body =>
+      'Kada ste oslobođeni nekih ibadeta: za vrijeme mjesečnice, nakon poroda, tokom bolesti ili putovanja, ili tokom trudnoće i dojenja.';
+
+  @override
+  String get excusedInfo2Title => 'Početak';
+
+  @override
+  String get excusedInfo2Body =>
+      'Na ekranu Danas dodirnite ⋮, pa „Započni opravdane dane“, ili započnite u odjeljku Postavke › Opravdani dani. Odaberite razlog i prvi dan: danas, jučer ili raniji datum. Istovremeno može teći samo jedan razlog. Ako važe dva, odaberite onaj koji pauzira više.';
+
+  @override
+  String get excusedInfo3Title => 'Dok imate opravdanje';
+
+  @override
+  String get excusedInfo3Body =>
+      'Pauzirani ameli skupljaju se u grupu „Na pauzi“ na dnu ekrana Danas, a njihovi podsjetnici prestaju. Sve ostalo radi kao inače.';
+
+  @override
+  String get excusedInfo4Title => 'Ako obavite pauzirani amel';
+
+  @override
+  String get excusedInfo4Body =>
+      'Dodirnite „Obavljeno“, pa „Uračunaj“. Računa se kao običan dan i vaš niz raste.';
+
+  @override
+  String get excusedInfo5Title => 'Završetak';
+
+  @override
+  String get excusedInfo5Body =>
+      'Dodirnite „Završi“ na traci na ekranu Danas i odaberite kada se završilo. Ako se završilo usred dana, označite amele za koje ste tog dana još imali opravdanje. Ostali se računaju kao inače.';
+
+  @override
+  String get excusedInfo6Title => 'Šta pauzira';
+
+  @override
+  String get excusedInfo6Body =>
+      'Svaki razlog ima svoju listu, koja se čuva za sljedeći put. Za Mjesečnicu i Babinje predlažemo namaze i post, za Bolest i Putovanje post i džuma-namaz, a za Trudnoću i dojenje post. Svaku listu možete promijeniti u odjeljku Postavke › Opravdani dani. Pet dnevnih namaza pauzira samo za Mjesečnicu i Babinje. Promjena važi i za vaše prošle opravdane dane.';
+
+  @override
+  String get excusedInfo7Title => 'Vaši razlozi';
+
+  @override
+  String get excusedInfo7Body =>
+      'Na dnu liste razloga dodajte razlog s nazivom i ikonom po želji. Ništa ne pauzira za njega dok ne odaberete. Razloge koji vam ne trebaju sakrijte preko ⋮ pored razloga.';
+
+  @override
+  String get excusedInfo8Title => 'Izazovi';
+
+  @override
+  String get excusedInfo8Body =>
+      'I pauzirani izazov čeka: rok mu se pomjera za jedan dan za svaki opravdani dan. Izazovi vezani za datume, poput Ramazana, ne mogu se pomjeriti, pa im se umjesto toga smanjuje cilj. Propuštene ramazanske postove možete dodati u „Napostiti propuštene dane“.';
+
+  @override
+  String get excusedInfo9Title => 'Prošli opravdani dani';
+
+  @override
+  String get excusedInfo9Body =>
+      'Pregledajte ih, ispravite ili dodajte nove u odjeljku Postavke › Opravdani dani › Prošli opravdani dani.';
+
+  @override
+  String get excusedInfo10Title => 'Privatnost';
+
+  @override
+  String get excusedInfo10Body =>
+      'Muhasaba nikad nigdje ne šalje vaše opravdane dane. Obavještenja ih nikad ne spominju, a traka na ekranu Danas nikad ne kaže razlog. Kao i ostali podaci u aplikaciji Muhasaba, oni su dio sigurnosnih kopija koje sami napravite i sigurnosne kopije samog telefona.';
+
+  @override
+  String get excusedInfo11Title => 'O fetvama';
+
+  @override
+  String get excusedInfo11Body =>
+      'Muhasaba ne izdaje fetve. Alimi se razilaze u nekim pitanjima, poput učenja Kur\'ana za vrijeme mjesečnice ili toga koje namaze treba klanjati kada se opravdanje završi usred dana. Slijedite svoj mezheb i pitajte alima kojem vjerujete.';
+
+  @override
+  String excusedNotCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText opravdanih dana se ne računa',
+      few: '$countText opravdana dana se ne računaju',
+      one: '$countText opravdani dan se ne računa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedWaited(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'čekao $countText dana',
+      few: 'čekao $countText dana',
+      one: 'čekao $countText dan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedLegend => 'Opravdano';
+
+  @override
+  String get excusedChallengePill => 'Na pauzi · opravdano';
+
+  @override
+  String excusedDaysAdded(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$countText dana zbog opravdanih dana',
+      few: '+$countText dana zbog opravdanih dana',
+      one: '+$countText dan zbog opravdanih dana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedCameOff(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText opravdanih dana oduzeto od cilja',
+      few: '$countText opravdana dana oduzeta od cilja',
+      one: '$countText opravdani dan oduzet od cilja',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedTodayCounted => 'danas uračunato';
+
+  @override
+  String get excusedPausesWhen => 'Pauzira u opravdanim danima';
+
+  @override
+  String get excusedNever => 'Nikad';
 }

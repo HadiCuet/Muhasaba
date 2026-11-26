@@ -8,10 +8,12 @@ import '../data/repositories/amal_repository.dart';
 import '../data/repositories/category_repository.dart';
 import '../data/repositories/challenge_repository.dart';
 import '../data/repositories/completion_repository.dart';
+import '../data/repositories/excuse_repository.dart';
 import '../data/repositories/option_set_repository.dart';
 import '../data/repositories/settings_repository.dart';
 import '../domain/models/app_settings.dart';
 import '../domain/models/frequency.dart';
+import '../domain/services/excused_days.dart';
 import '../domain/services/reminder_scheduler.dart';
 import '../domain/services/stats_service.dart';
 import '../domain/services/tip_service.dart';
@@ -98,6 +100,30 @@ final completionRepositoryProvider = Provider<CompletionRepository>((ref) {
   return CompletionRepository(db.completionDao, db.hiddenDayDao);
 });
 
+final excuseRepositoryProvider = Provider<ExcuseRepository>((ref) {
+  return ExcuseRepository(ref.watch(appDatabaseProvider));
+});
+
+/// Reasons, pause lists, stretches and last-day choices.
+final excuseDataProvider = StreamProvider<ExcuseData>((ref) {
+  return ref.watch(excuseRepositoryProvider).watchData();
+});
+
+/// The shared excused-days resolver as of the current muhasaba date.
+final excusedDaysProvider = FutureProvider<ExcusedDays>((ref) async {
+  final data = await ref.watch(excuseDataProvider.future);
+  final today = ref.watch(currentMuhasabaDateProvider);
+  return ExcusedDays(data, today: today);
+});
+
+final lastExcuseReasonIdProvider = StreamProvider<int?>((ref) {
+  return ref.watch(excuseRepositoryProvider).watchLastReasonId();
+});
+
+final excusedScreenSeenProvider = StreamProvider<bool>((ref) {
+  return ref.watch(excuseRepositoryProvider).watchScreenSeen();
+});
+
 /// Live stream of the user's settings. Rebuilds any dependent provider when
 /// settings change.
 final settingsProvider = StreamProvider<AppSettings>((ref) {
@@ -119,22 +145,13 @@ final currentMuhasabaDateProvider = Provider<DateTime>((ref) {
   // Timers don't fire while the app is suspended, so this covers the
   // foreground case; background resume is handled by the lifecycle listener.
   final timer = Timer(
-    _nextRolloverInstant(now, settings.rolloverHour).difference(now),
+    nextRolloverInstant(now, settings.rolloverHour).difference(now),
     ref.invalidateSelf,
   );
   ref.onDispose(timer.cancel);
 
   return muhasabaDateOf(now, settings.rolloverHour);
 });
-
-/// The next local wall-clock instant at which the muhasaba day increments:
-/// the upcoming `rolloverHour:00` (today's if still ahead, otherwise tomorrow's).
-DateTime _nextRolloverInstant(DateTime now, int rolloverHour) {
-  final local = now.toLocal();
-  var next = DateTime(local.year, local.month, local.day, rolloverHour);
-  if (!next.isAfter(local)) next = next.add(const Duration(days: 1));
-  return next;
-}
 
 /// Earliest muhasaba date the user has history for — the muhasaba date of the
 /// oldest amal's `createdAt`. Seed amals are created at first run, so this is
@@ -169,6 +186,7 @@ final todayRowsProvider = FutureProvider.family<List<TodayRow>, DateTime>((
   final amals = await ref.watch(_activeAmalsProvider.future);
   final completions = await ref.watch(_completionsForDateProvider(date).future);
   final hidden = await ref.watch(_hiddenForDateProvider(date).future);
+  final excused = await ref.watch(excusedDaysProvider.future);
 
   return const TodayBuilder().build(
     muhasabaDate: date,
@@ -177,6 +195,7 @@ final todayRowsProvider = FutureProvider.family<List<TodayRow>, DateTime>((
     completionsForDate: completions,
     hiddenForDate: hidden,
     periodCompletionsOf: db.completionDao.getForAmalBetween,
+    excused: excused,
   );
 });
 
@@ -198,6 +217,7 @@ final historyRowsProvider = FutureProvider.family<List<TodayRow>, DateTime>((
     return !archDate.isBefore(date);
   }).toList();
   final completions = await ref.watch(_completionsForDateProvider(date).future);
+  final excused = await ref.watch(excusedDaysProvider.future);
   return const TodayBuilder().build(
     muhasabaDate: date,
     settings: settings,
@@ -205,6 +225,7 @@ final historyRowsProvider = FutureProvider.family<List<TodayRow>, DateTime>((
     completionsForDate: completions,
     hiddenForDate: const [],
     periodCompletionsOf: db.completionDao.getForAmalBetween,
+    excused: excused,
   );
 });
 
@@ -245,11 +266,13 @@ final statsSnapshotProvider = FutureProvider.autoDispose<StatsSnapshot>((
   final date = ref.watch(currentMuhasabaDateProvider);
   final db = ref.watch(appDatabaseProvider);
   final amals = await ref.watch(_allAmalsProvider.future);
+  final excused = await ref.watch(excusedDaysProvider.future);
   return const StatsService().compute(
     muhasabaDate: date,
     settings: settings,
     amals: amals,
     periodCompletionsOf: db.completionDao.getForAmalBetween,
+    excused: excused,
   );
 });
 

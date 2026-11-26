@@ -2453,4 +2453,767 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get challengeOutOfDays => 'Plus assez de jours';
+
+  @override
+  String get excusedDays => 'Jours de dispense';
+
+  @override
+  String get excusedReasonPeriod => 'Règles';
+
+  @override
+  String get excusedReasonPostpartum => 'Post-partum';
+
+  @override
+  String get excusedReasonIllness => 'Maladie';
+
+  @override
+  String get excusedReasonTravel => 'Voyage';
+
+  @override
+  String get excusedReasonPregnancy => 'Grossesse et allaitement';
+
+  @override
+  String get excusedMenuStart => 'Commencer les jours de dispense';
+
+  @override
+  String get excusedMenuEnd => 'Terminer les jours de dispense';
+
+  @override
+  String get excusedMenuSettings => 'Paramètres des jours de dispense';
+
+  @override
+  String excusedBannerTitle(String day) {
+    return 'Jours de dispense · jour $day';
+  }
+
+  @override
+  String excusedBannerSince(String date) {
+    return 'Depuis le $date';
+  }
+
+  @override
+  String get excusedBannerSinceToday => 'Depuis aujourd\'hui';
+
+  @override
+  String excusedPausedToday(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText en pause aujourd\'hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedPrayersStayOn => 'prières maintenues';
+
+  @override
+  String get excusedEnd => 'Terminer';
+
+  @override
+  String get excusedPausedGroup => 'En pause';
+
+  @override
+  String excusedCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText comptés',
+      one: '$countText compté',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedShowLess => 'Afficher moins';
+
+  @override
+  String get excusedRowHint =>
+      'En pause pendant votre dispense. Si vous l\'avez accompli, appuyez sur « Je l\'ai fait ».';
+
+  @override
+  String get excusedDidIt => 'Je l\'ai fait';
+
+  @override
+  String get excusedCountItToday => 'Le compter pour aujourd\'hui ?';
+
+  @override
+  String get excusedCountItDay => 'Le compter pour ce jour ?';
+
+  @override
+  String get excusedCountItBody =>
+      'Il s\'ajoute à votre série, comme un jour normal.';
+
+  @override
+  String get excusedCountIt => 'Le compter';
+
+  @override
+  String get excusedNoLongerExcused => 'Votre dispense est terminée ?';
+
+  @override
+  String excusedCountedSnack(String amal) {
+    return '$amal : compté pour aujourd\'hui.';
+  }
+
+  @override
+  String get excusedCountedTag => 'Compté';
+
+  @override
+  String get excusedUndo => 'Annuler';
+
+  @override
+  String get excusedTodayOnly =>
+      'Dispense pour aujourd\'hui seulement. Retour à la normale demain.';
+
+  @override
+  String get excusedDayLine => 'Jour de dispense';
+
+  @override
+  String get excusedStartTitle => 'Commencer les jours de dispense';
+
+  @override
+  String get excusedHowItWorks => 'Comment ça marche ?';
+
+  @override
+  String get excusedReason => 'Motif';
+
+  @override
+  String get excusedNewReason => 'Nouveau motif';
+
+  @override
+  String get excusedFirstDay => 'Premier jour de dispense';
+
+  @override
+  String get excusedToday => 'Aujourd\'hui';
+
+  @override
+  String get excusedYesterday => 'Hier';
+
+  @override
+  String get excusedPickDate => 'Choisir une date';
+
+  @override
+  String get excusedSuggestedSetup => 'Configuration suggérée';
+
+  @override
+  String get excusedSetupLastTime => 'Votre configuration de la dernière fois';
+
+  @override
+  String get excusedYourSetup => 'Votre configuration';
+
+  @override
+  String excusedAmalsPause(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amals en pause',
+      one: '$countText amal en pause',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChange => 'Modifier';
+
+  @override
+  String get excusedChoose => 'Choisir';
+
+  @override
+  String get excusedNothingPausesYet => 'Rien n\'est en pause pour l\'instant';
+
+  @override
+  String get excusedChooseFirst =>
+      'Choisissez d\'abord ce qui se met en pause pour ce motif.';
+
+  @override
+  String get excusedSavedForNextTime => 'Enregistré pour la prochaine fois.';
+
+  @override
+  String get excusedStart => 'Commencer';
+
+  @override
+  String excusedOverlaps(String range) {
+    return 'Chevauche des jours de dispense ($range).';
+  }
+
+  @override
+  String excusedStartedSnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amals en pause. Vos séries vous attendront.',
+      one: '$countText amal en pause. Vos séries vous attendront.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedWhatPauses => 'Ce qui se met en pause';
+
+  @override
+  String get excusedDone => 'Terminé';
+
+  @override
+  String get excusedCategoryHeader => 'Catégorie';
+
+  @override
+  String get excusedPauseHeader => 'Pause';
+
+  @override
+  String excusedStateAll(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Les $countText en pause',
+      one: '$countText sur $countText en pause',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedStateSome(num count, String countText, String totalText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText sur $totalText en pause',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedStateNone => 'Aucun en pause';
+
+  @override
+  String excusedStateOne(String amal) {
+    return '$amal en pause';
+  }
+
+  @override
+  String excusedAlwaysOn(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText jamais en pause',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChallenges => 'Défis';
+
+  @override
+  String get excusedLockedSnack =>
+      'Les cinq prières quotidiennes ne se mettent en pause que pour « Règles » et « Post-partum ».';
+
+  @override
+  String get excusedNoteQuranPeriod =>
+      'Les savants divergent sur la récitation du Coran pendant les règles. Suivez votre école.';
+
+  @override
+  String get excusedNoteQuranPostpartum =>
+      'Les savants divergent sur la récitation du Coran après l\'accouchement. Suivez votre école.';
+
+  @override
+  String get excusedNoteSalahIllness =>
+      'Les cinq prières quotidiennes sont maintenues. Accomplies en position assise ou allongée, elles comptent.';
+
+  @override
+  String get excusedNoteSalahTravel =>
+      'Les cinq prières quotidiennes sont maintenues. Raccourcies, elles comptent.';
+
+  @override
+  String get excusedNoteSunnahTravel =>
+      'Beaucoup laissent de côté les prières surérogatoires en voyage, sauf la Sunna du Fajr et le Witr.';
+
+  @override
+  String get excusedNoteSalahPregnancy =>
+      'La grossesse et l\'allaitement dispensent du jeûne, pas de la prière.';
+
+  @override
+  String get excusedNoteSalahCustom =>
+      'Seuls les motifs « Règles » et « Post-partum » mettent en pause les cinq prières quotidiennes.';
+
+  @override
+  String get excusedNew => 'NOUVEAU';
+
+  @override
+  String excusedNowDay(String day) {
+    return 'Dispense en cours · jour $day';
+  }
+
+  @override
+  String get excusedNotNow => 'Aucune dispense en cours';
+
+  @override
+  String get excusedNotNowBody =>
+      'Quand vos jours de dispense commencent, démarrez-les ici ou depuis le menu d\'Aujourd\'hui. Les amals ci-dessous se mettent en pause, et rien ne compte comme manqué.';
+
+  @override
+  String excusedSince(String date) {
+    return 'depuis le $date';
+  }
+
+  @override
+  String get excusedResetToSuggested => 'Revenir à la suggestion';
+
+  @override
+  String get excusedHide => 'Masquer au moment de commencer';
+
+  @override
+  String get excusedShow => 'Afficher au moment de commencer';
+
+  @override
+  String get excusedRename => 'Renommer';
+
+  @override
+  String get excusedDeleteReason => 'Supprimer le motif';
+
+  @override
+  String get excusedEndFirst => 'Terminez d\'abord les jours de dispense.';
+
+  @override
+  String get excusedHidden => 'Masqué';
+
+  @override
+  String get excusedHiddenLine =>
+      'Masqué au moment de commencer. Utilisez le menu pour l\'afficher de nouveau.';
+
+  @override
+  String excusedPauseForReason(num count, String countText, String reason) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$reason : $countText amals en pause',
+      one: '$reason : $countText amal en pause',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedNothingForReason(String reason) {
+    return '$reason : rien en pause pour l\'instant';
+  }
+
+  @override
+  String get excusedSuggested => 'Suggestion';
+
+  @override
+  String get excusedResetSnack => 'Retour à la configuration suggérée.';
+
+  @override
+  String get excusedSavedAsYouGo =>
+      'Enregistré au fur et à mesure et utilisé la prochaine fois.';
+
+  @override
+  String get excusedChoicesReplace => 'Vos choix remplacent nos suggestions.';
+
+  @override
+  String get excusedPast => 'Jours de dispense passés';
+
+  @override
+  String excusedPastSummary(num count, String countText, String range) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText enregistrements · dernier : $range',
+      one: '$countText enregistrement · dernier : $range',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedNoneYet => 'Aucun pour l\'instant';
+
+  @override
+  String get excusedFooter =>
+      'Les notifications ne mentionnent jamais les jours de dispense.';
+
+  @override
+  String excusedAddedSnack(String name) {
+    return '« $name » ajouté. Choisissez ce qui se met en pause pour ce motif.';
+  }
+
+  @override
+  String excusedDeletedReasonSnack(String name) {
+    return '« $name » supprimé.';
+  }
+
+  @override
+  String get excusedRenameReason => 'Renommer le motif';
+
+  @override
+  String get excusedName => 'Nom';
+
+  @override
+  String get excusedIcon => 'Icône';
+
+  @override
+  String get excusedMore => 'Plus';
+
+  @override
+  String get excusedCreate => 'Créer';
+
+  @override
+  String get excusedNameTaken => 'Vous avez déjà un motif portant ce nom.';
+
+  @override
+  String get excusedChooseIcon => 'Choisir une icône';
+
+  @override
+  String get excusedIconsHealth => 'Santé';
+
+  @override
+  String get excusedIconsTravel => 'Voyage';
+
+  @override
+  String get excusedIconsFamily => 'Famille et maison';
+
+  @override
+  String get excusedIconsStudy => 'Études et travail';
+
+  @override
+  String get excusedIconsRest => 'Repos et humeur';
+
+  @override
+  String get excusedIconsWorship => 'Adoration';
+
+  @override
+  String get excusedIconsNature => 'Nature';
+
+  @override
+  String get excusedEndTitle => 'Terminer les jours de dispense';
+
+  @override
+  String excusedEndSubtitle(String reason, String day, String date) {
+    return '$reason · jour $day · depuis le $date';
+  }
+
+  @override
+  String get excusedWhenEnded => 'Quand la dispense a-t-elle pris fin ?';
+
+  @override
+  String get excusedWhichToday =>
+      'Quels amals étaient concernés par la dispense aujourd\'hui ?';
+
+  @override
+  String get excusedWhichYesterday =>
+      'Quels amals étaient concernés par la dispense hier ?';
+
+  @override
+  String excusedWhichOn(String date) {
+    return 'Quels amals étaient concernés par la dispense le $date ?';
+  }
+
+  @override
+  String get excusedEndNote =>
+      'Les écoles divergent sur les prières dues lorsque la dispense prend fin en cours de journée. Suivez la vôtre.';
+
+  @override
+  String get excusedAllCountToday => 'Aujourd\'hui, tout compte normalement.';
+
+  @override
+  String get excusedAllCountYesterday => 'Hier, tout compte normalement.';
+
+  @override
+  String excusedAllCountOn(String date) {
+    return 'Le $date, tout compte normalement.';
+  }
+
+  @override
+  String get excusedWontCount => 'Non comptés comme manqués :';
+
+  @override
+  String get excusedCountToday => 'Comptés normalement aujourd\'hui :';
+
+  @override
+  String get excusedCountYesterday => 'Comptés normalement hier :';
+
+  @override
+  String excusedCountOn(String date) {
+    return 'Comptés normalement le $date :';
+  }
+
+  @override
+  String get excusedNothingMissedToday =>
+      'Rien n\'est compté comme manqué aujourd\'hui.';
+
+  @override
+  String get excusedNothingMissedYesterday =>
+      'Rien n\'est compté comme manqué hier.';
+
+  @override
+  String excusedNothingMissedOn(String date) {
+    return 'Rien n\'est compté comme manqué le $date.';
+  }
+
+  @override
+  String get excusedTodayNormal => 'Aujourd\'hui compte comme un jour normal.';
+
+  @override
+  String get excusedDaysAfterNormal =>
+      'Les jours suivants comptent normalement.';
+
+  @override
+  String get excusedListSeparator => ', ';
+
+  @override
+  String excusedListAnd(String items, String last) {
+    return '$items et $last';
+  }
+
+  @override
+  String excusedRamadanOffer(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$countText jours de dispense ont été déduits de l\'objectif. Vous pouvez les ajouter à vos jeûnes de rattrapage.',
+      one:
+          '$countText jour de dispense a été déduit de l\'objectif. Vous pouvez l\'ajouter à vos jeûnes de rattrapage.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedRamadanAdd(String countText, String title) {
+    return 'Ajouter $countText à « $title »';
+  }
+
+  @override
+  String excusedRamadanAdded(String title) {
+    return 'Ajouté à « $title »';
+  }
+
+  @override
+  String get excusedEndedSnack =>
+      'Jours de dispense terminés. Aujourd\'hui, tout compte normalement.';
+
+  @override
+  String excusedEndedOneSnack(String amal) {
+    return 'Jours de dispense terminés. $amal reste en pause aujourd\'hui.';
+  }
+
+  @override
+  String excusedEndedManySnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Jours de dispense terminés. $countText amals restent en pause aujourd\'hui.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedEndedEarlierSnack =>
+      'Jours de dispense terminés. Aujourd\'hui compte normalement.';
+
+  @override
+  String get excusedPastEmpty => 'Aucun jour de dispense pour l\'instant.';
+
+  @override
+  String excusedRangeNow(String start) {
+    return '$start – en cours';
+  }
+
+  @override
+  String excusedDayCount(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText jours',
+      one: '$countText jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedDaysSoFar(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText jours jusqu\'à présent',
+      one: '$countText jour jusqu\'à présent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedAddDays => 'Ajouter des jours';
+
+  @override
+  String get excusedEditTitle => 'Modifier les jours de dispense';
+
+  @override
+  String get excusedAddTitle => 'Ajouter des jours de dispense';
+
+  @override
+  String get excusedFirstDayLabel => 'Premier jour';
+
+  @override
+  String get excusedLastDayLabel => 'Dernier jour';
+
+  @override
+  String get excusedStillGoing => 'En cours';
+
+  @override
+  String get excusedEndNow => 'Terminer maintenant';
+
+  @override
+  String get excusedDelete => 'Supprimer';
+
+  @override
+  String get excusedDeletedSnack => 'Supprimé.';
+
+  @override
+  String get excusedSavedSnack => 'Enregistré.';
+
+  @override
+  String get excusedPreviousDay => 'Jour précédent';
+
+  @override
+  String get excusedNextDay => 'Jour suivant';
+
+  @override
+  String get excusedInfoTitle => 'Comment fonctionnent les jours de dispense';
+
+  @override
+  String get excusedInfoIntro =>
+      'Pendant une dispense de certains actes d\'adoration, vos amals peuvent se mettre en pause. Les jours en pause ne comptent ni comme accomplis ni comme manqués : vos séries vous attendent.';
+
+  @override
+  String get excusedInfo1Title => 'Quand l\'utiliser';
+
+  @override
+  String get excusedInfo1Body =>
+      'Lors d\'une dispense de certains actes d\'adoration : pendant les règles, après l\'accouchement, en cas de maladie ou de voyage, ou pendant la grossesse ou l\'allaitement.';
+
+  @override
+  String get excusedInfo2Title => 'Commencer';
+
+  @override
+  String get excusedInfo2Body =>
+      'Dans Aujourd\'hui, appuyez sur ⋮, puis sur « Commencer les jours de dispense », ou commencez depuis Paramètres › Jours de dispense. Choisissez le motif et le premier jour : aujourd\'hui, hier ou une date antérieure. Un seul motif peut être actif à la fois. Si deux s\'appliquent, choisissez celui qui met le plus de choses en pause.';
+
+  @override
+  String get excusedInfo3Title => 'Pendant la dispense';
+
+  @override
+  String get excusedInfo3Body =>
+      'Les amals en pause se regroupent dans le groupe « En pause », en bas d\'Aujourd\'hui, et leurs rappels s\'arrêtent. Tout le reste fonctionne normalement.';
+
+  @override
+  String get excusedInfo4Title => 'Si vous accomplissez un amal en pause';
+
+  @override
+  String get excusedInfo4Body =>
+      'Appuyez sur « Je l\'ai fait », puis sur « Le compter ». Il compte comme un jour normal, et votre série s\'allonge.';
+
+  @override
+  String get excusedInfo5Title => 'Terminer';
+
+  @override
+  String get excusedInfo5Body =>
+      'Appuyez sur « Terminer » dans le bandeau d\'Aujourd\'hui et choisissez quand la dispense a pris fin. Si elle a pris fin en cours de journée, cochez les amals encore concernés par la dispense ce jour-là. Les autres comptent normalement.';
+
+  @override
+  String get excusedInfo6Title => 'Ce qui se met en pause';
+
+  @override
+  String get excusedInfo6Body =>
+      'Chaque motif a sa propre liste, conservée pour la prochaine fois. Nous suggérons les prières et les jeûnes pour « Règles » et « Post-partum », le jeûne et la prière du vendredi pour « Maladie » et « Voyage », et le jeûne pour « Grossesse et allaitement ». Modifiez n\'importe quelle liste dans Paramètres › Jours de dispense. Les cinq prières quotidiennes ne se mettent en pause que pour « Règles » et « Post-partum ». Une modification s\'applique aussi à vos jours de dispense passés.';
+
+  @override
+  String get excusedInfo7Title => 'Vos propres motifs';
+
+  @override
+  String get excusedInfo7Body =>
+      'Ajoutez-en un, avec le nom et l\'icône de votre choix, depuis le bas de la liste des motifs. Rien ne se met en pause pour ce motif tant que vous n\'avez pas fait votre choix. Masquez les motifs dont vous n\'avez pas besoin avec le ⋮ à côté de chacun.';
+
+  @override
+  String get excusedInfo8Title => 'Défis';
+
+  @override
+  String get excusedInfo8Body =>
+      'Un défi en pause attend lui aussi : son échéance recule d\'un jour pour chaque jour de dispense. Les défis liés à des dates, comme le Ramadan, ne peuvent pas être décalés : c\'est leur objectif qui diminue. Vous pouvez ajouter les jeûnes du Ramadan manqués à « Rattraper ses jeûnes manqués ».';
+
+  @override
+  String get excusedInfo9Title => 'Jours de dispense passés';
+
+  @override
+  String get excusedInfo9Body =>
+      'Consultez-les, corrigez-les ou ajoutez-en dans Paramètres › Jours de dispense › Jours de dispense passés.';
+
+  @override
+  String get excusedInfo10Title => 'Confidentialité';
+
+  @override
+  String get excusedInfo10Body =>
+      'Muhasaba n\'envoie jamais vos jours de dispense nulle part. Les notifications ne les mentionnent jamais, et le bandeau d\'Aujourd\'hui n\'en indique jamais le motif. Comme le reste de vos données Muhasaba, ils font partie des sauvegardes que vous exportez et de la sauvegarde de votre téléphone.';
+
+  @override
+  String get excusedInfo11Title => 'À propos des avis religieux';
+
+  @override
+  String get excusedInfo11Body =>
+      'Muhasaba ne donne pas d\'avis religieux. Les savants divergent sur certaines questions, comme la lecture du Coran pendant les règles, ou les prières dues lorsque la dispense prend fin en cours de journée. Suivez votre école, et demandez conseil à un savant de confiance.';
+
+  @override
+  String excusedNotCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText jours de dispense non comptés',
+      one: '$countText jour de dispense non compté',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedWaited(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'a attendu $countText jours',
+      one: 'a attendu $countText jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedLegend => 'Dispense';
+
+  @override
+  String get excusedChallengePill => 'En pause · dispense';
+
+  @override
+  String excusedDaysAdded(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$countText jours grâce à la dispense',
+      one: '+$countText jour grâce à la dispense',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedCameOff(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText jours de dispense déduits de l\'objectif',
+      one: '$countText jour de dispense déduit de l\'objectif',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedTodayCounted => 'compté aujourd\'hui';
+
+  @override
+  String get excusedPausesWhen => 'Pause en cas de dispense';
+
+  @override
+  String get excusedNever => 'Jamais';
 }

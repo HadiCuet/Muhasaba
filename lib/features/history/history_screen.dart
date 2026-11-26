@@ -15,6 +15,7 @@ import '../../domain/utils/localized_number.dart';
 import '../stats/stats_providers.dart';
 import '../today/completion_actions.dart';
 import '../today/widgets/amal_row.dart';
+import '../today/widgets/paused_group.dart';
 import '../today/widgets/remove_sheet.dart';
 
 /// History view: horizontal date strip + the same amal list as Today,
@@ -102,33 +103,77 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen>
   }
 
   Widget _buildRowsList(
-    List<TodayRow> rows,
+    List<TodayRow> all,
     DateTime selected,
     Map<int, int> streaks,
   ) {
-    return ListView.builder(
+    final rows = [
+      for (final r in all)
+        if (!r.paused) r,
+    ];
+    final paused = [
+      for (final r in all)
+        if (r.paused) r,
+    ];
+    final excusedDay =
+        ref.watch(excusedDaysProvider).value?.spanOn(selected) != null;
+    Widget tile(TodayRow row) => AmalRowTile(
+      row: row,
+      streak: streaks[row.amal.id],
+      pastDay: true,
+      onProgressChanged: (progress) => _setProgress(row, selected, progress),
+      onRemove: () => _openRemoveSheet(context, row, selected),
+      onEdit: () => context.push('/amal/${row.amal.id}'),
+      onNoteChanged: (note) => _setNote(row, selected, note),
+      onChoiceChanged: (itemId) => setChoice(ref, row, selected, itemId),
+      onCount: (itemId) => countPausedAmal(
+        ProviderScope.containerOf(context, listen: false),
+        row,
+        selected,
+        itemId: itemId,
+        logEvents: false,
+      ),
+    );
+    final theme = Theme.of(context);
+    return ListView(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
-      // +1 for the day summary header
-      itemCount: rows.length + 1,
-      itemBuilder: (context, i) {
-        if (i == 0) {
-          return _DaySummary(date: selected, rows: rows);
-        }
-        final row = rows[i - 1];
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: AmalRowTile(
-            row: row,
-            streak: streaks[row.amal.id],
-            onProgressChanged: (progress) =>
-                _setProgress(row, selected, progress),
-            onRemove: () => _openRemoveSheet(context, row, selected),
-            onEdit: () => context.push('/amal/${row.amal.id}'),
-            onNoteChanged: (note) => _setNote(row, selected, note),
-            onChoiceChanged: (itemId) => setChoice(ref, row, selected, itemId),
+      children: [
+        _DaySummary(
+          date: selected,
+          rows: [
+            for (final r in all)
+              if (!r.paused || r.isCompleted) r,
+          ],
+        ),
+        if (excusedDay)
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 0, 4, 10),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.pause_circle_outline_rounded,
+                  size: 16,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  AppLocalizations.of(context).excusedDayLine,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
           ),
-        );
-      },
+        for (final row in rows)
+          Padding(
+            key: ValueKey(row.amal.id),
+            padding: const EdgeInsets.only(bottom: 8),
+            child: tile(row),
+          ),
+        if (paused.isNotEmpty) PausedGroup(rows: paused, rowBuilder: tile),
+      ],
     );
   }
 

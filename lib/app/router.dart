@@ -10,6 +10,9 @@ import '../features/challenge/challenge_library.dart';
 import '../features/challenge/challenge_library_screen.dart';
 import '../features/challenge/challenge_screen.dart';
 import '../features/create_edit/amal_form_screen.dart';
+import '../features/excused/excused_info_screen.dart';
+import '../features/excused/excused_settings_screen.dart';
+import '../features/excused/past_excused_screen.dart';
 import '../features/insights/insights_screen.dart';
 import '../features/library/amal_library.dart';
 import '../features/library/amal_library_screen.dart';
@@ -19,9 +22,15 @@ import '../features/stats/option_detail_screen.dart';
 import '../features/today/today_screen.dart';
 import 'shell.dart';
 
+/// Screens that never reach analytics, so nothing shows the feature is used.
+const _untrackedRoutes = {'excused', 'excused-past', 'excused-info'};
+
 final routerProvider = Provider<GoRouter>((ref) {
   final analyticsObserver = FirebaseAnalyticsObserver(
     analytics: FirebaseAnalytics.instance,
+    routeFilter: (route) =>
+        defaultRouteFilter(route) &&
+        !_untrackedRoutes.contains(route?.settings.name),
   );
   return GoRouter(
     initialLocation: '/splash',
@@ -178,6 +187,21 @@ final routerProvider = Provider<GoRouter>((ref) {
           }
           return OptionDetailScreen(setId: setId);
         },
+      ),
+      GoRoute(
+        path: '/settings/excused',
+        name: 'excused',
+        builder: (context, state) => const ExcusedSettingsScreen(),
+      ),
+      GoRoute(
+        path: '/settings/excused/past',
+        name: 'excused-past',
+        builder: (context, state) => const PastExcusedScreen(),
+      ),
+      GoRoute(
+        path: '/settings/excused/info',
+        name: 'excused-info',
+        builder: (context, state) => const ExcusedInfoScreen(),
       ),
       GoRoute(path: '/stats', redirect: (_, _) => '/insights'),
       GoRoute(path: '/history', redirect: (_, _) => '/insights'),

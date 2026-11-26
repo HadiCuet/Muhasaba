@@ -2412,4 +2412,754 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get challengeOutOfDays => 'Baki hari tidak cukup';
+
+  @override
+  String get excusedDays => 'Hari uzur';
+
+  @override
+  String get excusedReasonPeriod => 'Haid';
+
+  @override
+  String get excusedReasonPostpartum => 'Nifas';
+
+  @override
+  String get excusedReasonIllness => 'Sakit';
+
+  @override
+  String get excusedReasonTravel => 'Musafir';
+
+  @override
+  String get excusedReasonPregnancy => 'Hamil & menyusukan';
+
+  @override
+  String get excusedMenuStart => 'Mulakan hari uzur';
+
+  @override
+  String get excusedMenuEnd => 'Tamatkan hari uzur';
+
+  @override
+  String get excusedMenuSettings => 'Tetapan hari uzur';
+
+  @override
+  String excusedBannerTitle(String day) {
+    return 'Uzur · hari ke-$day';
+  }
+
+  @override
+  String excusedBannerSince(String date) {
+    return 'Sejak $date';
+  }
+
+  @override
+  String get excusedBannerSinceToday => 'Sejak hari ini';
+
+  @override
+  String excusedPausedToday(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText dijeda hari ini',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedPrayersStayOn => 'solat kekal aktif';
+
+  @override
+  String get excusedEnd => 'Tamatkan';
+
+  @override
+  String get excusedPausedGroup => 'Dijeda';
+
+  @override
+  String excusedCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText dikira',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedShowLess => 'Tunjukkan kurang';
+
+  @override
+  String get excusedRowHint =>
+      'Dijeda semasa anda uzur. Ketik “Sudah buat” jika anda telah melakukannya.';
+
+  @override
+  String get excusedDidIt => 'Sudah buat';
+
+  @override
+  String get excusedCountItToday => 'Kira untuk hari ini?';
+
+  @override
+  String get excusedCountItDay => 'Kira untuk hari itu?';
+
+  @override
+  String get excusedCountItBody =>
+      'Ia menambah rentetan anda, sama seperti hari biasa.';
+
+  @override
+  String get excusedCountIt => 'Kira';
+
+  @override
+  String get excusedNoLongerExcused => 'Sudah tidak uzur?';
+
+  @override
+  String excusedCountedSnack(String amal) {
+    return '$amal dikira untuk hari ini.';
+  }
+
+  @override
+  String get excusedCountedTag => 'Dikira';
+
+  @override
+  String get excusedUndo => 'Buat asal';
+
+  @override
+  String get excusedTodayOnly =>
+      'Uzur untuk hari ini sahaja. Esok kembali seperti biasa.';
+
+  @override
+  String get excusedDayLine => 'Hari uzur';
+
+  @override
+  String get excusedStartTitle => 'Mulakan hari uzur';
+
+  @override
+  String get excusedHowItWorks => 'Cara ia berfungsi';
+
+  @override
+  String get excusedReason => 'Sebab';
+
+  @override
+  String get excusedNewReason => 'Sebab baharu';
+
+  @override
+  String get excusedFirstDay => 'Hari pertama uzur';
+
+  @override
+  String get excusedToday => 'Hari ini';
+
+  @override
+  String get excusedYesterday => 'Semalam';
+
+  @override
+  String get excusedPickDate => 'Pilih tarikh';
+
+  @override
+  String get excusedSuggestedSetup => 'Tetapan dicadangkan';
+
+  @override
+  String get excusedSetupLastTime => 'Tetapan anda kali lepas';
+
+  @override
+  String get excusedYourSetup => 'Tetapan anda';
+
+  @override
+  String excusedAmalsPause(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amal dijeda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChange => 'Ubah';
+
+  @override
+  String get excusedChoose => 'Pilih';
+
+  @override
+  String get excusedNothingPausesYet => 'Belum ada yang dijeda';
+
+  @override
+  String get excusedChooseFirst =>
+      'Pilih dahulu apa yang dijeda untuk sebab ini.';
+
+  @override
+  String get excusedSavedForNextTime => 'Disimpan untuk lain kali.';
+
+  @override
+  String get excusedStart => 'Mulakan';
+
+  @override
+  String excusedOverlaps(String range) {
+    return 'Bertindih dengan hari uzur $range.';
+  }
+
+  @override
+  String excusedStartedSnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amal dijeda. Rentetan anda akan menunggu.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedWhatPauses => 'Yang dijeda';
+
+  @override
+  String get excusedDone => 'Selesai';
+
+  @override
+  String get excusedCategoryHeader => 'Kategori';
+
+  @override
+  String get excusedPauseHeader => 'Jeda';
+
+  @override
+  String excusedStateAll(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText dijeda',
+    );
+    return 'Semua $_temp0';
+  }
+
+  @override
+  String excusedStateSome(num count, String countText, String totalText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText daripada $totalText dijeda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedStateNone => 'Tiada yang dijeda';
+
+  @override
+  String excusedStateOne(String amal) {
+    return '$amal dijeda';
+  }
+
+  @override
+  String excusedAlwaysOn(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText sentiasa aktif',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChallenges => 'Cabaran';
+
+  @override
+  String get excusedLockedSnack =>
+      'Solat lima waktu hanya dijeda ketika Haid dan Nifas.';
+
+  @override
+  String get excusedNoteQuranPeriod =>
+      'Ulama berbeza pendapat tentang membaca Al-Quran ketika haid. Ikutlah mazhab anda.';
+
+  @override
+  String get excusedNoteQuranPostpartum =>
+      'Ulama berbeza pendapat tentang membaca Al-Quran ketika nifas. Ikutlah mazhab anda.';
+
+  @override
+  String get excusedNoteSalahIllness =>
+      'Solat lima waktu kekal aktif. Solat sambil duduk atau berbaring juga dikira.';
+
+  @override
+  String get excusedNoteSalahTravel =>
+      'Solat lima waktu kekal aktif. Solat yang diqasarkan juga dikira.';
+
+  @override
+  String get excusedNoteSunnahTravel =>
+      'Ramai yang meninggalkan solat sunat ketika musafir, kecuali Qabliyah Subuh dan Witir.';
+
+  @override
+  String get excusedNoteSalahPregnancy =>
+      'Hamil dan menyusukan ialah uzur untuk berpuasa, bukan untuk solat.';
+
+  @override
+  String get excusedNoteSalahCustom =>
+      'Hanya Haid dan Nifas yang menjeda solat lima waktu.';
+
+  @override
+  String get excusedNew => 'BAHARU';
+
+  @override
+  String excusedNowDay(String day) {
+    return 'Sedang uzur · hari ke-$day';
+  }
+
+  @override
+  String get excusedNotNow => 'Tidak uzur sekarang';
+
+  @override
+  String get excusedNotNowBody =>
+      'Apabila hari uzur anda bermula, mulakan di sini atau daripada menu di Hari Ini. Amal di bawah akan dijeda, dan tiada yang dikira terlepas.';
+
+  @override
+  String excusedSince(String date) {
+    return 'sejak $date';
+  }
+
+  @override
+  String get excusedResetToSuggested => 'Set semula kepada cadangan';
+
+  @override
+  String get excusedHide => 'Sembunyikan semasa memulakan';
+
+  @override
+  String get excusedShow => 'Tunjukkan semasa memulakan';
+
+  @override
+  String get excusedRename => 'Namakan semula';
+
+  @override
+  String get excusedDeleteReason => 'Padam sebab';
+
+  @override
+  String get excusedEndFirst => 'Tamatkan hari uzur dahulu.';
+
+  @override
+  String get excusedHidden => 'Tersembunyi';
+
+  @override
+  String get excusedHiddenLine =>
+      'Disembunyikan semasa memulakan. Gunakan menu untuk menunjukkannya semula.';
+
+  @override
+  String excusedPauseForReason(num count, String countText, String reason) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amal dijeda untuk $reason',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedNothingForReason(String reason) {
+    return 'Belum ada yang dijeda untuk $reason';
+  }
+
+  @override
+  String get excusedSuggested => 'Dicadangkan';
+
+  @override
+  String get excusedResetSnack => 'Kembali kepada tetapan yang dicadangkan.';
+
+  @override
+  String get excusedSavedAsYouGo =>
+      'Disimpan secara automatik dan digunakan lain kali.';
+
+  @override
+  String get excusedChoicesReplace =>
+      'Pilihan anda menggantikan cadangan kami.';
+
+  @override
+  String get excusedPast => 'Hari uzur lepas';
+
+  @override
+  String excusedPastSummary(num count, String countText, String range) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText direkodkan · terkini $range',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedNoneYet => 'Belum ada';
+
+  @override
+  String get excusedFooter => 'Notifikasi tidak pernah menyebut hari uzur.';
+
+  @override
+  String excusedAddedSnack(String name) {
+    return '“$name” ditambah. Pilih apa yang dijeda untuknya.';
+  }
+
+  @override
+  String excusedDeletedReasonSnack(String name) {
+    return '“$name” dipadam.';
+  }
+
+  @override
+  String get excusedRenameReason => 'Namakan semula sebab';
+
+  @override
+  String get excusedName => 'Nama';
+
+  @override
+  String get excusedIcon => 'Ikon';
+
+  @override
+  String get excusedMore => 'Lagi';
+
+  @override
+  String get excusedCreate => 'Cipta';
+
+  @override
+  String get excusedNameTaken => 'Anda sudah ada sebab dengan nama ini.';
+
+  @override
+  String get excusedChooseIcon => 'Pilih ikon';
+
+  @override
+  String get excusedIconsHealth => 'Kesihatan';
+
+  @override
+  String get excusedIconsTravel => 'Perjalanan';
+
+  @override
+  String get excusedIconsFamily => 'Keluarga & rumah';
+
+  @override
+  String get excusedIconsStudy => 'Belajar & kerja';
+
+  @override
+  String get excusedIconsRest => 'Rehat & emosi';
+
+  @override
+  String get excusedIconsWorship => 'Ibadah';
+
+  @override
+  String get excusedIconsNature => 'Alam';
+
+  @override
+  String get excusedEndTitle => 'Tamatkan hari uzur';
+
+  @override
+  String excusedEndSubtitle(String reason, String day, String date) {
+    return '$reason · hari ke-$day · sejak $date';
+  }
+
+  @override
+  String get excusedWhenEnded => 'Bila ia tamat?';
+
+  @override
+  String get excusedWhichToday =>
+      'Hari ini, anda masih uzur untuk amal yang mana?';
+
+  @override
+  String get excusedWhichYesterday =>
+      'Semalam, anda masih uzur untuk amal yang mana?';
+
+  @override
+  String excusedWhichOn(String date) {
+    return 'Pada $date, anda masih uzur untuk amal yang mana?';
+  }
+
+  @override
+  String get excusedEndNote =>
+      'Mazhab berbeza pendapat tentang solat mana yang wajib jika ia tamat sebelum hari berakhir. Ikutlah mazhab anda.';
+
+  @override
+  String get excusedAllCountToday =>
+      'Semua amal hari ini dikira seperti biasa.';
+
+  @override
+  String get excusedAllCountYesterday =>
+      'Semua amal semalam dikira seperti biasa.';
+
+  @override
+  String excusedAllCountOn(String date) {
+    return 'Semua amal pada $date dikira seperti biasa.';
+  }
+
+  @override
+  String get excusedWontCount => 'Tidak dikira terlepas:';
+
+  @override
+  String get excusedCountToday => 'Dikira seperti biasa hari ini:';
+
+  @override
+  String get excusedCountYesterday => 'Dikira seperti biasa semalam:';
+
+  @override
+  String excusedCountOn(String date) {
+    return 'Dikira seperti biasa pada $date:';
+  }
+
+  @override
+  String get excusedNothingMissedToday =>
+      'Tiada amal hari ini yang dikira terlepas.';
+
+  @override
+  String get excusedNothingMissedYesterday =>
+      'Tiada amal semalam yang dikira terlepas.';
+
+  @override
+  String excusedNothingMissedOn(String date) {
+    return 'Tiada amal pada $date yang dikira terlepas.';
+  }
+
+  @override
+  String get excusedTodayNormal => 'Hari ini dikira sebagai hari biasa.';
+
+  @override
+  String get excusedDaysAfterNormal =>
+      'Hari-hari selepasnya dikira seperti biasa.';
+
+  @override
+  String get excusedListSeparator => ', ';
+
+  @override
+  String excusedListAnd(String items, String last) {
+    return '$items dan $last';
+  }
+
+  @override
+  String excusedRamadanOffer(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$countText hari uzur ditolak daripada sasarannya. Anda boleh menambahkannya ke puasa qada anda.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedRamadanAdd(String countText, String title) {
+    return 'Tambah $countText ke “$title”';
+  }
+
+  @override
+  String excusedRamadanAdded(String title) {
+    return 'Ditambah ke “$title”';
+  }
+
+  @override
+  String get excusedEndedSnack =>
+      'Hari uzur tamat. Semua amal hari ini dikira seperti biasa.';
+
+  @override
+  String excusedEndedOneSnack(String amal) {
+    return 'Hari uzur tamat. $amal kekal dijeda untuk hari ini.';
+  }
+
+  @override
+  String excusedEndedManySnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amal kekal dijeda untuk hari ini.',
+    );
+    return 'Hari uzur tamat. $_temp0';
+  }
+
+  @override
+  String get excusedEndedEarlierSnack =>
+      'Hari uzur tamat. Hari ini dikira seperti biasa.';
+
+  @override
+  String get excusedPastEmpty => 'Belum ada hari uzur.';
+
+  @override
+  String excusedRangeNow(String start) {
+    return '$start – kini';
+  }
+
+  @override
+  String excusedDayCount(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText hari',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedDaysSoFar(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText hari setakat ini',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedAddDays => 'Tambah hari';
+
+  @override
+  String get excusedEditTitle => 'Sunting hari uzur';
+
+  @override
+  String get excusedAddTitle => 'Tambah hari uzur';
+
+  @override
+  String get excusedFirstDayLabel => 'Hari pertama';
+
+  @override
+  String get excusedLastDayLabel => 'Hari terakhir';
+
+  @override
+  String get excusedStillGoing => 'Masih berterusan';
+
+  @override
+  String get excusedEndNow => 'Tamatkan sekarang';
+
+  @override
+  String get excusedDelete => 'Padam';
+
+  @override
+  String get excusedDeletedSnack => 'Dipadam.';
+
+  @override
+  String get excusedSavedSnack => 'Disimpan.';
+
+  @override
+  String get excusedPreviousDay => 'Hari sebelumnya';
+
+  @override
+  String get excusedNextDay => 'Hari seterusnya';
+
+  @override
+  String get excusedInfoTitle => 'Cara hari uzur berfungsi';
+
+  @override
+  String get excusedInfoIntro =>
+      'Apabila anda uzur daripada sebahagian ibadah, amal anda boleh dijeda. Hari yang dijeda tidak dikira selesai mahupun terlepas, jadi rentetan anda menunggu anda.';
+
+  @override
+  String get excusedInfo1Title => 'Bila menggunakannya';
+
+  @override
+  String get excusedInfo1Body =>
+      'Apabila anda uzur daripada sebahagian ibadah: ketika haid, selepas bersalin, ketika sakit atau musafir, atau ketika hamil atau menyusukan anak.';
+
+  @override
+  String get excusedInfo2Title => 'Memulakan';
+
+  @override
+  String get excusedInfo2Body =>
+      'Di Hari Ini, ketik ⋮ kemudian “Mulakan hari uzur”, atau mulakan daripada Tetapan › Hari uzur. Pilih sebab dan hari pertama: hari ini, semalam atau tarikh yang lebih awal. Hanya satu sebab berjalan pada satu masa. Jika dua sebab berlaku, pilih yang menjeda lebih banyak.';
+
+  @override
+  String get excusedInfo3Title => 'Semasa uzur';
+
+  @override
+  String get excusedInfo3Body =>
+      'Amal yang dijeda berkumpul dalam satu kumpulan “Dijeda” di bahagian bawah Hari Ini, dan peringatannya berhenti. Yang lain berjalan seperti biasa.';
+
+  @override
+  String get excusedInfo4Title => 'Jika anda melakukan amal yang dijeda';
+
+  @override
+  String get excusedInfo4Body =>
+      'Ketik “Sudah buat”, kemudian “Kira”. Ia dikira seperti hari biasa, dan rentetan anda bertambah.';
+
+  @override
+  String get excusedInfo5Title => 'Menamatkan';
+
+  @override
+  String get excusedInfo5Body =>
+      'Ketik “Tamatkan” pada sepanduk di Hari Ini dan pilih bila ia tamat. Jika ia tamat sebelum hari berakhir, tandakan amal yang masih dijeda kerana uzur pada hari itu. Selebihnya dikira seperti biasa.';
+
+  @override
+  String get excusedInfo6Title => 'Yang dijeda';
+
+  @override
+  String get excusedInfo6Body =>
+      'Setiap sebab ada senarainya sendiri, yang disimpan untuk lain kali. Kami mencadangkan solat dan puasa untuk Haid dan Nifas, puasa dan solat Jumaat untuk Sakit dan Musafir, dan puasa untuk Hamil & menyusukan. Ubah mana-mana senarai di Tetapan › Hari uzur. Solat lima waktu hanya dijeda untuk Haid dan Nifas. Perubahan juga terpakai pada hari uzur anda yang lepas.';
+
+  @override
+  String get excusedInfo7Title => 'Sebab anda sendiri';
+
+  @override
+  String get excusedInfo7Body =>
+      'Tambah sebab dengan nama dan ikon anda sendiri dari bahagian bawah senarai sebab. Tiada yang dijeda untuknya sehingga anda memilih. Sembunyikan sebab yang tidak anda perlukan melalui ⋮ di sebelah sebab itu.';
+
+  @override
+  String get excusedInfo8Title => 'Cabaran';
+
+  @override
+  String get excusedInfo8Body =>
+      'Cabaran yang dijeda juga menunggu: had masanya dilanjutkan sehari bagi setiap hari uzur. Cabaran yang terikat pada tarikh, seperti Ramadan, tidak boleh dilanjutkan, jadi sasarannya dikurangkan. Anda boleh menambah puasa Ramadan yang tertinggal ke “Puasa qada Ramadan”.';
+
+  @override
+  String get excusedInfo9Title => 'Hari uzur lepas';
+
+  @override
+  String get excusedInfo9Body =>
+      'Lihat, betulkan atau tambahnya di Tetapan › Hari uzur › Hari uzur lepas.';
+
+  @override
+  String get excusedInfo10Title => 'Privasi';
+
+  @override
+  String get excusedInfo10Body =>
+      'Muhasabah tidak pernah menghantar data hari uzur anda ke mana-mana. Notifikasi tidak pernah menyebutnya, dan sepanduk di Hari Ini tidak pernah menyatakan sebabnya. Seperti data Muhasabah yang lain, data ini termasuk dalam sandaran yang anda buat dan dalam sandaran telefon anda sendiri.';
+
+  @override
+  String get excusedInfo11Title => 'Tentang hukum';
+
+  @override
+  String get excusedInfo11Body =>
+      'Muhasabah tidak mengeluarkan hukum. Ulama berbeza pendapat dalam beberapa persoalan, seperti membaca Al-Quran ketika haid, atau solat mana yang wajib jika ia tamat sebelum hari berakhir. Ikutlah mazhab anda, dan tanyalah ulama yang anda percayai.';
+
+  @override
+  String excusedNotCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText hari uzur tidak dikira',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedWaited(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText hari',
+    );
+    return 'menunggu $_temp0';
+  }
+
+  @override
+  String get excusedLegend => 'Uzur';
+
+  @override
+  String get excusedChallengePill => 'Dijeda · uzur';
+
+  @override
+  String excusedDaysAdded(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$countText hari kerana uzur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedCameOff(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText hari uzur ditolak daripada sasaran',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedTodayCounted => 'hari ini dikira';
+
+  @override
+  String get excusedPausesWhen => 'Dijeda semasa uzur';
+
+  @override
+  String get excusedNever => 'Tidak pernah';
 }

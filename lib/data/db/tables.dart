@@ -138,6 +138,71 @@ class ChallengeEntries extends Table {
   Set<Column> get primaryKey => {challengeId, muhasabaDate};
 }
 
+/// Why someone is excused: a built-in reason (named by [builtinKey] and
+/// translated when shown) or one the user created (named by [name]).
+@DataClassName('ExcuseReasonRow')
+class ExcuseReasons extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  /// `BuiltinReason.key`; null for a custom reason.
+  TextColumn get builtinKey => text().nullable()();
+  TextColumn get name => text().nullable()();
+  TextColumn get icon => text()();
+
+  /// Left out of the Start sheet only.
+  BoolColumn get hidden => boolean().withDefault(const Constant(false))();
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+  DateTimeColumn get createdAt => dateTime()();
+
+  /// A deleted reason keeps its row, lists and stretches so past stretches
+  /// still show its name and still count.
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+}
+
+@DataClassName('ExcuseAmalPauseRow')
+class ExcuseAmalPauses extends Table {
+  IntColumn get reasonId =>
+      integer().references(ExcuseReasons, #id, onDelete: KeyAction.cascade)();
+  IntColumn get amalId =>
+      integer().references(Amals, #id, onDelete: KeyAction.cascade)();
+
+  @override
+  Set<Column> get primaryKey => {reasonId, amalId};
+}
+
+@DataClassName('ExcuseChallengePauseRow')
+class ExcuseChallengePauses extends Table {
+  IntColumn get reasonId =>
+      integer().references(ExcuseReasons, #id, onDelete: KeyAction.cascade)();
+  IntColumn get challengeId =>
+      integer().references(Challenges, #id, onDelete: KeyAction.cascade)();
+
+  @override
+  Set<Column> get primaryKey => {reasonId, challengeId};
+}
+
+/// One stretch of excused days. [lastDay] is null while it is ongoing.
+@DataClassName('ExcusedSpanRow')
+class ExcusedSpans extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get reasonId => integer().references(ExcuseReasons, #id)();
+  DateTimeColumn get firstDay => dateTime()(); // date-only (UTC midnight)
+  DateTimeColumn get lastDay => dateTime().nullable()();
+  DateTimeColumn get createdAt => dateTime()();
+}
+
+/// Amals still excused on their stretch's last day.
+@DataClassName('ExcusedSpanLastDayRow')
+class ExcusedSpanLastDay extends Table {
+  IntColumn get spanId =>
+      integer().references(ExcusedSpans, #id, onDelete: KeyAction.cascade)();
+  IntColumn get amalId =>
+      integer().references(Amals, #id, onDelete: KeyAction.cascade)();
+
+  @override
+  Set<Column> get primaryKey => {spanId, amalId};
+}
+
 /// A reusable, named list of choices an amal can offer, e.g. "Jamaa".
 @DataClassName('OptionSetRow')
 class OptionSets extends Table {

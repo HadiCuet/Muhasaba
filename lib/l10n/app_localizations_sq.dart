@@ -2427,4 +2427,770 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get challengeOutOfDays => 'Nuk mjaftojnë ditët e mbetura';
+
+  @override
+  String get excusedDays => 'Ditët e justifikuara';
+
+  @override
+  String get excusedReasonPeriod => 'Cikli';
+
+  @override
+  String get excusedReasonPostpartum => 'Lehonia';
+
+  @override
+  String get excusedReasonIllness => 'Sëmundja';
+
+  @override
+  String get excusedReasonTravel => 'Udhëtimi';
+
+  @override
+  String get excusedReasonPregnancy => 'Shtatzënia dhe gjidhënia';
+
+  @override
+  String get excusedMenuStart => 'Fillo ditët e justifikuara';
+
+  @override
+  String get excusedMenuEnd => 'Përfundo ditët e justifikuara';
+
+  @override
+  String get excusedMenuSettings => 'Cilësimet e ditëve të justifikuara';
+
+  @override
+  String excusedBannerTitle(String day) {
+    return 'Ditët e justifikuara · dita $day';
+  }
+
+  @override
+  String excusedBannerSince(String date) {
+    return 'Që nga $date';
+  }
+
+  @override
+  String get excusedBannerSinceToday => 'Që nga sot';
+
+  @override
+  String excusedPausedToday(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amale të pezulluara sot',
+      one: '$countText amal i pezulluar sot',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedPrayersStayOn => 'namazet vazhdojnë';
+
+  @override
+  String get excusedEnd => 'Përfundo';
+
+  @override
+  String get excusedPausedGroup => 'Të pezulluara';
+
+  @override
+  String excusedCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText u llogaritën',
+      one: '$countText u llogarit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedShowLess => 'Shfaq më pak';
+
+  @override
+  String get excusedRowHint =>
+      'Pezullohet gjatë ditëve të justifikuara. Nëse e keni kryer, prekni “E kreva”.';
+
+  @override
+  String get excusedDidIt => 'E kreva';
+
+  @override
+  String get excusedCountItToday => 'Të llogaritet për sot?';
+
+  @override
+  String get excusedCountItDay => 'Të llogaritet për këtë ditë?';
+
+  @override
+  String get excusedCountItBody =>
+      'Shtohet në serinë tuaj, njësoj si në një ditë të zakonshme.';
+
+  @override
+  String get excusedCountIt => 'Llogarite';
+
+  @override
+  String get excusedNoLongerExcused => 'Mbaruan ditët e justifikuara?';
+
+  @override
+  String excusedCountedSnack(String amal) {
+    return '$amal u llogarit për sot.';
+  }
+
+  @override
+  String get excusedCountedTag => 'U llogarit';
+
+  @override
+  String get excusedUndo => 'Zhbëj';
+
+  @override
+  String get excusedTodayOnly =>
+      'Vetëm sot është ditë e justifikuar. Nesër gjithçka kthehet si zakonisht.';
+
+  @override
+  String get excusedDayLine => 'Ditë e justifikuar';
+
+  @override
+  String get excusedStartTitle => 'Fillo ditët e justifikuara';
+
+  @override
+  String get excusedHowItWorks => 'Si funksionon';
+
+  @override
+  String get excusedReason => 'Arsyeja';
+
+  @override
+  String get excusedNewReason => 'Arsye e re';
+
+  @override
+  String get excusedFirstDay => 'Dita e parë e justifikuar';
+
+  @override
+  String get excusedToday => 'Sot';
+
+  @override
+  String get excusedYesterday => 'Dje';
+
+  @override
+  String get excusedPickDate => 'Zgjidh një datë';
+
+  @override
+  String get excusedSuggestedSetup => 'Përzgjedhja e sugjeruar';
+
+  @override
+  String get excusedSetupLastTime => 'Përzgjedhja juaj e herës së kaluar';
+
+  @override
+  String get excusedYourSetup => 'Përzgjedhja juaj';
+
+  @override
+  String excusedAmalsPause(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amale pezullohen',
+      one: '$countText amal pezullohet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChange => 'Ndrysho';
+
+  @override
+  String get excusedChoose => 'Zgjidh';
+
+  @override
+  String get excusedNothingPausesYet => 'Ende nuk pezullohet asgjë';
+
+  @override
+  String get excusedChooseFirst =>
+      'Fillimisht zgjidhni çfarë pezullohet për këtë arsye.';
+
+  @override
+  String get excusedSavedForNextTime => 'U ruajt për herën tjetër.';
+
+  @override
+  String get excusedStart => 'Fillo';
+
+  @override
+  String excusedOverlaps(String range) {
+    return 'Mbivendoset me ditët e justifikuara $range.';
+  }
+
+  @override
+  String excusedStartedSnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amale u pezulluan. Seritë tuaja do të presin.',
+      one: '$countText amal u pezullua. Seritë tuaja do të presin.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedWhatPauses => 'Çfarë pezullohet';
+
+  @override
+  String get excusedDone => 'U krye';
+
+  @override
+  String get excusedCategoryHeader => 'Kategoria';
+
+  @override
+  String get excusedPauseHeader => 'Pezullo';
+
+  @override
+  String excusedStateAll(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Të $countText pezullohen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedStateSome(num count, String countText, String totalText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText nga $totalText pezullohen',
+      one: '$countText nga $totalText pezullohet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedStateNone => 'Asnjë nuk pezullohet';
+
+  @override
+  String excusedStateOne(String amal) {
+    return '$amal pezullohet';
+  }
+
+  @override
+  String excusedAlwaysOn(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText vazhdojnë gjithmonë',
+      one: '$countText vazhdon gjithmonë',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChallenges => 'Sfidat';
+
+  @override
+  String get excusedLockedSnack =>
+      'Pesë namazet e ditës pezullohen vetëm për Ciklin dhe Lehoninë.';
+
+  @override
+  String get excusedNoteQuranPeriod =>
+      'Dijetarët kanë mendime të ndryshme për leximin e Kuranit gjatë ciklit. Ndiqni medhhebin tuaj.';
+
+  @override
+  String get excusedNoteQuranPostpartum =>
+      'Dijetarët kanë mendime të ndryshme për leximin e Kuranit pas lindjes. Ndiqni medhhebin tuaj.';
+
+  @override
+  String get excusedNoteSalahIllness =>
+      'Pesë namazet e ditës vazhdojnë. Të falura ulur ose shtrirë, ato llogariten.';
+
+  @override
+  String get excusedNoteSalahTravel =>
+      'Pesë namazet e ditës vazhdojnë. Të shkurtuara, ato llogariten.';
+
+  @override
+  String get excusedNoteSunnahTravel =>
+      'Shumë njerëz i lënë namazet nafile gjatë udhëtimit, përveç sunetit të sabahut dhe vitrit.';
+
+  @override
+  String get excusedNoteSalahPregnancy =>
+      'Shtatzënia dhe gjidhënia janë arsye për të mos agjëruar, jo për të mos u falur.';
+
+  @override
+  String get excusedNoteSalahCustom =>
+      'Vetëm Cikli dhe Lehonia i pezullojnë pesë namazet e ditës.';
+
+  @override
+  String get excusedNew => 'E RE';
+
+  @override
+  String excusedNowDay(String day) {
+    return 'Në ditë të justifikuara · dita $day';
+  }
+
+  @override
+  String get excusedNotNow => 'Tani nuk jeni në ditë të justifikuara';
+
+  @override
+  String get excusedNotNowBody =>
+      'Kur të fillojnë ditët tuaja të justifikuara, nisini këtu ose nga menyja te Sot. Amalet më poshtë pezullohen dhe asgjë nuk llogaritet si e humbur.';
+
+  @override
+  String excusedSince(String date) {
+    return 'që nga $date';
+  }
+
+  @override
+  String get excusedResetToSuggested => 'Rikthe përzgjedhjen e sugjeruar';
+
+  @override
+  String get excusedHide => 'Fshih gjatë nisjes';
+
+  @override
+  String get excusedShow => 'Shfaq gjatë nisjes';
+
+  @override
+  String get excusedRename => 'Riemërto';
+
+  @override
+  String get excusedDeleteReason => 'Fshi arsyen';
+
+  @override
+  String get excusedEndFirst => 'Fillimisht përfundoni ditët e justifikuara.';
+
+  @override
+  String get excusedHidden => 'E fshehur';
+
+  @override
+  String get excusedHiddenLine =>
+      'E fshehur gjatë nisjes. Përdorni menynë për ta shfaqur sërish.';
+
+  @override
+  String excusedPauseForReason(num count, String countText, String reason) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText amale pezullohen për arsyen $reason',
+      one: '$countText amal pezullohet për arsyen $reason',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedNothingForReason(String reason) {
+    return 'Për arsyen $reason ende nuk pezullohet asgjë';
+  }
+
+  @override
+  String get excusedSuggested => 'E sugjeruar';
+
+  @override
+  String get excusedResetSnack => 'U rikthye përzgjedhja e sugjeruar.';
+
+  @override
+  String get excusedSavedAsYouGo =>
+      'Ruhet menjëherë dhe përdoret herën tjetër.';
+
+  @override
+  String get excusedChoicesReplace =>
+      'Zgjedhjet tuaja zëvendësojnë sugjerimet tona.';
+
+  @override
+  String get excusedPast => 'Ditët e justifikuara të kaluara';
+
+  @override
+  String excusedPastSummary(num count, String countText, String range) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText periudha · më e fundit $range',
+      one: '$countText periudhë · më e fundit $range',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedNoneYet => 'Ende asnjë';
+
+  @override
+  String get excusedFooter =>
+      'Njoftimet nuk i përmendin kurrë ditët e justifikuara.';
+
+  @override
+  String excusedAddedSnack(String name) {
+    return 'U shtua “$name”. Zgjidhni çfarë pezullohet për të.';
+  }
+
+  @override
+  String excusedDeletedReasonSnack(String name) {
+    return 'U fshi “$name”.';
+  }
+
+  @override
+  String get excusedRenameReason => 'Riemërto arsyen';
+
+  @override
+  String get excusedName => 'Emri';
+
+  @override
+  String get excusedIcon => 'Ikona';
+
+  @override
+  String get excusedMore => 'Më shumë';
+
+  @override
+  String get excusedCreate => 'Krijo';
+
+  @override
+  String get excusedNameTaken => 'Keni tashmë një arsye me këtë emër.';
+
+  @override
+  String get excusedChooseIcon => 'Zgjidh ikonën';
+
+  @override
+  String get excusedIconsHealth => 'Shëndeti';
+
+  @override
+  String get excusedIconsTravel => 'Udhëtimi';
+
+  @override
+  String get excusedIconsFamily => 'Familja dhe shtëpia';
+
+  @override
+  String get excusedIconsStudy => 'Studimi dhe puna';
+
+  @override
+  String get excusedIconsRest => 'Pushimi dhe humori';
+
+  @override
+  String get excusedIconsWorship => 'Ibadeti';
+
+  @override
+  String get excusedIconsNature => 'Natyra';
+
+  @override
+  String get excusedEndTitle => 'Përfundo ditët e justifikuara';
+
+  @override
+  String excusedEndSubtitle(String reason, String day, String date) {
+    return '$reason · dita $day · që nga $date';
+  }
+
+  @override
+  String get excusedWhenEnded => 'Kur mbaroi?';
+
+  @override
+  String get excusedWhichToday =>
+      'Cilat nga amalet e sotme ishin të justifikuara?';
+
+  @override
+  String get excusedWhichYesterday =>
+      'Cilat nga amalet e djeshme ishin të justifikuara?';
+
+  @override
+  String excusedWhichOn(String date) {
+    return 'Cilat amale ishin të justifikuara më $date?';
+  }
+
+  @override
+  String get excusedEndNote =>
+      'Medhhebet kanë mendime të ndryshme se cilat namaze duhen falur kur ditët e justifikuara mbarojnë në mes të ditës. Ndiqni medhhebin tuaj.';
+
+  @override
+  String get excusedAllCountToday => 'Sot gjithçka llogaritet si zakonisht.';
+
+  @override
+  String get excusedAllCountYesterday =>
+      'Dje gjithçka llogaritet si zakonisht.';
+
+  @override
+  String excusedAllCountOn(String date) {
+    return 'Më $date gjithçka llogaritet si zakonisht.';
+  }
+
+  @override
+  String get excusedWontCount => 'Nuk llogariten si të humbura:';
+
+  @override
+  String get excusedCountToday => 'Sot llogariten si zakonisht:';
+
+  @override
+  String get excusedCountYesterday => 'Dje llogariten si zakonisht:';
+
+  @override
+  String excusedCountOn(String date) {
+    return 'Më $date llogariten si zakonisht:';
+  }
+
+  @override
+  String get excusedNothingMissedToday =>
+      'Sot asgjë nuk llogaritet si e humbur.';
+
+  @override
+  String get excusedNothingMissedYesterday =>
+      'Dje asgjë nuk llogaritet si e humbur.';
+
+  @override
+  String excusedNothingMissedOn(String date) {
+    return 'Më $date asgjë nuk llogaritet si e humbur.';
+  }
+
+  @override
+  String get excusedTodayNormal => 'Sot llogaritet si ditë e zakonshme.';
+
+  @override
+  String get excusedDaysAfterNormal => 'Ditët pas saj llogariten si zakonisht.';
+
+  @override
+  String get excusedListSeparator => ', ';
+
+  @override
+  String excusedListAnd(String items, String last) {
+    return '$items dhe $last';
+  }
+
+  @override
+  String excusedRamadanOffer(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$countText ditë të justifikuara u zbritën nga synimi i saj. Mund t\'i shtoni te agjërimet tuaja kaza.',
+      one:
+          '$countText ditë e justifikuar u zbrit nga synimi i saj. Mund ta shtoni te agjërimet tuaja kaza.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedRamadanAdd(String countText, String title) {
+    return 'Shto $countText te “$title”';
+  }
+
+  @override
+  String excusedRamadanAdded(String title) {
+    return 'U shtua te “$title”';
+  }
+
+  @override
+  String get excusedEndedSnack =>
+      'Ditët e justifikuara mbaruan. Sot gjithçka llogaritet si zakonisht.';
+
+  @override
+  String excusedEndedOneSnack(String amal) {
+    return 'Ditët e justifikuara mbaruan. $amal mbetet në pauzë për sot.';
+  }
+
+  @override
+  String excusedEndedManySnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Ditët e justifikuara mbaruan. $countText amale mbeten të pezulluara për sot.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedEndedEarlierSnack =>
+      'Ditët e justifikuara mbaruan. Sot llogaritet si zakonisht.';
+
+  @override
+  String get excusedPastEmpty => 'Ende nuk ka ditë të justifikuara.';
+
+  @override
+  String excusedRangeNow(String start) {
+    return '$start – tani';
+  }
+
+  @override
+  String excusedDayCount(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText ditë',
+      one: '$countText ditë',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedDaysSoFar(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText ditë deri tani',
+      one: '$countText ditë deri tani',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedAddDays => 'Shto ditë';
+
+  @override
+  String get excusedEditTitle => 'Ndrysho ditët e justifikuara';
+
+  @override
+  String get excusedAddTitle => 'Shto ditë të justifikuara';
+
+  @override
+  String get excusedFirstDayLabel => 'Dita e parë';
+
+  @override
+  String get excusedLastDayLabel => 'Dita e fundit';
+
+  @override
+  String get excusedStillGoing => 'Në vazhdim';
+
+  @override
+  String get excusedEndNow => 'Përfundo tani';
+
+  @override
+  String get excusedDelete => 'Fshi';
+
+  @override
+  String get excusedDeletedSnack => 'U fshi.';
+
+  @override
+  String get excusedSavedSnack => 'U ruajt.';
+
+  @override
+  String get excusedPreviousDay => 'Dita e mëparshme';
+
+  @override
+  String get excusedNextDay => 'Dita tjetër';
+
+  @override
+  String get excusedInfoTitle => 'Si funksionojnë ditët e justifikuara';
+
+  @override
+  String get excusedInfoIntro =>
+      'Kur liroheni nga disa ibadete, amalet tuaja mund të pezullohen. Ditët e pezulluara nuk llogariten as të kryera, as të humbura, prandaj seritë tuaja ju presin.';
+
+  @override
+  String get excusedInfo1Title => 'Kur ta përdorni';
+
+  @override
+  String get excusedInfo1Body =>
+      'Kur liroheni nga disa ibadete: gjatë ciklit, pas lindjes, gjatë sëmundjes ose udhëtimit, ose gjatë shtatzënisë apo gjidhënies.';
+
+  @override
+  String get excusedInfo2Title => 'Fillimi';
+
+  @override
+  String get excusedInfo2Body =>
+      'Te Sot, prekni ⋮ dhe pastaj “Fillo ditët e justifikuara”, ose nisni nga Cilësimet › Ditët e justifikuara. Zgjidhni arsyen dhe ditën e parë: sot, dje ose një datë më të hershme. Vetëm një arsye mund të jetë aktive njëherësh. Nëse vlejnë dy, zgjidhni atë që pezullon më shumë.';
+
+  @override
+  String get excusedInfo3Title => 'Gjatë ditëve të justifikuara';
+
+  @override
+  String get excusedInfo3Body =>
+      'Amalet e pezulluara mblidhen në grupin “Të pezulluara” në fund të ekranit Sot dhe kujtesat e tyre ndalen. Gjithçka tjetër funksionon si zakonisht.';
+
+  @override
+  String get excusedInfo4Title => 'Nëse kryeni një amal të pezulluar';
+
+  @override
+  String get excusedInfo4Body =>
+      'Prekni “E kreva”, pastaj “Llogarite”. Llogaritet si në një ditë të zakonshme dhe seria juaj rritet.';
+
+  @override
+  String get excusedInfo5Title => 'Përfundimi';
+
+  @override
+  String get excusedInfo5Body =>
+      'Prekni “Përfundo” te shiriti në ekranin Sot dhe zgjidhni kur mbaroi. Nëse mbaroi në mes të ditës, shënoni amalet që ishin ende të justifikuara atë ditë. Të tjerat llogariten si zakonisht.';
+
+  @override
+  String get excusedInfo6Title => 'Çfarë pezullohet';
+
+  @override
+  String get excusedInfo6Body =>
+      'Çdo arsye ka listën e vet, që ruhet për herën tjetër. Për Ciklin dhe Lehoninë sugjerojmë namazet dhe agjërimet, për Sëmundjen dhe Udhëtimin agjërimin dhe namazin e xhumasë, dhe për Shtatzëninë dhe gjidhënien agjërimin. Çdo listë mund ta ndryshoni te Cilësimet › Ditët e justifikuara. Pesë namazet e ditës pezullohen vetëm për Ciklin dhe Lehoninë. Një ndryshim vlen edhe për ditët tuaja të justifikuara të kaluara.';
+
+  @override
+  String get excusedInfo7Title => 'Arsyet tuaja';
+
+  @override
+  String get excusedInfo7Body =>
+      'Shtoni një arsye me emrin dhe ikonën që dëshironi nga fundi i listës së arsyeve. Asgjë nuk pezullohet për të derisa të zgjidhni. Fshihni arsyet që nuk ju duhen nga ⋮ pranë arsyes.';
+
+  @override
+  String get excusedInfo8Title => 'Sfidat';
+
+  @override
+  String get excusedInfo8Body =>
+      'Edhe një sfidë e pezulluar pret: afati i saj shtyhet një ditë për çdo ditë të justifikuar. Sfidat e lidhura me data, si Ramazani, nuk mund të shtyhen, prandaj synimi i tyre zvogëlohet. Agjërimet e Ramazanit që nuk i keni mbajtur mund t\'i shtoni te “Plotësoni agjërimet kaza”.';
+
+  @override
+  String get excusedInfo9Title => 'Ditët e justifikuara të kaluara';
+
+  @override
+  String get excusedInfo9Body =>
+      'Shikojini, ndreqini ose shtoni të reja te Cilësimet › Ditët e justifikuara › Ditët e justifikuara të kaluara.';
+
+  @override
+  String get excusedInfo10Title => 'Privatësia';
+
+  @override
+  String get excusedInfo10Body =>
+      'Muhasaba nuk i dërgon kurrë askund ditët tuaja të justifikuara. Njoftimet nuk i përmendin kurrë dhe shiriti në ekranin Sot nuk e tregon kurrë arsyen. Ashtu si të dhënat e tjera të Muhasaba, ato përfshihen në kopjet rezervë që krijoni vetë dhe në kopjen rezervë të vetë telefonit tuaj.';
+
+  @override
+  String get excusedInfo11Title => 'Për vendimet fetare';
+
+  @override
+  String get excusedInfo11Body =>
+      'Muhasaba nuk jep vendime fetare. Dijetarët kanë mendime të ndryshme për disa çështje, si leximi i Kuranit gjatë ciklit, ose cilat namaze duhen falur kur ditët e justifikuara mbarojnë në mes të ditës. Ndiqni medhhebin tuaj dhe pyetni një dijetar që i besoni.';
+
+  @override
+  String excusedNotCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText ditë të justifikuara nuk u llogaritën',
+      one: '$countText ditë e justifikuar nuk u llogarit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedWaited(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'priti $countText ditë',
+      one: 'priti $countText ditë',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedLegend => 'E justifikuar';
+
+  @override
+  String get excusedChallengePill => 'E pezulluar · ditë e justifikuar';
+
+  @override
+  String excusedDaysAdded(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$countText ditë për ditët e justifikuara',
+      one: '+$countText ditë për ditët e justifikuara',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedCameOff(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText ditë të justifikuara u zbritën nga synimi',
+      one: '$countText ditë e justifikuar u zbrit nga synimi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedTodayCounted => 'sot u llogarit';
+
+  @override
+  String get excusedPausesWhen => 'Pezullohet në ditë të justifikuara';
+
+  @override
+  String get excusedNever => 'Kurrë';
 }

@@ -2428,4 +2428,771 @@ class AppLocalizationsSo extends AppLocalizations {
 
   @override
   String get challengeOutOfDays => 'Maalmaha haray kuma filna';
+
+  @override
+  String get excusedDays => 'Maalmaha cudurdaarka';
+
+  @override
+  String get excusedReasonPeriod => 'Caadada';
+
+  @override
+  String get excusedReasonPostpartum => 'Nifaaska';
+
+  @override
+  String get excusedReasonIllness => 'Jirrada';
+
+  @override
+  String get excusedReasonTravel => 'Safarka';
+
+  @override
+  String get excusedReasonPregnancy => 'Uurka iyo naas-nuujinta';
+
+  @override
+  String get excusedMenuStart => 'Bilow maalmaha cudurdaarka';
+
+  @override
+  String get excusedMenuEnd => 'Joji maalmaha cudurdaarka';
+
+  @override
+  String get excusedMenuSettings => 'Dejinta maalmaha cudurdaarka';
+
+  @override
+  String excusedBannerTitle(String day) {
+    return 'Maalmaha cudurdaarka · maalinta $day';
+  }
+
+  @override
+  String excusedBannerSince(String date) {
+    return 'Laga bilaabo $date';
+  }
+
+  @override
+  String get excusedBannerSinceToday => 'Laga bilaabo maanta';
+
+  @override
+  String excusedPausedToday(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText ayaa maanta la hakiyay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedPrayersStayOn => 'salaaduhu way socdaan';
+
+  @override
+  String get excusedEnd => 'Joji';
+
+  @override
+  String get excusedPausedGroup => 'La hakiyay';
+
+  @override
+  String excusedCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText la tiriyay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedShowLess => 'Muuji in ka yar';
+
+  @override
+  String get excusedRowHint =>
+      'Waa la hakiyay inta aad cudurdaar leedahay. Haddii aad samaysay, taabo “Waan sameeyay”.';
+
+  @override
+  String get excusedDidIt => 'Waan sameeyay';
+
+  @override
+  String get excusedCountItToday => 'Ma u tirinaysaa maanta?';
+
+  @override
+  String get excusedCountItDay => 'Ma u tirinaysaa maalintan?';
+
+  @override
+  String get excusedCountItBody =>
+      'Wuxuu ku darayaa taxanahaaga, sida maalin caadi ah.';
+
+  @override
+  String get excusedCountIt => 'Tiri';
+
+  @override
+  String get excusedNoLongerExcused => 'Cudurdaarkii ma dhammaaday?';
+
+  @override
+  String excusedCountedSnack(String amal) {
+    return '$amal waa loo tiriyay maanta.';
+  }
+
+  @override
+  String get excusedCountedTag => 'La tiriyay';
+
+  @override
+  String get excusedUndo => 'Ka noqo';
+
+  @override
+  String get excusedTodayOnly =>
+      'Maanta oo keliya ayaa cudurdaar ah. Berri wax walba waa sidii caadiga.';
+
+  @override
+  String get excusedDayLine => 'Maalin cudurdaar ah';
+
+  @override
+  String get excusedStartTitle => 'Bilow maalmaha cudurdaarka';
+
+  @override
+  String get excusedHowItWorks => 'Sida uu u shaqeeyo';
+
+  @override
+  String get excusedReason => 'Sababta';
+
+  @override
+  String get excusedNewReason => 'Sabab cusub';
+
+  @override
+  String get excusedFirstDay => 'Maalinta ugu horreysa ee cudurdaarka';
+
+  @override
+  String get excusedToday => 'Maanta';
+
+  @override
+  String get excusedYesterday => 'Shalay';
+
+  @override
+  String get excusedPickDate => 'Dooro taariikh';
+
+  @override
+  String get excusedSuggestedSetup => 'Habaynta la soo jeediyay';
+
+  @override
+  String get excusedSetupLastTime => 'Habayntaadii markii hore';
+
+  @override
+  String get excusedYourSetup => 'Habayntaada';
+
+  @override
+  String excusedAmalsPause(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText camal ayaa la hakinayaa',
+      one: '$countText camal ayaa la hakinayaa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChange => 'Beddel';
+
+  @override
+  String get excusedChoose => 'Dooro';
+
+  @override
+  String get excusedNothingPausesYet => 'Weli waxba lama hakinayo';
+
+  @override
+  String get excusedChooseFirst =>
+      'Marka hore dooro waxa sababtan loo hakinayo.';
+
+  @override
+  String get excusedSavedForNextTime => 'Waa loo kaydiyay marka xigta.';
+
+  @override
+  String get excusedStart => 'Bilow';
+
+  @override
+  String excusedOverlaps(String range) {
+    return 'Waxay isku dhacaysaa maalmaha cudurdaarka ee $range.';
+  }
+
+  @override
+  String excusedStartedSnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$countText camal ayaa la hakiyay. Taxanayaashaadu way ku sugi doonaan.',
+      one:
+          '$countText camal ayaa la hakiyay. Taxanayaashaadu way ku sugi doonaan.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedWhatPauses => 'Waxa la hakinayo';
+
+  @override
+  String get excusedDone => 'Waa hagaag';
+
+  @override
+  String get excusedCategoryHeader => 'Qaybta';
+
+  @override
+  String get excusedPauseHeader => 'Hakad';
+
+  @override
+  String excusedStateAll(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dhammaan $countText waa la hakinayaa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedStateSome(num count, String countText, String totalText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText ka mid ah $totalText ayaa la hakinayaa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedStateNone => 'Midna lama hakinayo';
+
+  @override
+  String excusedStateOne(String amal) {
+    return '$amal waa la hakinayaa';
+  }
+
+  @override
+  String excusedAlwaysOn(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText had iyo jeer way socdaan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChallenges => 'Yoolalka';
+
+  @override
+  String get excusedLockedSnack =>
+      'Shanta salaadood waxaa loo hakiyaa Caadada iyo Nifaaska oo keliya.';
+
+  @override
+  String get excusedNoteQuranPeriod =>
+      'Culimadu way ku kala duwan yihiin akhrinta Quraanka xilliga caadada. Raac madhabkaaga.';
+
+  @override
+  String get excusedNoteQuranPostpartum =>
+      'Culimadu way ku kala duwan yihiin akhrinta Quraanka dhalmada kadib. Raac madhabkaaga.';
+
+  @override
+  String get excusedNoteSalahIllness =>
+      'Shanta salaadood way sii socdaan. Haddii fadhi ama jiif lagu tukado, waa la tiriyaa.';
+
+  @override
+  String get excusedNoteSalahTravel =>
+      'Shanta salaadood way sii socdaan. Haddii la gaabiyo, waa la tiriyaa.';
+
+  @override
+  String get excusedNoteSunnahTravel =>
+      'Safarka, dad badan ma tukadaan salaadaha naafilada ah, marka laga reebo Sunnada Subax iyo Witirka.';
+
+  @override
+  String get excusedNoteSalahPregnancy =>
+      'Uurka iyo naas-nuujintu waa cudurdaar xagga soonka, ma aha xagga salaadda.';
+
+  @override
+  String get excusedNoteSalahCustom =>
+      'Caadada iyo Nifaaska oo keliya ayaa hakiya shanta salaadood.';
+
+  @override
+  String get excusedNew => 'CUSUB';
+
+  @override
+  String excusedNowDay(String day) {
+    return 'Cudurdaar socda · maalinta $day';
+  }
+
+  @override
+  String get excusedNotNow => 'Hadda cudurdaar ma socdo';
+
+  @override
+  String get excusedNotNowBody =>
+      'Marka maalmaha cudurdaarkaagu bilaabmaan, halkan ama liiska bogga Maanta ka bilow. Camallada hoose waa la hakinayaa, waxna looma tirinayo mid la seegay.';
+
+  @override
+  String excusedSince(String date) {
+    return 'laga bilaabo $date';
+  }
+
+  @override
+  String get excusedResetToSuggested => 'Ku celi kii la soo jeediyay';
+
+  @override
+  String get excusedHide => 'Qari marka la bilaabayo';
+
+  @override
+  String get excusedShow => 'Muuji marka la bilaabayo';
+
+  @override
+  String get excusedRename => 'Magaca beddel';
+
+  @override
+  String get excusedDeleteReason => 'Tirtir sababta';
+
+  @override
+  String get excusedEndFirst => 'Marka hore joji maalmaha cudurdaarka.';
+
+  @override
+  String get excusedHidden => 'Qarsoon';
+
+  @override
+  String get excusedHiddenLine =>
+      'Waa laga qariyay marka la bilaabayo. Liiska ka isticmaal si aad mar kale u muujiso.';
+
+  @override
+  String excusedPauseForReason(num count, String countText, String reason) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText camal ayaa loo hakinayaa $reason',
+      one: '$countText camal ayaa loo hakinayaa $reason',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedNothingForReason(String reason) {
+    return 'Weli waxba looma hakinayo $reason';
+  }
+
+  @override
+  String get excusedSuggested => 'La soo jeediyay';
+
+  @override
+  String get excusedResetSnack =>
+      'Waxaa lagu celiyay habaynta la soo jeediyay.';
+
+  @override
+  String get excusedSavedAsYouGo =>
+      'Waa la kaydiyaa inta aad wax beddelayso, waxaana la isticmaalaa marka xigta.';
+
+  @override
+  String get excusedChoicesReplace =>
+      'Doorashooyinkaagu waxay beddelayaan soo jeedintayada.';
+
+  @override
+  String get excusedPast => 'Maalmihii cudurdaarka ee hore';
+
+  @override
+  String excusedPastSummary(num count, String countText, String range) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText la diiwaangeliyay · kii ugu dambeeyay $range',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedNoneYet => 'Weli midna';
+
+  @override
+  String get excusedFooter =>
+      'Ogeysiisyadu weligood ma xusaan maalmaha cudurdaarka.';
+
+  @override
+  String excusedAddedSnack(String name) {
+    return '“$name” waa lagu daray. Dooro waxa loo hakinayo.';
+  }
+
+  @override
+  String excusedDeletedReasonSnack(String name) {
+    return '“$name” waa la tirtiray.';
+  }
+
+  @override
+  String get excusedRenameReason => 'Magaca sababta beddel';
+
+  @override
+  String get excusedName => 'Magaca';
+
+  @override
+  String get excusedIcon => 'Astaanta';
+
+  @override
+  String get excusedMore => 'Kuwo kale';
+
+  @override
+  String get excusedCreate => 'Samee';
+
+  @override
+  String get excusedNameTaken => 'Waxaad horay u leedahay sabab magacan leh.';
+
+  @override
+  String get excusedChooseIcon => 'Dooro astaanta';
+
+  @override
+  String get excusedIconsHealth => 'Caafimaad';
+
+  @override
+  String get excusedIconsTravel => 'Safar';
+
+  @override
+  String get excusedIconsFamily => 'Qoys & guri';
+
+  @override
+  String get excusedIconsStudy => 'Waxbarasho & shaqo';
+
+  @override
+  String get excusedIconsRest => 'Nasasho & niyad';
+
+  @override
+  String get excusedIconsWorship => 'Cibaado';
+
+  @override
+  String get excusedIconsNature => 'Dabeecad';
+
+  @override
+  String get excusedEndTitle => 'Joji maalmaha cudurdaarka';
+
+  @override
+  String excusedEndSubtitle(String reason, String day, String date) {
+    return '$reason · maalinta $day · laga bilaabo $date';
+  }
+
+  @override
+  String get excusedWhenEnded => 'Goorma ayuu dhammaaday?';
+
+  @override
+  String get excusedWhichToday => 'Kuwee ayaad maanta cudurdaar ka lahayd?';
+
+  @override
+  String get excusedWhichYesterday => 'Kuwee ayaad shalay cudurdaar ka lahayd?';
+
+  @override
+  String excusedWhichOn(String date) {
+    return 'Kuwee ayaad $date cudurdaar ka lahayd?';
+  }
+
+  @override
+  String get excusedEndNote =>
+      'Madhabaha ayaa ku kala duwan salaadaha waajibka ah marka cudurdaarku dhammaado maalinta bartankeeda. Raac madhabkaaga.';
+
+  @override
+  String get excusedAllCountToday =>
+      'Maanta wax walba sidii caadiga ayaa loo tirinayaa.';
+
+  @override
+  String get excusedAllCountYesterday =>
+      'Shalay wax walba sidii caadiga ayaa loo tirinayaa.';
+
+  @override
+  String excusedAllCountOn(String date) {
+    return '$date wax walba sidii caadiga ayaa loo tirinayaa.';
+  }
+
+  @override
+  String get excusedWontCount => 'Looma tirinayo mid la seegay:';
+
+  @override
+  String get excusedCountToday => 'Maanta sidii caadiga ayaa loo tirinayaa:';
+
+  @override
+  String get excusedCountYesterday =>
+      'Shalay sidii caadiga ayaa loo tirinayaa:';
+
+  @override
+  String excusedCountOn(String date) {
+    return '$date sidii caadiga ayaa loo tirinayaa:';
+  }
+
+  @override
+  String get excusedNothingMissedToday =>
+      'Maanta waxba looma tirinayo mid la seegay.';
+
+  @override
+  String get excusedNothingMissedYesterday =>
+      'Shalay waxba looma tirinayo mid la seegay.';
+
+  @override
+  String excusedNothingMissedOn(String date) {
+    return '$date waxba looma tirinayo mid la seegay.';
+  }
+
+  @override
+  String get excusedTodayNormal =>
+      'Maanta waxaa loo tirinayaa maalin caadi ah.';
+
+  @override
+  String get excusedDaysAfterNormal =>
+      'Maalmaha ka dambeeya sidii caadiga ayaa loo tirinayaa.';
+
+  @override
+  String get excusedListSeparator => ', ';
+
+  @override
+  String excusedListAnd(String items, String last) {
+    return '$items iyo $last';
+  }
+
+  @override
+  String excusedRamadanOffer(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$countText maalmood oo cudurdaar ah ayaa laga dhimay bartilmaameedkiisa. Waxaad ku dari kartaa soonka aad qadaynayso.',
+      one:
+          '$countText maalin oo cudurdaar ah ayaa laga dhimay bartilmaameedkiisa. Waxaad ku dari kartaa soonka aad qadaynayso.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedRamadanAdd(String countText, String title) {
+    return '$countText ku dar “$title”';
+  }
+
+  @override
+  String excusedRamadanAdded(String title) {
+    return 'Waxaa lagu daray “$title”';
+  }
+
+  @override
+  String get excusedEndedSnack =>
+      'Maalmaha cudurdaarka way dhammaadeen. Maanta wax walba sidii caadiga ayaa loo tirinayaa.';
+
+  @override
+  String excusedEndedOneSnack(String amal) {
+    return 'Maalmaha cudurdaarka way dhammaadeen. $amal maanta hakad ayuu ku jiraa.';
+  }
+
+  @override
+  String excusedEndedManySnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Maalmaha cudurdaarka way dhammaadeen. $countText camal maanta hakad ayay ku jiraan.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedEndedEarlierSnack =>
+      'Maalmaha cudurdaarka way dhammaadeen. Maanta sidii caadiga ayaa loo tirinayaa.';
+
+  @override
+  String get excusedPastEmpty => 'Weli maalmo cudurdaar ah ma jiraan.';
+
+  @override
+  String excusedRangeNow(String start) {
+    return '$start – hadda';
+  }
+
+  @override
+  String excusedDayCount(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText maalmood',
+      one: '$countText maalin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedDaysSoFar(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText maalmood ilaa hadda',
+      one: '$countText maalin ilaa hadda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedAddDays => 'Ku dar maalmo';
+
+  @override
+  String get excusedEditTitle => 'Wax ka beddel maalmaha cudurdaarka';
+
+  @override
+  String get excusedAddTitle => 'Ku dar maalmo cudurdaar ah';
+
+  @override
+  String get excusedFirstDayLabel => 'Maalinta koowaad';
+
+  @override
+  String get excusedLastDayLabel => 'Maalinta u dambaysa';
+
+  @override
+  String get excusedStillGoing => 'Weli wuu socdaa';
+
+  @override
+  String get excusedEndNow => 'Hadda joji';
+
+  @override
+  String get excusedDelete => 'Tirtir';
+
+  @override
+  String get excusedDeletedSnack => 'Waa la tirtiray.';
+
+  @override
+  String get excusedSavedSnack => 'Waa la kaydiyay.';
+
+  @override
+  String get excusedPreviousDay => 'Maalintii hore';
+
+  @override
+  String get excusedNextDay => 'Maalinta xigta';
+
+  @override
+  String get excusedInfoTitle => 'Sida maalmaha cudurdaarku u shaqeeyaan';
+
+  @override
+  String get excusedInfoIntro =>
+      'Marka aad cudurdaar ka leedahay cibaadooyinka qaarkood, camalladaada waa la hakin karaa. Maalmaha la hakiyay looma tiriyo kuwo la dhammeeyay ama la seegay, sidaas darteed taxanayaashaadu way ku sugaan.';
+
+  @override
+  String get excusedInfo1Title => 'Goorma la isticmaalo';
+
+  @override
+  String get excusedInfo1Body =>
+      'Marka aad cudurdaar ka leedahay cibaadooyinka qaarkood: xilliga caadada, dhalmada kadib, marka aad jirran tahay ama safar ku jirto, ama marka aad uur leedahay ama naas nuujinayso.';
+
+  @override
+  String get excusedInfo2Title => 'Bilow';
+
+  @override
+  String get excusedInfo2Body =>
+      'Bogga Maanta, taabo ⋮ kadibna “Bilow maalmaha cudurdaarka”, ama ka bilow Dejinta › Maalmaha cudurdaarka. Dooro sababta iyo maalinta ugu horreysa: maanta, shalay ama taariikh ka horreysa. Hal sabab oo keliya ayaa socon karta mar kasta. Haddii laba ay khuseeyaan, dooro midda wax ka badan hakisa.';
+
+  @override
+  String get excusedInfo3Title => 'Inta cudurdaarku socdo';
+
+  @override
+  String get excusedInfo3Body =>
+      'Camallada la hakiyay waxay isugu yimaadaan hal koox oo “La hakiyay” ah, oo ku taal bogga Maanta hoostiisa, xusuusinahoodana way joogsadaan. Wax kasta oo kale sidii caadiga ayay u shaqeeyaan.';
+
+  @override
+  String get excusedInfo4Title => 'Haddii aad samayso camal la hakiyay';
+
+  @override
+  String get excusedInfo4Body =>
+      'Taabo “Waan sameeyay”, kadibna “Tiri”. Waxaa loo tirinayaa sida maalin caadi ah, taxanahaaguna wuu kordhayaa.';
+
+  @override
+  String get excusedInfo5Title => 'Joji';
+
+  @override
+  String get excusedInfo5Body =>
+      'Taabo “Joji” ee kaadhka sare ee bogga Maanta, kadibna dooro goorta uu dhammaaday. Haddii uu dhammaaday maalinta bartankeeda, calaamadee camallada aad weli cudurdaarka ka lahayd maalintaas. Inta kale sidii caadiga ayaa loo tirinayaa.';
+
+  @override
+  String get excusedInfo6Title => 'Waxa la hakinayo';
+
+  @override
+  String get excusedInfo6Body =>
+      'Sabab kastaa waxay leedahay liis u gaar ah, oo loo hayo marka xigta. Caadada iyo Nifaaska waxaan u soo jeedinaynaa salaadaha iyo soonka; Jirrada iyo Safarka, soonka iyo Salaadda Jimcaha; Uurka iyo naas-nuujinta, soonka. Liis kasta ka beddel Dejinta › Maalmaha cudurdaarka. Shanta salaadood waxaa loo hakiyaa Caadada iyo Nifaaska oo keliya. Isbeddelku wuxuu sidoo kale khuseeyaa maalmihii cudurdaarka ee hore.';
+
+  @override
+  String get excusedInfo7Title => 'Sababahaaga gaarka ah';
+
+  @override
+  String get excusedInfo7Body =>
+      'Liiska sababaha dhammaadkiisa kaga dar mid cusub oo leh magac iyo astaan aad adigu doorato. Waxba looma hakinayo ilaa aad doorato. Sababaha aadan u baahnayn ka qari ⋮ ee ku ag yaal sababta.';
+
+  @override
+  String get excusedInfo8Title => 'Yoolalka';
+
+  @override
+  String get excusedInfo8Body =>
+      'Yoolka la hakiyay isna wuu sugaa: muddadiisu hal maalin ayay ku kordhaa maalin kasta oo cudurdaar ah. Yoolalka ku xiran taariikho, sida Ramadaanka, lama dhaqaajin karo, sidaas darteed bartilmaameedkooda ayaa yaraada. Soonka Ramadaanka ee la seegay waxaad ku dari kartaa “Qadaynta soonka”.';
+
+  @override
+  String get excusedInfo9Title => 'Maalmihii cudurdaarka ee hore';
+
+  @override
+  String get excusedInfo9Body =>
+      'Ka eeg, sax ama ku dar Dejinta › Maalmaha cudurdaarka › Maalmihii cudurdaarka ee hore.';
+
+  @override
+  String get excusedInfo10Title => 'Asturnaan';
+
+  @override
+  String get excusedInfo10Body =>
+      'Muhasaba meelna uma diro maalmaha cudurdaarkaaga. Ogeysiisyadu weligood ma xusaan, oo kaadhka sare ee bogga Maanta weligiis ma sheego sababta. Sida xogta kale ee Muhasaba, waxay ku jiraan nuqullada kaydka ah ee aad samayso iyo kaydka taleefankaaga laftiisa.';
+
+  @override
+  String get excusedInfo11Title => 'Ku saabsan xukummada';
+
+  @override
+  String get excusedInfo11Body =>
+      'Muhasaba ma bixiso xukun diimeed. Culimadu way ku kala duwan yihiin arrimaha qaarkood, sida akhrinta Quraanka xilliga caadada, ama salaadaha waajibka ah marka cudurdaarku dhammaado maalinta bartankeeda. Raac madhabkaaga, oo weydii caalim aad ku kalsoon tahay.';
+
+  @override
+  String excusedNotCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText maalmood oo cudurdaar ah lama tirin',
+      one: '$countText maalin oo cudurdaar ah lama tirin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedWaited(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText maalmood ayuu sugay',
+      one: '$countText maalin ayuu sugay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedLegend => 'Cudurdaar';
+
+  @override
+  String get excusedChallengePill => 'La hakiyay · cudurdaar';
+
+  @override
+  String excusedDaysAdded(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$countText maalmood cudurdaarka dartiis',
+      one: '+$countText maalin cudurdaarka dartiis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedCameOff(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$countText maalmood oo cudurdaar ah ayaa laga dhimay bartilmaameedka',
+      one: '$countText maalin oo cudurdaar ah ayaa laga dhimay bartilmaameedka',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedTodayCounted => 'maanta waa la tiriyay';
+
+  @override
+  String get excusedPausesWhen => 'Hakad marka cudurdaar jiro';
+
+  @override
+  String get excusedNever => 'Marna';
 }

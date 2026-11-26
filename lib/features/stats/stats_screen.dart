@@ -118,6 +118,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen>
                     currentStreak: snap.currentStreak,
                     longestStreak: snap.longestStreak,
                     totalCompletedDays: snap.totalCompletedDays,
+                    waitedDays: snap.streakWaitedDays,
                   ),
                 );
                 children.add(const SizedBox(height: 12));

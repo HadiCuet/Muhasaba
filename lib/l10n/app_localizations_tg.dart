@@ -2421,4 +2421,765 @@ class AppLocalizationsTg extends AppLocalizations {
 
   @override
   String get challengeOutOfDays => 'Рӯзҳои боқимонда намерасад';
+
+  @override
+  String get excusedDays => 'Рӯзҳои узр';
+
+  @override
+  String get excusedReasonPeriod => 'Ҳайз';
+
+  @override
+  String get excusedReasonPostpartum => 'Нифос';
+
+  @override
+  String get excusedReasonIllness => 'Беморӣ';
+
+  @override
+  String get excusedReasonTravel => 'Сафар';
+
+  @override
+  String get excusedReasonPregnancy => 'Ҳомиладорӣ ва ширдиҳӣ';
+
+  @override
+  String get excusedMenuStart => 'Оғоз кардани рӯзҳои узр';
+
+  @override
+  String get excusedMenuEnd => 'Тамом кардани рӯзҳои узр';
+
+  @override
+  String get excusedMenuSettings => 'Танзимоти рӯзҳои узр';
+
+  @override
+  String excusedBannerTitle(String day) {
+    return 'Рӯзҳои узр · рӯзи $day';
+  }
+
+  @override
+  String excusedBannerSince(String date) {
+    return 'Аз $date';
+  }
+
+  @override
+  String get excusedBannerSinceToday => 'Аз имрӯз';
+
+  @override
+  String excusedPausedToday(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText амал имрӯз дар таваққуф',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedPrayersStayOn => 'намозҳо идома доранд';
+
+  @override
+  String get excusedEnd => 'Тамом кардан';
+
+  @override
+  String get excusedPausedGroup => 'Дар таваққуф';
+
+  @override
+  String excusedCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText ҳисоб шуд',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedShowLess => 'Камтар нишон додан';
+
+  @override
+  String get excusedRowHint =>
+      'Дар рӯзҳои узр таваққуф шудааст. Агар иҷро кардед, «Иҷро кардам»-ро пахш кунед.';
+
+  @override
+  String get excusedDidIt => 'Иҷро кардам';
+
+  @override
+  String get excusedCountItToday => 'Барои имрӯз ҳисоб карда шавад?';
+
+  @override
+  String get excusedCountItDay => 'Барои ин рӯз ҳисоб карда шавад?';
+
+  @override
+  String get excusedCountItBody =>
+      'Мисли рӯзи муқаррарӣ ба силсилаи шумо илова мешавад.';
+
+  @override
+  String get excusedCountIt => 'Ҳисоб кардан';
+
+  @override
+  String get excusedNoLongerExcused => 'Дигар маъзур нестед?';
+
+  @override
+  String excusedCountedSnack(String amal) {
+    return '$amal барои имрӯз ҳисоб шуд.';
+  }
+
+  @override
+  String get excusedCountedTag => 'Ҳисоб шуд';
+
+  @override
+  String get excusedUndo => 'Бекор кардан';
+
+  @override
+  String get excusedTodayOnly =>
+      'Танҳо имрӯз маъзур. Фардо ҳама чиз ба ҳолати муқаррарӣ бармегардад.';
+
+  @override
+  String get excusedDayLine => 'Рӯзи узр';
+
+  @override
+  String get excusedStartTitle => 'Оғоз кардани рӯзҳои узр';
+
+  @override
+  String get excusedHowItWorks => 'Чӣ тавр кор мекунад';
+
+  @override
+  String get excusedReason => 'Сабаб';
+
+  @override
+  String get excusedNewReason => 'Сабаби нав';
+
+  @override
+  String get excusedFirstDay => 'Рӯзи аввали узр';
+
+  @override
+  String get excusedToday => 'Имрӯз';
+
+  @override
+  String get excusedYesterday => 'Дирӯз';
+
+  @override
+  String get excusedPickDate => 'Интихоби сана';
+
+  @override
+  String get excusedSuggestedSetup => 'Танзимоти пешниҳодшуда';
+
+  @override
+  String get excusedSetupLastTime => 'Танзимоти шумо аз дафъаи гузашта';
+
+  @override
+  String get excusedYourSetup => 'Танзимоти шумо';
+
+  @override
+  String excusedAmalsPause(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText амал таваққуф мекунад',
+      one: '$countText амал таваққуф мекунад',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChange => 'Иваз кардан';
+
+  @override
+  String get excusedChoose => 'Интихоб кардан';
+
+  @override
+  String get excusedNothingPausesYet => 'Ҳанӯз ҳеҷ чиз таваққуф намекунад';
+
+  @override
+  String get excusedChooseFirst =>
+      'Аввал интихоб кунед, ки барои ин сабаб чӣ таваққуф мекунад.';
+
+  @override
+  String get excusedSavedForNextTime => 'Барои дафъаи оянда захира шуд.';
+
+  @override
+  String get excusedStart => 'Оғоз кардан';
+
+  @override
+  String excusedOverlaps(String range) {
+    return 'Бо рӯзҳои узри $range рост меояд.';
+  }
+
+  @override
+  String excusedStartedSnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText амал таваққуф шуд. Силсилаҳои шумо интизор мемонанд.',
+      one: '$countText амал таваққуф шуд. Силсилаҳои шумо интизор мемонанд.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedWhatPauses => 'Чӣ таваққуф мекунад';
+
+  @override
+  String get excusedDone => 'Тайёр';
+
+  @override
+  String get excusedCategoryHeader => 'Гурӯҳ';
+
+  @override
+  String get excusedPauseHeader => 'Таваққуф';
+
+  @override
+  String excusedStateAll(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ҳамаи $countText амал таваққуф мекунанд',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedStateSome(num count, String countText, String totalText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText аз $totalText таваққуф мекунад',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedStateNone => 'Ҳеҷ кадом таваққуф намекунад';
+
+  @override
+  String excusedStateOne(String amal) {
+    return '$amal таваққуф мекунад';
+  }
+
+  @override
+  String excusedAlwaysOn(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText ҳамеша идома дорад',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChallenges => 'Мақсадҳо';
+
+  @override
+  String get excusedLockedSnack =>
+      'Намозҳои панҷгона танҳо барои Ҳайз ва Нифос таваққуф мекунанд.';
+
+  @override
+  String get excusedNoteQuranPeriod =>
+      'Уламо дар бораи тиловати Қуръон дар айёми ҳайз ихтилоф доранд. Ба мазҳаби худ пайравӣ кунед.';
+
+  @override
+  String get excusedNoteQuranPostpartum =>
+      'Уламо дар бораи тиловати Қуръон пас аз таваллуди фарзанд ихтилоф доранд. Ба мазҳаби худ пайравӣ кунед.';
+
+  @override
+  String get excusedNoteSalahIllness =>
+      'Намозҳои панҷгона идома доранд. Намозе, ки нишаста ё хобида хонда шавад, низ ҳисоб мешавад.';
+
+  @override
+  String get excusedNoteSalahTravel =>
+      'Намозҳои панҷгона идома доранд. Намозҳои кӯтоҳшуда (қаср) низ ҳисоб мешаванд.';
+
+  @override
+  String get excusedNoteSunnahTravel =>
+      'Бисёриҳо дар сафар намозҳои нафлро тарк мекунанд, ба ҷуз суннати бомдод ва намози витр.';
+
+  @override
+  String get excusedNoteSalahPregnancy =>
+      'Ҳомиладорӣ ва ширдиҳӣ барои рӯза узр ҳастанд, на барои намоз.';
+
+  @override
+  String get excusedNoteSalahCustom =>
+      'Намозҳои панҷгона танҳо дар Ҳайз ва Нифос таваққуф мекунанд.';
+
+  @override
+  String get excusedNew => 'НАВ';
+
+  @override
+  String excusedNowDay(String day) {
+    return 'Ҳоло рӯзҳои узр · рӯзи $day';
+  }
+
+  @override
+  String get excusedNotNow => 'Ҳоло рӯзи узр нест';
+
+  @override
+  String get excusedNotNowBody =>
+      'Вақте ки рӯзҳои узри шумо сар мешаванд, аз ин ҷо ё аз менюи саҳифаи Имрӯз оғоз кунед. Амалҳои зерин таваққуф мекунанд ва ҳеҷ чиз аз дастрафта ҳисоб намешавад.';
+
+  @override
+  String excusedSince(String date) {
+    return 'аз $date';
+  }
+
+  @override
+  String get excusedResetToSuggested => 'Пешниҳодро барқарор кардан';
+
+  @override
+  String get excusedHide => 'Ҳангоми оғоз пинҳон кардан';
+
+  @override
+  String get excusedShow => 'Ҳангоми оғоз нишон додан';
+
+  @override
+  String get excusedRename => 'Иваз кардани ном';
+
+  @override
+  String get excusedDeleteReason => 'Нест кардани сабаб';
+
+  @override
+  String get excusedEndFirst => 'Аввал рӯзҳои узрро тамом кунед.';
+
+  @override
+  String get excusedHidden => 'Пинҳон';
+
+  @override
+  String get excusedHiddenLine =>
+      'Ҳангоми оғоз нишон дода намешавад. Барои боз нишон додан аз меню истифода баред.';
+
+  @override
+  String excusedPauseForReason(num count, String countText, String reason) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText амал барои $reason таваққуф мекунад',
+      one: '$countText амал барои $reason таваққуф мекунад',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedNothingForReason(String reason) {
+    return 'Барои $reason ҳанӯз ҳеҷ чиз таваққуф намекунад';
+  }
+
+  @override
+  String get excusedSuggested => 'Пешниҳодшуда';
+
+  @override
+  String get excusedResetSnack => 'Танзимоти пешниҳодшуда барқарор шуд.';
+
+  @override
+  String get excusedSavedAsYouGo =>
+      'Тағйирот фавран захира мешавад ва дафъаи оянда истифода мешавад.';
+
+  @override
+  String get excusedChoicesReplace =>
+      'Интихоби шумо ҷойи пешниҳодҳои моро мегирад.';
+
+  @override
+  String get excusedPast => 'Рӯзҳои узри гузашта';
+
+  @override
+  String excusedPastSummary(num count, String countText, String range) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText сабт · охирин $range',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedNoneYet => 'Ҳанӯз нест';
+
+  @override
+  String get excusedFooter =>
+      'Огоҳиномаҳо ҳеҷ гоҳ рӯзҳои узрро зикр намекунанд.';
+
+  @override
+  String excusedAddedSnack(String name) {
+    return '«$name» илова шуд. Интихоб кунед, ки барои он чӣ таваққуф мекунад.';
+  }
+
+  @override
+  String excusedDeletedReasonSnack(String name) {
+    return '«$name» нест карда шуд.';
+  }
+
+  @override
+  String get excusedRenameReason => 'Иваз кардани номи сабаб';
+
+  @override
+  String get excusedName => 'Ном';
+
+  @override
+  String get excusedIcon => 'Тасвирча';
+
+  @override
+  String get excusedMore => 'Бештар';
+
+  @override
+  String get excusedCreate => 'Сохтан';
+
+  @override
+  String get excusedNameTaken => 'Шумо аллакай сабабе бо ин ном доред.';
+
+  @override
+  String get excusedChooseIcon => 'Интихоби тасвирча';
+
+  @override
+  String get excusedIconsHealth => 'Тандурустӣ';
+
+  @override
+  String get excusedIconsTravel => 'Сафар';
+
+  @override
+  String get excusedIconsFamily => 'Оила ва хона';
+
+  @override
+  String get excusedIconsStudy => 'Таҳсил ва кор';
+
+  @override
+  String get excusedIconsRest => 'Истироҳат ва кайфият';
+
+  @override
+  String get excusedIconsWorship => 'Ибодат';
+
+  @override
+  String get excusedIconsNature => 'Табиат';
+
+  @override
+  String get excusedEndTitle => 'Тамом кардани рӯзҳои узр';
+
+  @override
+  String excusedEndSubtitle(String reason, String day, String date) {
+    return '$reason · рӯзи $day · аз $date';
+  }
+
+  @override
+  String get excusedWhenEnded => 'Кай тамом шуд?';
+
+  @override
+  String get excusedWhichToday => 'Имрӯз аз кадом амалҳо маъзур будед?';
+
+  @override
+  String get excusedWhichYesterday => 'Дирӯз аз кадом амалҳо маъзур будед?';
+
+  @override
+  String excusedWhichOn(String date) {
+    return 'Дар $date аз кадом амалҳо маъзур будед?';
+  }
+
+  @override
+  String get excusedEndNote =>
+      'Агар узр дар мобайни рӯз тамом шавад, мазҳабҳо дар бораи он ки кадом намозҳо бояд хонда шаванд, ихтилоф доранд. Ба мазҳаби худ пайравӣ кунед.';
+
+  @override
+  String get excusedAllCountToday =>
+      'Имрӯз ҳама чиз мисли ҳамеша ҳисоб мешавад.';
+
+  @override
+  String get excusedAllCountYesterday =>
+      'Дирӯз ҳама чиз мисли ҳамеша ҳисоб мешавад.';
+
+  @override
+  String excusedAllCountOn(String date) {
+    return 'Дар $date ҳама чиз мисли ҳамеша ҳисоб мешавад.';
+  }
+
+  @override
+  String get excusedWontCount => 'Аз дастрафта ҳисоб намешавад:';
+
+  @override
+  String get excusedCountToday => 'Имрӯз мисли ҳамеша ҳисоб мешавад:';
+
+  @override
+  String get excusedCountYesterday => 'Дирӯз мисли ҳамеша ҳисоб мешавад:';
+
+  @override
+  String excusedCountOn(String date) {
+    return 'Дар $date мисли ҳамеша ҳисоб мешавад:';
+  }
+
+  @override
+  String get excusedNothingMissedToday =>
+      'Имрӯз ҳеҷ чиз аз дастрафта ҳисоб намешавад.';
+
+  @override
+  String get excusedNothingMissedYesterday =>
+      'Дирӯз ҳеҷ чиз аз дастрафта ҳисоб намешавад.';
+
+  @override
+  String excusedNothingMissedOn(String date) {
+    return 'Дар $date ҳеҷ чиз аз дастрафта ҳисоб намешавад.';
+  }
+
+  @override
+  String get excusedTodayNormal => 'Имрӯз рӯзи муқаррарӣ ҳисоб мешавад.';
+
+  @override
+  String get excusedDaysAfterNormal =>
+      'Рӯзҳои баъд аз он мисли ҳамеша ҳисоб мешаванд.';
+
+  @override
+  String get excusedListSeparator => ', ';
+
+  @override
+  String excusedListAnd(String items, String last) {
+    return '$items ва $last';
+  }
+
+  @override
+  String excusedRamadanOffer(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$countText рӯзи узр аз ҳадафи он кам карда шуд. Метавонед онҳоро ба рӯзаҳои қазои худ илова кунед.',
+      one:
+          '$countText рӯзи узр аз ҳадафи он кам карда шуд. Метавонед онро ба рӯзаҳои қазои худ илова кунед.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedRamadanAdd(String countText, String title) {
+    return '$countText-ро ба «$title» илова кардан';
+  }
+
+  @override
+  String excusedRamadanAdded(String title) {
+    return 'Ба «$title» илова шуд';
+  }
+
+  @override
+  String get excusedEndedSnack =>
+      'Рӯзҳои узр тамом шуд. Имрӯз ҳама чиз мисли ҳамеша ҳисоб мешавад.';
+
+  @override
+  String excusedEndedOneSnack(String amal) {
+    return 'Рӯзҳои узр тамом шуд. $amal барои имрӯз дар таваққуф мемонад.';
+  }
+
+  @override
+  String excusedEndedManySnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Рӯзҳои узр тамом шуд. $countText амал барои имрӯз дар таваққуф мемонад.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedEndedEarlierSnack =>
+      'Рӯзҳои узр тамом шуд. Имрӯз мисли ҳамеша ҳисоб мешавад.';
+
+  @override
+  String get excusedPastEmpty => 'Ҳанӯз рӯзи узр сабт нашудааст.';
+
+  @override
+  String excusedRangeNow(String start) {
+    return '$start то ҳол';
+  }
+
+  @override
+  String excusedDayCount(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText рӯз',
+      one: '$countText рӯз',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedDaysSoFar(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText рӯз шуд',
+      one: '$countText рӯз шуд',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedAddDays => 'Илова кардани рӯзҳо';
+
+  @override
+  String get excusedEditTitle => 'Таҳрири рӯзҳои узр';
+
+  @override
+  String get excusedAddTitle => 'Илова кардани рӯзҳои узр';
+
+  @override
+  String get excusedFirstDayLabel => 'Рӯзи аввал';
+
+  @override
+  String get excusedLastDayLabel => 'Рӯзи охир';
+
+  @override
+  String get excusedStillGoing => 'Идома дорад';
+
+  @override
+  String get excusedEndNow => 'Ҳозир тамом кардан';
+
+  @override
+  String get excusedDelete => 'Нест кардан';
+
+  @override
+  String get excusedDeletedSnack => 'Нест карда шуд.';
+
+  @override
+  String get excusedSavedSnack => 'Захира шуд.';
+
+  @override
+  String get excusedPreviousDay => 'Рӯзи қаблӣ';
+
+  @override
+  String get excusedNextDay => 'Рӯзи баъдӣ';
+
+  @override
+  String get excusedInfoTitle => 'Рӯзҳои узр чӣ тавр кор мекунанд';
+
+  @override
+  String get excusedInfoIntro =>
+      'Вақте ки аз баъзе ибодатҳо маъзур ҳастед, амалҳои шумо метавонанд таваққуф кунанд. Рӯзҳои таваққуф на иҷрошуда ҳисоб мешаванд, на аз дастрафта, бинобар ин силсилаҳои шумо интизор мемонанд.';
+
+  @override
+  String get excusedInfo1Title => 'Кай истифода бурдан';
+
+  @override
+  String get excusedInfo1Body =>
+      'Вақте ки аз баъзе ибодатҳо маъзур ҳастед: дар айёми ҳайз, пас аз таваллуди фарзанд, ҳангоми беморӣ ё сафар, ё дар давраи ҳомиладорӣ ва ширдиҳӣ.';
+
+  @override
+  String get excusedInfo2Title => 'Оғоз';
+
+  @override
+  String get excusedInfo2Body =>
+      'Дар саҳифаи Имрӯз ⋮ ва сипас «Оғоз кардани рӯзҳои узр»-ро пахш кунед ё аз Танзимот › Рӯзҳои узр оғоз кунед. Сабаб ва рӯзи аввалро интихоб кунед: имрӯз, дирӯз ё санаи пештар. Дар як вақт танҳо як сабаб амал мекунад. Агар ду сабаб бошад, онеро интихоб кунед, ки бо он амалҳои бештар таваққуф мекунанд.';
+
+  @override
+  String get excusedInfo3Title => 'Дар рӯзҳои узр';
+
+  @override
+  String get excusedInfo3Body =>
+      'Амалҳои таваққуфшуда дар гурӯҳи «Дар таваққуф» дар поёни саҳифаи Имрӯз ҷамъ мешаванд ва ёдовариҳояшон қатъ мегардад. Ҳама чизи дигар мисли ҳамеша кор мекунад.';
+
+  @override
+  String get excusedInfo4Title => 'Агар амали таваққуфшударо иҷро кунед';
+
+  @override
+  String get excusedInfo4Body =>
+      '«Иҷро кардам» ва сипас «Ҳисоб кардан»-ро пахш кунед. Ин мисли рӯзи муқаррарӣ ҳисоб мешавад ва силсилаи шумо дароз мешавад.';
+
+  @override
+  String get excusedInfo5Title => 'Тамом кардан';
+
+  @override
+  String get excusedInfo5Body =>
+      'Дар лавҳаи саҳифаи Имрӯз «Тамом кардан»-ро пахш кунед ва интихоб кунед, ки кай тамом шуд. Агар дар мобайни рӯз тамом шуда бошад, амалҳоеро қайд кунед, ки дар он рӯз ҳанӯз аз онҳо маъзур будед. Боқимонда мисли ҳамеша ҳисоб мешаванд.';
+
+  @override
+  String get excusedInfo6Title => 'Чӣ таваққуф мекунад';
+
+  @override
+  String get excusedInfo6Body =>
+      'Ҳар сабаб рӯйхати худро дорад, ки барои дафъаи оянда нигоҳ дошта мешавад. Мо барои Ҳайз ва Нифос намозу рӯзаро, барои Беморӣ ва Сафар рӯза ва намози ҷумъаро, барои Ҳомиладорӣ ва ширдиҳӣ рӯзаро пешниҳод мекунем. Ҳар рӯйхатро дар Танзимот › Рӯзҳои узр иваз кардан мумкин аст. Намозҳои панҷгона танҳо барои Ҳайз ва Нифос таваққуф мекунанд. Тағйирот ба рӯзҳои узри гузаштаи шумо низ татбиқ мешавад.';
+
+  @override
+  String get excusedInfo7Title => 'Сабабҳои худатон';
+
+  @override
+  String get excusedInfo7Body =>
+      'Аз поёни рӯйхати сабабҳо сабаберо бо ном ва тасвирчаи дилхоҳ илова кунед. То вақте ки интихоб накунед, барои он ҳеҷ чиз таваққуф намекунад. Сабабҳои нолозимро бо ⋮ дар паҳлуи онҳо пинҳон кунед.';
+
+  @override
+  String get excusedInfo8Title => 'Мақсадҳо';
+
+  @override
+  String get excusedInfo8Body =>
+      'Мақсади таваққуфшуда низ интизор мемонад: барои ҳар рӯзи узр мӯҳлаташ як рӯз тамдид мешавад. Мақсадҳое, ки ба санаҳо вобастаанд, мисли Рамазон, ба таъхир намеафтанд, бинобар ин ба ҷояш ҳадафашон кам мешавад. Рӯзаҳои гирифтанашудаи Рамазонро метавонед ба «Гирифтани рӯзаҳои қазо» илова кунед.';
+
+  @override
+  String get excusedInfo9Title => 'Рӯзҳои узри гузашта';
+
+  @override
+  String get excusedInfo9Body =>
+      'Онҳоро дар Танзимот › Рӯзҳои узр › Рӯзҳои узри гузашта бинед, ислоҳ кунед ё илова кунед.';
+
+  @override
+  String get excusedInfo10Title => 'Махфият';
+
+  @override
+  String get excusedInfo10Body =>
+      'Муҳосиба рӯзҳои узри шуморо ҳеҷ гоҳ ба ҳеҷ ҷо намефиристад. Огоҳиномаҳо ҳеҷ гоҳ онҳоро зикр намекунанд ва лавҳаи саҳифаи Имрӯз ҳеҷ гоҳ сабабро намегӯяд. Мисли дигар маълумоти шумо дар Муҳосиба, онҳо ба нусхаҳои эҳтиётие, ки худатон месозед, ва ба нусхаи эҳтиётии худи телефонатон дохил мешаванд.';
+
+  @override
+  String get excusedInfo11Title => 'Дар бораи аҳком';
+
+  @override
+  String get excusedInfo11Body =>
+      'Муҳосиба ҳукм намебарорад. Уламо дар баъзе масъалаҳо ихтилоф доранд, масалан, дар бораи тиловати Қуръон дар айёми ҳайз ё ин ки агар узр дар мобайни рӯз тамом шавад, кадом намозҳо бояд хонда шаванд. Ба мазҳаби худ пайравӣ кунед ва аз олиме, ки ба ӯ эътимод доред, пурсед.';
+
+  @override
+  String excusedNotCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText рӯзи узр ҳисоб нашуд',
+      one: '$countText рӯзи узр ҳисоб нашуд',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedWaited(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText рӯз интизор монд',
+      one: '$countText рӯз интизор монд',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedLegend => 'Узр';
+
+  @override
+  String get excusedChallengePill => 'Дар таваққуф · узр';
+
+  @override
+  String excusedDaysAdded(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$countText рӯз барои рӯзҳои узр',
+      one: '+$countText рӯз барои рӯзҳои узр',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedCameOff(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText рӯзи узр аз ҳадафи он кам шуд',
+      one: '$countText рӯзи узр аз ҳадафи он кам шуд',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedTodayCounted => 'имрӯз ҳисоб шуд';
+
+  @override
+  String get excusedPausesWhen => 'Дар рӯзҳои узр таваққуф мекунад';
+
+  @override
+  String get excusedNever => 'Ҳеҷ гоҳ';
 }

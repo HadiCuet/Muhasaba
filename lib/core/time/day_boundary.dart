@@ -22,3 +22,12 @@ DateTime toDateOnly(DateTime t) {
   final x = t.isUtc ? t : t;
   return DateTime.utc(x.year, x.month, x.day);
 }
+
+/// The next local wall-clock instant at which the muhasaba day increments:
+/// the upcoming `rolloverHour:00` (today's if still ahead, otherwise tomorrow's).
+DateTime nextRolloverInstant(DateTime now, int rolloverHour) {
+  final local = now.toLocal();
+  var next = DateTime(local.year, local.month, local.day, rolloverHour);
+  if (!next.isAfter(local)) next = next.add(const Duration(days: 1));
+  return next;
+}

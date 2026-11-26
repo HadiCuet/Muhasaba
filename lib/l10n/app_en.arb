@@ -1879,5 +1879,998 @@
   "challengeOutOfDays": "Not enough days left",
   "@challengeOutOfDays": {
     "description": "Pace chip when a one-tick-a-day challenge has more ticks left than days in its window, so it can no longer finish in time. Neutral, not a defeat."
+  },
+  "excusedDays": "Excused days",
+  "@excusedDays": {
+    "description": "Name of the feature, used as a screen title and settings row. Excused days = the feature that lets amals pause while someone is excused from some worship (period, postpartum, illness, travel, pregnancy). Use the language's natural, neutral term for a religious excuse (Arabic: the عذر family; Indonesian: berhalangan; Malay: uzur; Bangla: ওজর — never অজুহাত). Never a word that means 'pretext'. Never call it a period tracker."
+  },
+  "excusedReasonPeriod": "Period",
+  "@excusedReasonPeriod": {
+    "description": "Built-in reason: menstruation. Use the term people actually say (e.g. 'Haid' in Indonesian and Malay if that is usual). Calm, not clinical."
+  },
+  "excusedReasonPostpartum": "Postpartum",
+  "@excusedReasonPostpartum": {
+    "description": "Built-in reason: the bleeding after childbirth (nifas). Use the everyday term."
+  },
+  "excusedReasonIllness": "Illness",
+  "@excusedReasonIllness": {
+    "description": "Built-in reason: being ill"
+  },
+  "excusedReasonTravel": "Travel",
+  "@excusedReasonTravel": {
+    "description": "Built-in reason: travelling (being a musafir)"
+  },
+  "excusedReasonPregnancy": "Pregnancy & nursing",
+  "@excusedReasonPregnancy": {
+    "description": "Built-in reason: being pregnant or breastfeeding"
+  },
+  "excusedMenuStart": "Start excused days",
+  "@excusedMenuStart": {
+    "description": "Today screen overflow-menu item that starts excused days"
+  },
+  "excusedMenuEnd": "End excused days",
+  "@excusedMenuEnd": {
+    "description": "Menu item / link / sheet action that ends the ongoing excused days"
+  },
+  "excusedMenuSettings": "Excused days settings",
+  "@excusedMenuSettings": {
+    "description": "Today screen overflow-menu item that opens Settings › Excused days"
+  },
+  "excusedBannerTitle": "Excused days · day {day}",
+  "@excusedBannerTitle": {
+    "description": "Title of the banner on Today while excused. day is the localized day number of the stretch (first day = 1)",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedBannerSince": "Since {date}",
+  "@excusedBannerSince": {
+    "description": "Banner line start; date like 'Mon, Nov 23'",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedBannerSinceToday": "Since today",
+  "@excusedBannerSinceToday": {
+    "description": "Banner line start on the first day"
+  },
+  "excusedPausedToday": "{count, plural, other{{countText} paused today}}",
+  "@excusedPausedToday": {
+    "description": "Banner: how many amals are paused today. Joined to the line with ' · '",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "countText": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedPrayersStayOn": "prayers stay on",
+  "@excusedPrayersStayOn": {
+    "description": "Banner suffix for reasons that don't pause the five daily prayers. Joined with ' · '"
+  },
+  "excusedEnd": "End",
+  "@excusedEnd": {
+    "description": "Button that ends the excused days (banner, sheets, status card)"
+  },
+  "excusedPausedGroup": "Paused",
+  "@excusedPausedGroup": {
+    "description": "Header of the group at the bottom of Today that holds paused amals; followed by a count"
+  },
+  "excusedCounted": "{count, plural, other{{countText} counted}}",
+  "@excusedCounted": {
+    "description": "Header suffix: how many paused amals were done and counted anyway",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "countText": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedShowLess": "Show less",
+  "@excusedShowLess": {
+    "description": "Folds the Paused group"
+  },
+  "excusedRowHint": "Paused while you're excused. Use \"Did it\" if you did it.",
+  "@excusedRowHint": {
+    "description": "Snackbar when a paused row is tapped. \"Did it\" must match excusedDidIt"
+  },
+  "excusedDidIt": "Did it",
+  "@excusedDidIt": {
+    "description": "Button on a paused amal row to record that the user did it anyway (short)"
+  },
+  "excusedCountItToday": "Count it for today?",
+  "@excusedCountItToday": {
+    "description": "Title of the panel under a paused row"
+  },
+  "excusedCountItDay": "Count it for this day?",
+  "@excusedCountItDay": {
+    "description": "Same panel on a past date in Insights › Daily"
+  },
+  "excusedCountItBody": "It adds to your streak, just like on a normal day.",
+  "@excusedCountItBody": {
+    "description": "Panel body"
+  },
+  "excusedCountIt": "Count it",
+  "@excusedCountIt": {
+    "description": "Confirm button in the panel"
+  },
+  "excusedNoLongerExcused": "No longer excused?",
+  "@excusedNoLongerExcused": {
+    "description": "Panel footer; followed by the link excusedMenuEnd"
+  },
+  "excusedCountedSnack": "{amal} counted for today.",
+  "@excusedCountedSnack": {
+    "description": "Snackbar after counting a paused amal; amal is its title",
+    "placeholders": {
+      "amal": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedCountedTag": "Counted",
+  "@excusedCountedTag": {
+    "description": "Tag on a paused amal that was done anyway"
+  },
+  "excusedUndo": "Undo",
+  "@excusedUndo": {
+    "description": "Snackbar action"
+  },
+  "excusedTodayOnly": "Excused today only. Back to normal tomorrow.",
+  "@excusedTodayOnly": {
+    "description": "Line in the Paused group after excused days ended partway through today"
+  },
+  "excusedDayLine": "Excused day",
+  "@excusedDayLine": {
+    "description": "Line at the top of a past date's list in Insights › Daily when that date was excused"
+  },
+  "excusedStartTitle": "Start excused days",
+  "@excusedStartTitle": {
+    "description": "Title of the Start sheet"
+  },
+  "excusedHowItWorks": "How it works",
+  "@excusedHowItWorks": {
+    "description": "Link that opens the information page"
+  },
+  "excusedReason": "Reason",
+  "@excusedReason": {
+    "description": "Label of the reason dropdown"
+  },
+  "excusedNewReason": "New reason",
+  "@excusedNewReason": {
+    "description": "Last item in the reason dropdown; also the title of the sheet that creates one"
+  },
+  "excusedFirstDay": "First excused day",
+  "@excusedFirstDay": {
+    "description": "Label above the Today / Yesterday / Pick a date chips"
+  },
+  "excusedToday": "Today",
+  "@excusedToday": {
+    "description": "Date chip"
+  },
+  "excusedYesterday": "Yesterday",
+  "@excusedYesterday": {
+    "description": "Date chip"
+  },
+  "excusedPickDate": "Pick a date",
+  "@excusedPickDate": {
+    "description": "Date chip that opens a date picker"
+  },
+  "excusedSuggestedSetup": "Suggested setup",
+  "@excusedSuggestedSetup": {
+    "description": "Caption above the what-pauses box: our suggestion is in use"
+  },
+  "excusedSetupLastTime": "Your setup from last time",
+  "@excusedSetupLastTime": {
+    "description": "Caption: the user changed the list before"
+  },
+  "excusedYourSetup": "Your setup",
+  "@excusedYourSetup": {
+    "description": "Caption for a reason the user created"
+  },
+  "excusedAmalsPause": "{count, plural, =1{{countText} amal pauses} other{{countText} amals pause}}",
+  "@excusedAmalsPause": {
+    "description": "How many amals pause for a reason. 'amal' is the app's word for a tracked good deed; keep the app's usual term",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "countText": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedChange": "Change",
+  "@excusedChange": {
+    "description": "Link that opens the what-pauses editor"
+  },
+  "excusedChoose": "Choose",
+  "@excusedChoose": {
+    "description": "Link that opens the what-pauses editor when nothing pauses yet"
+  },
+  "excusedNothingPausesYet": "Nothing pauses yet",
+  "@excusedNothingPausesYet": {
+    "description": "Box title when a reason's list is empty"
+  },
+  "excusedChooseFirst": "Choose what pauses for this reason first.",
+  "@excusedChooseFirst": {
+    "description": "Box line when a reason's list is empty"
+  },
+  "excusedSavedForNextTime": "Saved for next time.",
+  "@excusedSavedForNextTime": {
+    "description": "Snackbar after closing the editor from the Start sheet"
+  },
+  "excusedStart": "Start",
+  "@excusedStart": {
+    "description": "Button that starts excused days"
+  },
+  "excusedOverlaps": "Overlaps excused days from {range}.",
+  "@excusedOverlaps": {
+    "description": "Error under the dates; range like 'Nov 20 – 26'",
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedStartedSnack": "{count, plural, =1{{countText} amal paused. Your streaks will wait.} other{{countText} amals paused. Your streaks will wait.}}",
+  "@excusedStartedSnack": {
+    "description": "Snackbar after starting",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "countText": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedWhatPauses": "What pauses",
+  "@excusedWhatPauses": {
+    "description": "Editor title / section header: the amals and challenges that pause for a reason"
+  },
+  "excusedDone": "Done",
+  "@excusedDone": {
+    "description": "Closes the editor sheet"
+  },
+  "excusedCategoryHeader": "Category",
+  "@excusedCategoryHeader": {
+    "description": "Column header in the editor"
+  },
+  "excusedPauseHeader": "Pause",
+  "@excusedPauseHeader": {
+    "description": "Column header over the checkboxes"
+  },
+  "excusedStateAll": "{count, plural, other{All {countText} pause}}",
+  "@excusedStateAll": {
+    "description": "Category state: every amal in it pauses",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "countText": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedStateSome": "{count, plural, other{{countText} of {totalText} pause}}",
+  "@excusedStateSome": {
+    "description": "Category state: some pause",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "countText": {
+        "type": "String"
+      },
+      "totalText": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedStateNone": "None pause",
+  "@excusedStateNone": {
+    "description": "Category state: none pause"
+  },
+  "excusedStateOne": "{amal} pauses",
+  "@excusedStateOne": {
+    "description": "Category state when the category holds a single amal and it pauses",
+    "placeholders": {
+      "amal": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedAlwaysOn": "{count, plural, other{{countText} always on}}",
+  "@excusedAlwaysOn": {
+    "description": "Suffix for the five daily prayers that can't pause for this reason (locked)",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "countText": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedChallenges": "Challenges",
+  "@excusedChallenges": {
+    "description": "Editor group holding challenges"
+  },
+  "excusedLockedSnack": "The five daily prayers only pause for Period and Postpartum.",
+  "@excusedLockedSnack": {
+    "description": "Snackbar when tapping a locked prayer. Period/Postpartum as in excusedReasonPeriod/Postpartum"
+  },
+  "excusedNoteQuranPeriod": "Scholars differ on reciting Quran during a period. Follow your school.",
+  "@excusedNoteQuranPeriod": {
+    "description": "Note under Quran. No ruling, respectful"
+  },
+  "excusedNoteQuranPostpartum": "Scholars differ on reciting Quran after childbirth. Follow your school.",
+  "@excusedNoteQuranPostpartum": {
+    "description": "Note under Quran"
+  },
+  "excusedNoteSalahIllness": "The five daily prayers stay on. Prayed sitting or lying down, they count.",
+  "@excusedNoteSalahIllness": {
+    "description": "Note under Salah for Illness"
+  },
+  "excusedNoteSalahTravel": "The five daily prayers stay on. Shortened, they count.",
+  "@excusedNoteSalahTravel": {
+    "description": "Note under Salah for Travel (qasr)"
+  },
+  "excusedNoteSunnahTravel": "Many leave voluntary prayers on a journey, except Fajr Sunnah and Witr.",
+  "@excusedNoteSunnahTravel": {
+    "description": "Note under Sunnah for Travel"
+  },
+  "excusedNoteSalahPregnancy": "Pregnancy and nursing excuse fasting, not prayer.",
+  "@excusedNoteSalahPregnancy": {
+    "description": "Note under Salah for Pregnancy & nursing"
+  },
+  "excusedNoteSalahCustom": "Only Period and Postpartum pause the five daily prayers.",
+  "@excusedNoteSalahCustom": {
+    "description": "Note under Salah for a reason the user created"
+  },
+  "excusedNew": "NEW",
+  "@excusedNew": {
+    "description": "Badge on the new settings row, until first opened"
+  },
+  "excusedNowDay": "Excused now · day {day}",
+  "@excusedNowDay": {
+    "description": "Status card title and settings subtitle while excused",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedNotNow": "Not excused right now",
+  "@excusedNotNow": {
+    "description": "Status card title and settings subtitle when not excused"
+  },
+  "excusedNotNowBody": "When your excused days begin, start here or from the menu on Today. The amals below pause, and nothing counts as missed.",
+  "@excusedNotNowBody": {
+    "description": "Status card body when not excused"
+  },
+  "excusedSince": "since {date}",
+  "@excusedSince": {
+    "description": "Lower-case continuation after the reason name, e.g. 'Period · since Mon, Nov 23'",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedResetToSuggested": "Reset to suggested",
+  "@excusedResetToSuggested": {
+    "description": "Menu item / link"
+  },
+  "excusedHide": "Hide when starting",
+  "@excusedHide": {
+    "description": "Menu item: hide this reason from the Start sheet"
+  },
+  "excusedShow": "Show when starting",
+  "@excusedShow": {
+    "description": "Menu item: show it again"
+  },
+  "excusedRename": "Rename",
+  "@excusedRename": {
+    "description": "Menu item"
+  },
+  "excusedDeleteReason": "Delete reason",
+  "@excusedDeleteReason": {
+    "description": "Menu item"
+  },
+  "excusedEndFirst": "End excused days first.",
+  "@excusedEndFirst": {
+    "description": "Shown under the disabled Delete item for the reason in use"
+  },
+  "excusedHidden": "Hidden",
+  "@excusedHidden": {
+    "description": "Tag on a hidden reason in the dropdown"
+  },
+  "excusedHiddenLine": "Hidden from the Start sheet. Use the menu to show it again.",
+  "@excusedHiddenLine": {
+    "description": "Line under the dropdown for a hidden reason"
+  },
+  "excusedPauseForReason": "{count, plural, =1{{countText} amal pauses for {reason}} other{{countText} amals pause for {reason}}}",
+  "@excusedPauseForReason": {
+    "description": "Count line above the editor",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "countText": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedNothingForReason": "Nothing pauses for {reason} yet",
+  "@excusedNothingForReason": {
+    "description": "Count line when the list is empty",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedSuggested": "Suggested",
+  "@excusedSuggested": {
+    "description": "Tag: the list matches our suggestion"
+  },
+  "excusedResetSnack": "Back to the suggested setup.",
+  "@excusedResetSnack": {
+    "description": "Snackbar after Reset to suggested"
+  },
+  "excusedSavedAsYouGo": "Saved as you go and used next time.",
+  "@excusedSavedAsYouGo": {
+    "description": "Line under the count"
+  },
+  "excusedChoicesReplace": "Your choices replace our suggestions.",
+  "@excusedChoicesReplace": {
+    "description": "Second sentence of that line (built-in reasons only)"
+  },
+  "excusedPast": "Past excused days",
+  "@excusedPast": {
+    "description": "Row and screen title"
+  },
+  "excusedPastSummary": "{count, plural, other{{countText} recorded · latest {range}}}",
+  "@excusedPastSummary": {
+    "description": "Row subtitle; range like 'Oct 25 – 31'",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "countText": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedNoneYet": "None yet",
+  "@excusedNoneYet": {
+    "description": "Row subtitle with nothing recorded"
+  },
+  "excusedFooter": "Notifications never mention excused days.",
+  "@excusedFooter": {
+    "description": "Privacy footer"
+  },
+  "excusedAddedSnack": "Added “{name}”. Choose what pauses for it.",
+  "@excusedAddedSnack": {
+    "description": "Snackbar after creating a reason",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedDeletedReasonSnack": "Deleted “{name}”.",
+  "@excusedDeletedReasonSnack": {
+    "description": "Snackbar after deleting a reason (with Undo)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedRenameReason": "Rename reason",
+  "@excusedRenameReason": {
+    "description": "Title of the sheet when renaming"
+  },
+  "excusedName": "Name",
+  "@excusedName": {
+    "description": "Text field label"
+  },
+  "excusedIcon": "Icon",
+  "@excusedIcon": {
+    "description": "Label above the icon choices"
+  },
+  "excusedMore": "More",
+  "@excusedMore": {
+    "description": "Tile that opens all icons"
+  },
+  "excusedCreate": "Create",
+  "@excusedCreate": {
+    "description": "Button that creates the reason"
+  },
+  "excusedNameTaken": "You already have a reason with this name.",
+  "@excusedNameTaken": {
+    "description": "Field error"
+  },
+  "excusedChooseIcon": "Choose an icon",
+  "@excusedChooseIcon": {
+    "description": "Icon sheet title"
+  },
+  "excusedIconsHealth": "Health",
+  "@excusedIconsHealth": {
+    "description": "Icon group"
+  },
+  "excusedIconsTravel": "Travel",
+  "@excusedIconsTravel": {
+    "description": "Icon group"
+  },
+  "excusedIconsFamily": "Family & home",
+  "@excusedIconsFamily": {
+    "description": "Icon group"
+  },
+  "excusedIconsStudy": "Study & work",
+  "@excusedIconsStudy": {
+    "description": "Icon group"
+  },
+  "excusedIconsRest": "Rest & mood",
+  "@excusedIconsRest": {
+    "description": "Icon group"
+  },
+  "excusedIconsWorship": "Worship",
+  "@excusedIconsWorship": {
+    "description": "Icon group"
+  },
+  "excusedIconsNature": "Nature",
+  "@excusedIconsNature": {
+    "description": "Icon group"
+  },
+  "excusedEndTitle": "End excused days",
+  "@excusedEndTitle": {
+    "description": "End sheet title"
+  },
+  "excusedEndSubtitle": "{reason} · day {day} · since {date}",
+  "@excusedEndSubtitle": {
+    "description": "End sheet line",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedWhenEnded": "When did it end?",
+  "@excusedWhenEnded": {
+    "description": "Label above the date chips"
+  },
+  "excusedWhichToday": "Which of today's were excused?",
+  "@excusedWhichToday": {
+    "description": "Question above amal chips: which of today's paused amals the user was still excused from"
+  },
+  "excusedWhichYesterday": "Which of yesterday's were excused?",
+  "@excusedWhichYesterday": {
+    "description": "Same for yesterday"
+  },
+  "excusedWhichOn": "Which were excused on {date}?",
+  "@excusedWhichOn": {
+    "description": "Same for an earlier date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedEndNote": "Schools differ on which prayers are due when it ends partway through a day. Follow yours.",
+  "@excusedEndNote": {
+    "description": "Note; no ruling"
+  },
+  "excusedAllCountToday": "Everything counts as usual today.",
+  "@excusedAllCountToday": {
+    "description": "Outcome: nothing ticked"
+  },
+  "excusedAllCountYesterday": "Everything counts as usual yesterday.",
+  "@excusedAllCountYesterday": {
+    "description": "Outcome for yesterday"
+  },
+  "excusedAllCountOn": "Everything counts as usual on {date}.",
+  "@excusedAllCountOn": {
+    "description": "Outcome for an earlier date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedWontCount": "Won't count as missed:",
+  "@excusedWontCount": {
+    "description": "Outcome label before the list of ticked amals"
+  },
+  "excusedCountToday": "Count as usual today:",
+  "@excusedCountToday": {
+    "description": "Outcome label before the list of the rest"
+  },
+  "excusedCountYesterday": "Count as usual yesterday:",
+  "@excusedCountYesterday": {
+    "description": "Same for yesterday"
+  },
+  "excusedCountOn": "Count as usual on {date}:",
+  "@excusedCountOn": {
+    "description": "Same for an earlier date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedNothingMissedToday": "Nothing today counts as missed.",
+  "@excusedNothingMissedToday": {
+    "description": "Outcome: everything ticked"
+  },
+  "excusedNothingMissedYesterday": "Nothing yesterday counts as missed.",
+  "@excusedNothingMissedYesterday": {
+    "description": "Same for yesterday"
+  },
+  "excusedNothingMissedOn": "Nothing on {date} counts as missed.",
+  "@excusedNothingMissedOn": {
+    "description": "Same for an earlier date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedTodayNormal": "Today counts as a normal day.",
+  "@excusedTodayNormal": {
+    "description": "Closing outcome line when it ended yesterday"
+  },
+  "excusedDaysAfterNormal": "The days after it count as usual.",
+  "@excusedDaysAfterNormal": {
+    "description": "Closing outcome line when it ended on an earlier date"
+  },
+  "excusedListSeparator": ", ",
+  "@excusedListSeparator": {
+    "description": "Separator between items of a list of amal names (keep the trailing space if the language uses one)"
+  },
+  "excusedListAnd": "{items} and {last}",
+  "@excusedListAnd": {
+    "description": "Joins the last amal name onto the rest of the list",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedRamadanOffer": "{count, plural, =1{{countText} excused day came off its target. You can add it to your make-up fasts.} other{{countText} excused days came off its target. You can add them to your make-up fasts.}}",
+  "@excusedRamadanOffer": {
+    "description": "End sheet offer under the Ramadan challenge's name. Never says they are owed",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "countText": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedRamadanAdd": "Add {countText} to “{title}”",
+  "@excusedRamadanAdd": {
+    "description": "Button; title is the localized 'Make up missed fasts' challenge name",
+    "placeholders": {
+      "countText": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedRamadanAdded": "Added to “{title}”",
+  "@excusedRamadanAdded": {
+    "description": "Pill after the button was used",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedEndedSnack": "Excused days ended. Everything counts as usual today.",
+  "@excusedEndedSnack": {
+    "description": "Snackbar after ending"
+  },
+  "excusedEndedOneSnack": "Excused days ended. {amal} stays paused for today.",
+  "@excusedEndedOneSnack": {
+    "description": "Snackbar when one amal stays paused today",
+    "placeholders": {
+      "amal": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedEndedManySnack": "{count, plural, other{Excused days ended. {countText} amals stay paused for today.}}",
+  "@excusedEndedManySnack": {
+    "description": "Snackbar when several stay paused today",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "countText": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedEndedEarlierSnack": "Excused days ended. Today counts as usual.",
+  "@excusedEndedEarlierSnack": {
+    "description": "Snackbar when the end was an earlier day"
+  },
+  "excusedPastEmpty": "No excused days yet.",
+  "@excusedPastEmpty": {
+    "description": "Empty state"
+  },
+  "excusedRangeNow": "{start} – now",
+  "@excusedRangeNow": {
+    "description": "Range of an ongoing stretch, e.g. 'Nov 20 – now'",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedDayCount": "{count, plural, =1{{countText} day} other{{countText} days}}",
+  "@excusedDayCount": {
+    "description": "Length of a stretch",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "countText": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedDaysSoFar": "{count, plural, =1{{countText} day so far} other{{countText} days so far}}",
+  "@excusedDaysSoFar": {
+    "description": "Length of an ongoing stretch",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "countText": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedAddDays": "Add days",
+  "@excusedAddDays": {
+    "description": "Button that records excused days afterwards"
+  },
+  "excusedEditTitle": "Edit excused days",
+  "@excusedEditTitle": {
+    "description": "Sheet title"
+  },
+  "excusedAddTitle": "Add excused days",
+  "@excusedAddTitle": {
+    "description": "Sheet title"
+  },
+  "excusedFirstDayLabel": "First day",
+  "@excusedFirstDayLabel": {
+    "description": "Row label"
+  },
+  "excusedLastDayLabel": "Last day",
+  "@excusedLastDayLabel": {
+    "description": "Row label"
+  },
+  "excusedStillGoing": "Still going",
+  "@excusedStillGoing": {
+    "description": "Last day of an ongoing stretch"
+  },
+  "excusedEndNow": "End now",
+  "@excusedEndNow": {
+    "description": "Button that opens the End sheet"
+  },
+  "excusedDelete": "Delete",
+  "@excusedDelete": {
+    "description": "Button"
+  },
+  "excusedDeletedSnack": "Deleted.",
+  "@excusedDeletedSnack": {
+    "description": "Snackbar (with Undo)"
+  },
+  "excusedSavedSnack": "Saved.",
+  "@excusedSavedSnack": {
+    "description": "Snackbar"
+  },
+  "excusedPreviousDay": "Previous day",
+  "@excusedPreviousDay": {
+    "description": "Tooltip of the arrow that moves a date back a day"
+  },
+  "excusedNextDay": "Next day",
+  "@excusedNextDay": {
+    "description": "Tooltip of the arrow that moves a date forward a day"
+  },
+  "excusedInfoTitle": "How excused days work",
+  "@excusedInfoTitle": {
+    "description": "Information page title"
+  },
+  "excusedInfoIntro": "When you're excused from some worship, your amals can pause. Paused days count as neither done nor missed, so your streaks wait for you.",
+  "@excusedInfoIntro": {
+    "description": "Information page intro"
+  },
+  "excusedInfo1Title": "When to use it",
+  "@excusedInfo1Title": {
+    "description": "Info section heading"
+  },
+  "excusedInfo1Body": "When you're excused from some worship: during a period, after childbirth, while ill or travelling, or while pregnant or nursing.",
+  "@excusedInfo1Body": {
+    "description": "Info section"
+  },
+  "excusedInfo2Title": "Start",
+  "@excusedInfo2Title": {
+    "description": "Info section heading"
+  },
+  "excusedInfo2Body": "On Today, tap ⋮ and then Start excused days, or start from Settings › Excused days. Choose the reason and the first day: today, yesterday or an earlier date. Only one reason runs at a time. If two apply, choose the one that pauses more.",
+  "@excusedInfo2Body": {
+    "description": "Info section. Use the same translated labels as the buttons and screens it names"
+  },
+  "excusedInfo3Title": "While you're excused",
+  "@excusedInfo3Title": {
+    "description": "Info section heading"
+  },
+  "excusedInfo3Body": "Paused amals gather in one Paused group at the bottom of Today, and their reminders stop. Everything else works as usual.",
+  "@excusedInfo3Body": {
+    "description": "Info section"
+  },
+  "excusedInfo4Title": "If you do a paused amal",
+  "@excusedInfo4Title": {
+    "description": "Info section heading"
+  },
+  "excusedInfo4Body": "Tap Did it, then Count it. It counts like a normal day, and your streak grows.",
+  "@excusedInfo4Body": {
+    "description": "Info section; Did it / Count it must match the buttons"
+  },
+  "excusedInfo5Title": "End",
+  "@excusedInfo5Title": {
+    "description": "Info section heading"
+  },
+  "excusedInfo5Body": "Tap End on the banner on Today and choose when it ended. If it ended partway through a day, tick the amals that were still excused that day. The rest count as usual.",
+  "@excusedInfo5Body": {
+    "description": "Info section"
+  },
+  "excusedInfo6Title": "What pauses",
+  "@excusedInfo6Title": {
+    "description": "Info section heading"
+  },
+  "excusedInfo6Body": "Each reason has its own list, kept for next time. We suggest prayers and fasts for Period and Postpartum, fasting and Jumu'ah for Illness and Travel, and fasting for Pregnancy & nursing. Change any list in Settings › Excused days. The five daily prayers pause only for Period and Postpartum. A change also applies to your past excused days.",
+  "@excusedInfo6Body": {
+    "description": "Info section"
+  },
+  "excusedInfo7Title": "Your own reasons",
+  "@excusedInfo7Title": {
+    "description": "Info section heading"
+  },
+  "excusedInfo7Body": "Add one with your own name and icon from the bottom of the reason list. Nothing pauses for it until you choose. Hide reasons you don't need from ⋮ beside the reason.",
+  "@excusedInfo7Body": {
+    "description": "Info section"
+  },
+  "excusedInfo8Title": "Challenges",
+  "@excusedInfo8Title": {
+    "description": "Info section heading"
+  },
+  "excusedInfo8Body": "A paused challenge waits too: its deadline moves back a day for each excused day. Challenges tied to dates, like Ramadan, can't move, so their target gets smaller instead. You can add missed Ramadan fasts to Make up missed fasts.",
+  "@excusedInfo8Body": {
+    "description": "Info section; 'Make up missed fasts' is the library challenge's name"
+  },
+  "excusedInfo9Title": "Past excused days",
+  "@excusedInfo9Title": {
+    "description": "Info section heading"
+  },
+  "excusedInfo9Body": "See, fix or add them in Settings › Excused days › Past excused days.",
+  "@excusedInfo9Body": {
+    "description": "Info section"
+  },
+  "excusedInfo10Title": "Private",
+  "@excusedInfo10Title": {
+    "description": "Info section heading"
+  },
+  "excusedInfo10Body": "Muhasaba never sends your excused days anywhere. Notifications never mention them, and the banner on Today never says why. Like the rest of your Muhasaba data, they're part of the backups you export and of your phone's own backup.",
+  "@excusedInfo10Body": {
+    "description": "Info section; keep the meaning exact: the app never sends it anywhere, the phone's own backup still includes it"
+  },
+  "excusedInfo11Title": "About rulings",
+  "@excusedInfo11Title": {
+    "description": "Info section heading"
+  },
+  "excusedInfo11Body": "Muhasaba doesn't give rulings. Scholars differ on some questions, such as reading Quran during a period, or which prayers are due when it ends partway through a day. Follow your school, and ask a scholar you trust.",
+  "@excusedInfo11Body": {
+    "description": "Info section"
+  },
+  "excusedNotCounted": "{count, plural, =1{{countText} excused day not counted} other{{countText} excused days not counted}}",
+  "@excusedNotCounted": {
+    "description": "Chip on the Insights score card",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "countText": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedWaited": "{count, plural, =1{waited {countText} day} other{waited {countText} days}}",
+  "@excusedWaited": {
+    "description": "Line under the current streak: the streak waited over excused days",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "countText": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedLegend": "Excused",
+  "@excusedLegend": {
+    "description": "Heatmap legend entry for excused days"
+  },
+  "excusedChallengePill": "Paused · excused",
+  "@excusedChallengePill": {
+    "description": "Pill on a challenge card when today is excused for it"
+  },
+  "excusedDaysAdded": "{count, plural, =1{+{countText} day for excused days} other{+{countText} days for excused days}}",
+  "@excusedDaysAdded": {
+    "description": "Challenge card line: the deadline moved back",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "countText": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedCameOff": "{count, plural, =1{{countText} excused day came off its target} other{{countText} excused days came off its target}}",
+  "@excusedCameOff": {
+    "description": "Challenge card line for date-bound challenges",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "countText": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedTodayCounted": "today counted",
+  "@excusedTodayCounted": {
+    "description": "Suffix joined with ' · ': progress was logged on an excused day"
+  },
+  "excusedPausesWhen": "Pauses when excused",
+  "@excusedPausesWhen": {
+    "description": "Row on the amal and challenge forms; its value lists the reasons"
+  },
+  "excusedNever": "Never",
+  "@excusedNever": {
+    "description": "Value of that row when no reason pauses it"
   }
 }

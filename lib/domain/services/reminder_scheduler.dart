@@ -93,11 +93,17 @@ abstract class ReminderScheduler {
   /// We repeat daily even for weekly/monthly amal — the app's visibility
   /// rules handle "should it actually show this day?" at the UI layer, and
   /// a gentle daily ping is a fine v1 behavior.
+  ///
+  /// With [notBefore], nothing fires before that instant. Both platforms start
+  /// a repeating reminder at its next time of day, so when that would be
+  /// earlier, a single reminder is scheduled instead and the next sync on a
+  /// later day restores the repeating one.
   Future<void> scheduleDaily({
     required int id,
     required String title,
     required int hour,
     required int minute,
+    DateTime? notBefore,
   });
 
   /// Schedule (or replace) the single app-level daily reminder at `hour:minute`
@@ -184,13 +190,36 @@ class _LocalReminderScheduler extends ReminderScheduler {
     required String title,
     required int hour,
     required int minute,
-  }) => _scheduleDailyAt(
-    id: id,
-    title: 'Muhasaba',
-    body: title,
-    hour: hour,
-    minute: minute,
-  );
+    DateTime? notBefore,
+  }) async {
+    if (notBefore != null) {
+      final now = tz.TZDateTime.now(tz.local);
+      var first = tz.TZDateTime(
+        tz.local,
+        now.year,
+        now.month,
+        now.day,
+        hour,
+        minute,
+      );
+      if (!first.isAfter(now)) first = first.add(const Duration(days: 1));
+      final earliest = tz.TZDateTime.from(notBefore, tz.local);
+      if (first.isBefore(earliest)) {
+        while (first.isBefore(earliest)) {
+          first = first.add(const Duration(days: 1));
+        }
+        await scheduleOneShot(id: id, body: title, when: first);
+        return;
+      }
+    }
+    await _scheduleDailyAt(
+      id: id,
+      title: 'Muhasaba',
+      body: title,
+      hour: hour,
+      minute: minute,
+    );
+  }
 
   @override
   Future<void> scheduleAppReminder({
@@ -319,6 +348,7 @@ class _NoopReminderScheduler extends ReminderScheduler {
     required String title,
     required int hour,
     required int minute,
+    DateTime? notBefore,
   }) async {}
 
   @override

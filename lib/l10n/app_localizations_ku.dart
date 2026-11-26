@@ -2419,4 +2419,762 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get challengeOutOfDays => 'Rojên mayî têr nakin';
+
+  @override
+  String get excusedDays => 'Rojên uzrê';
+
+  @override
+  String get excusedReasonPeriod => 'Heyz';
+
+  @override
+  String get excusedReasonPostpartum => 'Nifas';
+
+  @override
+  String get excusedReasonIllness => 'Nexweşî';
+
+  @override
+  String get excusedReasonTravel => 'Rêwîtî';
+
+  @override
+  String get excusedReasonPregnancy => 'Ducanî û şîrdan';
+
+  @override
+  String get excusedMenuStart => 'Rojên uzrê dest pê bike';
+
+  @override
+  String get excusedMenuEnd => 'Rojên uzrê bi dawî bike';
+
+  @override
+  String get excusedMenuSettings => 'Mîhengên rojên uzrê';
+
+  @override
+  String excusedBannerTitle(String day) {
+    return 'Rojên uzrê · roja $day';
+  }
+
+  @override
+  String excusedBannerSince(String date) {
+    return 'Ji $date ve';
+  }
+
+  @override
+  String get excusedBannerSinceToday => 'Ji îro ve';
+
+  @override
+  String excusedPausedToday(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText îro rawestiyayî ne',
+      one: '$countText îro rawestiyayî ye',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedPrayersStayOn => 'nimêj berdewam in';
+
+  @override
+  String get excusedEnd => 'Bi dawî bike';
+
+  @override
+  String get excusedPausedGroup => 'Rawestiyayî';
+
+  @override
+  String excusedCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText hatin hesibandin',
+      one: '$countText hat hesibandin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedShowLess => 'Kêmtir nîşan bide';
+
+  @override
+  String get excusedRowHint =>
+      'Dema uzra te hebe rawestiyayî ye. Heke te ew kiribe, li “Min kir” bitikîne.';
+
+  @override
+  String get excusedDidIt => 'Min kir';
+
+  @override
+  String get excusedCountItToday => 'Ji bo îro were hesibandin?';
+
+  @override
+  String get excusedCountItDay => 'Ji bo vê rojê were hesibandin?';
+
+  @override
+  String get excusedCountItBody => 'Wek rojeke asayî li rêzeya te zêde dibe.';
+
+  @override
+  String get excusedCountIt => 'Bihesibîne';
+
+  @override
+  String get excusedNoLongerExcused => 'Uzra te qediya?';
+
+  @override
+  String excusedCountedSnack(String amal) {
+    return '$amal ji bo îro hat hesibandin.';
+  }
+
+  @override
+  String get excusedCountedTag => 'Hat hesibandin';
+
+  @override
+  String get excusedUndo => 'Paşve bike';
+
+  @override
+  String get excusedTodayOnly =>
+      'Uzir tenê ji bo îro ye. Sibê her tişt asayî ye.';
+
+  @override
+  String get excusedDayLine => 'Roja uzrê';
+
+  @override
+  String get excusedStartTitle => 'Rojên uzrê dest pê bike';
+
+  @override
+  String get excusedHowItWorks => 'Çawa dixebite';
+
+  @override
+  String get excusedReason => 'Sedem';
+
+  @override
+  String get excusedNewReason => 'Sedema nû';
+
+  @override
+  String get excusedFirstDay => 'Roja yekem a uzrê';
+
+  @override
+  String get excusedToday => 'Îro';
+
+  @override
+  String get excusedYesterday => 'Duh';
+
+  @override
+  String get excusedPickDate => 'Dîrokekê hilbijêre';
+
+  @override
+  String get excusedSuggestedSetup => 'Sazkirina pêşniyarkirî';
+
+  @override
+  String get excusedSetupLastTime => 'Sazkirina te ya cara borî';
+
+  @override
+  String get excusedYourSetup => 'Sazkirina te';
+
+  @override
+  String excusedAmalsPause(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText kirin radiwestin',
+      one: '$countText kirin radiweste',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChange => 'Biguherîne';
+
+  @override
+  String get excusedChoose => 'Hilbijêre';
+
+  @override
+  String get excusedNothingPausesYet => 'Hîn tiştek ranaweste';
+
+  @override
+  String get excusedChooseFirst =>
+      'Pêşî hilbijêre ka ji bo vê sedemê çi radiweste.';
+
+  @override
+  String get excusedSavedForNextTime => 'Ji bo cara din hat tomarkirin.';
+
+  @override
+  String get excusedStart => 'Dest pê bike';
+
+  @override
+  String excusedOverlaps(String range) {
+    return 'Bi rojên uzrê yên $range re li hev dikeve.';
+  }
+
+  @override
+  String excusedStartedSnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText kirin rawestiyan. Rêzeyên te dê li benda te bin.',
+      one: '$countText kirin rawestiya. Rêzeyên te dê li benda te bin.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedWhatPauses => 'Çi radiweste';
+
+  @override
+  String get excusedDone => 'Temam';
+
+  @override
+  String get excusedCategoryHeader => 'Kategorî';
+
+  @override
+  String get excusedPauseHeader => 'Rawestandin';
+
+  @override
+  String excusedStateAll(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Her $countText radiwestin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedStateSome(num count, String countText, String totalText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText ji $totalText radiwestin',
+      one: '$countText ji $totalText radiweste',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedStateNone => 'Tu yek ranaweste';
+
+  @override
+  String excusedStateOne(String amal) {
+    return '$amal radiweste';
+  }
+
+  @override
+  String excusedAlwaysOn(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText her dem berdewam in',
+      one: '$countText her dem berdewam e',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChallenges => 'Armanc';
+
+  @override
+  String get excusedLockedSnack =>
+      'Pênc nimêjên rojane tenê ji bo “Heyz” û “Nifas” radiwestin.';
+
+  @override
+  String get excusedNoteQuranPeriod =>
+      'Li ser xwendina Quranê di dema heyzê de, nêrînên zanayan cuda ne. Li gorî mezheba xwe tevbigere.';
+
+  @override
+  String get excusedNoteQuranPostpartum =>
+      'Li ser xwendina Quranê piştî zayînê, nêrînên zanayan cuda ne. Li gorî mezheba xwe tevbigere.';
+
+  @override
+  String get excusedNoteSalahIllness =>
+      'Pênc nimêjên rojane berdewam in. Heke bi rûniştî an bi razayî bên kirin, tên hesibandin.';
+
+  @override
+  String get excusedNoteSalahTravel =>
+      'Pênc nimêjên rojane berdewam in. Heke kurt bên kirin, tên hesibandin.';
+
+  @override
+  String get excusedNoteSunnahTravel =>
+      'Gelek kes di rêwîtiyê de nimêjên nafile dihêlin, ji bilî Sunneta Fecrê û nimêja witrê.';
+
+  @override
+  String get excusedNoteSalahPregnancy =>
+      'Ducanî û şîrdan ji rojiyê re uzir in, ne ji nimêjê re.';
+
+  @override
+  String get excusedNoteSalahCustom =>
+      'Tenê “Heyz” û “Nifas” pênc nimêjên rojane radiwestînin.';
+
+  @override
+  String get excusedNew => 'NÛ';
+
+  @override
+  String excusedNowDay(String day) {
+    return 'Uzir heye · roja $day';
+  }
+
+  @override
+  String get excusedNotNow => 'Niha uzir tune';
+
+  @override
+  String get excusedNotNowBody =>
+      'Dema rojên uzra te dest pê dikin, ji vir an ji menuya Îro dest pê bike. Kirinên li jêr radiwestin û tiştek wek ji dest çûyî nayê hesibandin.';
+
+  @override
+  String excusedSince(String date) {
+    return 'ji $date ve';
+  }
+
+  @override
+  String get excusedResetToSuggested => 'Pêşniyarê vegerîne';
+
+  @override
+  String get excusedHide => 'Dema destpêkê veşêre';
+
+  @override
+  String get excusedShow => 'Dema destpêkê nîşan bide';
+
+  @override
+  String get excusedRename => 'Navê biguherîne';
+
+  @override
+  String get excusedDeleteReason => 'Sedemê jê bibe';
+
+  @override
+  String get excusedEndFirst => 'Pêşî rojên uzrê bi dawî bike.';
+
+  @override
+  String get excusedHidden => 'Veşartî';
+
+  @override
+  String get excusedHiddenLine =>
+      'Dema destpêkê veşartî ye. Ji bo ku dîsa xuya bibe, menuyê bi kar bîne.';
+
+  @override
+  String excusedPauseForReason(num count, String countText, String reason) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText kirin ji bo $reason radiwestin',
+      one: '$countText kirin ji bo $reason radiweste',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedNothingForReason(String reason) {
+    return 'Ji bo $reason hîn tiştek ranaweste';
+  }
+
+  @override
+  String get excusedSuggested => 'Pêşniyarkirî';
+
+  @override
+  String get excusedResetSnack => 'Vegeriya sazkirina pêşniyarkirî.';
+
+  @override
+  String get excusedSavedAsYouGo =>
+      'Her guhertin tê tomarkirin û cara din tê bikaranîn.';
+
+  @override
+  String get excusedChoicesReplace =>
+      'Hilbijartinên te li şûna pêşniyarên me tên.';
+
+  @override
+  String get excusedPast => 'Rojên uzrê yên borî';
+
+  @override
+  String excusedPastSummary(num count, String countText, String range) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText tomar · ya dawî $range',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedNoneYet => 'Hîn tune';
+
+  @override
+  String get excusedFooter => 'Agahdarî tu carî behsa rojên uzrê nakin.';
+
+  @override
+  String excusedAddedSnack(String name) {
+    return '“$name” hat zêdekirin. Hilbijêre ka ji bo wê çi radiweste.';
+  }
+
+  @override
+  String excusedDeletedReasonSnack(String name) {
+    return '“$name” hat jêbirin.';
+  }
+
+  @override
+  String get excusedRenameReason => 'Navê sedemê biguherîne';
+
+  @override
+  String get excusedName => 'Nav';
+
+  @override
+  String get excusedIcon => 'Îkon';
+
+  @override
+  String get excusedMore => 'Zêdetir';
+
+  @override
+  String get excusedCreate => 'Biafirîne';
+
+  @override
+  String get excusedNameTaken => 'Sedemeke te bi vî navî jixwe heye.';
+
+  @override
+  String get excusedChooseIcon => 'Îkonê hilbijêre';
+
+  @override
+  String get excusedIconsHealth => 'Tenduristî';
+
+  @override
+  String get excusedIconsTravel => 'Rêwîtî';
+
+  @override
+  String get excusedIconsFamily => 'Malbat û mal';
+
+  @override
+  String get excusedIconsStudy => 'Xwendin û kar';
+
+  @override
+  String get excusedIconsRest => 'Bêhnvedan û hest';
+
+  @override
+  String get excusedIconsWorship => 'Îbadet';
+
+  @override
+  String get excusedIconsNature => 'Xweza';
+
+  @override
+  String get excusedEndTitle => 'Rojên uzrê bi dawî bike';
+
+  @override
+  String excusedEndSubtitle(String reason, String day, String date) {
+    return '$reason · roja $day · ji $date ve';
+  }
+
+  @override
+  String get excusedWhenEnded => 'Kengî qediya?';
+
+  @override
+  String get excusedWhichToday => 'Îro ji kîjanan uzra te hebû?';
+
+  @override
+  String get excusedWhichYesterday => 'Duh ji kîjanan uzra te hebû?';
+
+  @override
+  String excusedWhichOn(String date) {
+    return 'Di $date de ji kîjanan uzra te hebû?';
+  }
+
+  @override
+  String get excusedEndNote =>
+      'Mezheb li ser wê yekê cuda ne ka kîjan nimêj farz dibin gava uzir di nîvê rojê de diqede. Li gorî ya xwe tevbigere.';
+
+  @override
+  String get excusedAllCountToday => 'Îro her tişt wek asayî tê hesibandin.';
+
+  @override
+  String get excusedAllCountYesterday =>
+      'Duh her tişt wek asayî tê hesibandin.';
+
+  @override
+  String excusedAllCountOn(String date) {
+    return 'Di $date de her tişt wek asayî tê hesibandin.';
+  }
+
+  @override
+  String get excusedWontCount => 'Wek ji dest çûyî nayên hesibandin:';
+
+  @override
+  String get excusedCountToday => 'Îro wek asayî tên hesibandin:';
+
+  @override
+  String get excusedCountYesterday => 'Duh wek asayî tên hesibandin:';
+
+  @override
+  String excusedCountOn(String date) {
+    return 'Di $date de wek asayî tên hesibandin:';
+  }
+
+  @override
+  String get excusedNothingMissedToday =>
+      'Îro tiştek wek ji dest çûyî nayê hesibandin.';
+
+  @override
+  String get excusedNothingMissedYesterday =>
+      'Duh tiştek wek ji dest çûyî nayê hesibandin.';
+
+  @override
+  String excusedNothingMissedOn(String date) {
+    return 'Di $date de tiştek wek ji dest çûyî nayê hesibandin.';
+  }
+
+  @override
+  String get excusedTodayNormal => 'Îro wek rojeke asayî tê hesibandin.';
+
+  @override
+  String get excusedDaysAfterNormal =>
+      'Rojên piştî wê wek asayî tên hesibandin.';
+
+  @override
+  String get excusedListSeparator => ', ';
+
+  @override
+  String excusedListAnd(String items, String last) {
+    return '$items û $last';
+  }
+
+  @override
+  String excusedRamadanOffer(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$countText rojên uzrê ji hedefa wê hatin derxistin. Tu dikarî wan li rojiyên xwe yên qeza zêde bikî.',
+      one:
+          '$countText roja uzrê ji hedefa wê hat derxistin. Tu dikarî wê li rojiyên xwe yên qeza zêde bikî.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedRamadanAdd(String countText, String title) {
+    return '$countText li “$title” zêde bike';
+  }
+
+  @override
+  String excusedRamadanAdded(String title) {
+    return 'Li “$title” hat zêdekirin';
+  }
+
+  @override
+  String get excusedEndedSnack =>
+      'Rojên uzrê bi dawî bûn. Îro her tişt wek asayî tê hesibandin.';
+
+  @override
+  String excusedEndedOneSnack(String amal) {
+    return 'Rojên uzrê bi dawî bûn. $amal îro rawestiyayî dimîne.';
+  }
+
+  @override
+  String excusedEndedManySnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Rojên uzrê bi dawî bûn. $countText kirin îro rawestiyayî dimînin.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedEndedEarlierSnack =>
+      'Rojên uzrê bi dawî bûn. Îro wek asayî tê hesibandin.';
+
+  @override
+  String get excusedPastEmpty => 'Hîn rojên uzrê tune ne.';
+
+  @override
+  String excusedRangeNow(String start) {
+    return '$start – niha';
+  }
+
+  @override
+  String excusedDayCount(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText roj',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedDaysSoFar(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText roj heta niha',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedAddDays => 'Roj lê zêde bike';
+
+  @override
+  String get excusedEditTitle => 'Rojên uzrê biguherîne';
+
+  @override
+  String get excusedAddTitle => 'Rojên uzrê lê zêde bike';
+
+  @override
+  String get excusedFirstDayLabel => 'Roja yekem';
+
+  @override
+  String get excusedLastDayLabel => 'Roja dawî';
+
+  @override
+  String get excusedStillGoing => 'Hîn berdewam e';
+
+  @override
+  String get excusedEndNow => 'Niha bi dawî bike';
+
+  @override
+  String get excusedDelete => 'Jê bibe';
+
+  @override
+  String get excusedDeletedSnack => 'Hat jêbirin.';
+
+  @override
+  String get excusedSavedSnack => 'Hat tomarkirin.';
+
+  @override
+  String get excusedPreviousDay => 'Roja berê';
+
+  @override
+  String get excusedNextDay => 'Roja din';
+
+  @override
+  String get excusedInfoTitle => 'Rojên uzrê çawa dixebitin';
+
+  @override
+  String get excusedInfoIntro =>
+      'Dema ji hin îbadetan uzra te hebe, kirinên te dikarin rawestin. Rojên rawestiyayî ne wek qediyayî ne jî wek ji dest çûyî tên hesibandin, ji ber vê yekê rêzeyên te li benda te dimînin.';
+
+  @override
+  String get excusedInfo1Title => 'Kengî bi kar bînî';
+
+  @override
+  String get excusedInfo1Body =>
+      'Dema ji hin îbadetan uzra te hebe: di dema heyzê de, piştî zayînê, dema nexweş an rêwî yî, an jî dema ducanî yî an şîr didî.';
+
+  @override
+  String get excusedInfo2Title => 'Destpêk';
+
+  @override
+  String get excusedInfo2Body =>
+      'Li Îro, li ⋮ û paşê li “Rojên uzrê dest pê bike” bitikîne, an jî ji Mîheng › Rojên uzrê dest pê bike. Sedemê û roja yekem hilbijêre: îro, duh an dîrokeke berê. Di heman demê de tenê sedemek dikare berdewam be. Heke du sedem hebin, ya ku bêtir radiwestîne hilbijêre.';
+
+  @override
+  String get excusedInfo3Title => 'Dema uzra te heye';
+
+  @override
+  String get excusedInfo3Body =>
+      'Kirinên rawestiyayî li binê Îro di koma “Rawestiyayî” de kom dibin û bîranînên wan radiwestin. Her tiştê din wek asayî dixebite.';
+
+  @override
+  String get excusedInfo4Title => 'Heke tu kirineke rawestiyayî bikî';
+
+  @override
+  String get excusedInfo4Body =>
+      'Li “Min kir” û paşê li “Bihesibîne” bitikîne. Wek rojeke asayî tê hesibandin û rêzeya te dirêj dibe.';
+
+  @override
+  String get excusedInfo5Title => 'Dawî';
+
+  @override
+  String get excusedInfo5Body =>
+      'Li ser karta jorîn a Îro li “Bi dawî bike” bitikîne û hilbijêre ka kengî qediya. Heke di nîvê rojê de qediyabe, kirinên ku wê rojê hîn uzra te ji wan hebû nîşan bike. Yên mayî wek asayî tên hesibandin.';
+
+  @override
+  String get excusedInfo6Title => 'Çi radiweste';
+
+  @override
+  String get excusedInfo6Body =>
+      'Her sedem xwedî lîsteyeke taybet e, ku ji bo cara din tê parastin. Em ji bo “Heyz” û “Nifas” nimêj û rojiyê, ji bo “Nexweşî” û “Rêwîtî” rojî û nimêja înê, ji bo “Ducanî û şîrdan” jî rojiyê pêşniyar dikin. Her lîsteyê ji Mîheng › Rojên uzrê biguherîne. Pênc nimêjên rojane tenê ji bo “Heyz” û “Nifas” radiwestin. Guhertin li rojên uzrê yên borî jî tê sepandin.';
+
+  @override
+  String get excusedInfo7Title => 'Sedemên te yên taybet';
+
+  @override
+  String get excusedInfo7Body =>
+      'Ji binê lîsteya sedeman sedemekê bi nav û îkona xwe lê zêde bike. Heta tu hilnebijêrî, ji bo wê tiştek ranaweste. Sedemên ku hewce nakî ji ⋮ ya li kêleka sedemê veşêre.';
+
+  @override
+  String get excusedInfo8Title => 'Armanc';
+
+  @override
+  String get excusedInfo8Body =>
+      'Armanceke rawestiyayî jî li bendê dimîne: ji bo her roja uzrê, dema wê ya dawî rojekê paş ve diçe. Armancên bi dîrokan ve girêdayî, wek Remezanê, nikarin bên guhertin, ji ber vê yekê hedefa wan kêm dibe. Tu dikarî rojiyên Remezanê yên ji dest çûyî li “Girtina rojiyên qeza” zêde bikî.';
+
+  @override
+  String get excusedInfo9Title => 'Rojên uzrê yên borî';
+
+  @override
+  String get excusedInfo9Body =>
+      'Wan ji Mîheng › Rojên uzrê › Rojên uzrê yên borî bibîne, rast bike an lê zêde bike.';
+
+  @override
+  String get excusedInfo10Title => 'Nepenî';
+
+  @override
+  String get excusedInfo10Body =>
+      'Muhasaba rojên uzra te tu carî naşîne tu derê. Agahdarî tu carî behsa wan nakin û karta jorîn a Îro tu carî sedemê nabêje. Wek daneyên te yên din ên Muhasaba, ew di paşkopiyên ku tu çêdikî û di paşkopiya telefona te bi xwe de cih digirin.';
+
+  @override
+  String get excusedInfo11Title => 'Derbarê hukman de';
+
+  @override
+  String get excusedInfo11Body =>
+      'Muhasaba hukman nade. Li ser hin pirsan nêrînên zanayan cuda ne, wek xwendina Quranê di dema heyzê de, an jî kîjan nimêj farz dibin gava uzir di nîvê rojê de diqede. Li gorî mezheba xwe tevbigere û ji zanayekî ku jê bawer dikî bipirse.';
+
+  @override
+  String excusedNotCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText rojên uzrê nehatin hesibandin',
+      one: '$countText roja uzrê nehat hesibandin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedWaited(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText roj li bendê ma',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedLegend => 'Uzir';
+
+  @override
+  String get excusedChallengePill => 'Rawestiyayî · uzir';
+
+  @override
+  String excusedDaysAdded(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$countText roj ji ber uzrê',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedCameOff(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText rojên uzrê ji hedefê hatin derxistin',
+      one: '$countText roja uzrê ji hedefê hat derxistin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedTodayCounted => 'îro hat hesibandin';
+
+  @override
+  String get excusedPausesWhen => 'Dema uzir hebe radiweste';
+
+  @override
+  String get excusedNever => 'Tu carî';
 }

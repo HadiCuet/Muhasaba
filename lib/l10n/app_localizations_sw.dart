@@ -2421,4 +2421,768 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get challengeOutOfDays => 'Siku zilizobaki hazitoshi';
+
+  @override
+  String get excusedDays => 'Siku za udhuru';
+
+  @override
+  String get excusedReasonPeriod => 'Hedhi';
+
+  @override
+  String get excusedReasonPostpartum => 'Nifasi';
+
+  @override
+  String get excusedReasonIllness => 'Ugonjwa';
+
+  @override
+  String get excusedReasonTravel => 'Safari';
+
+  @override
+  String get excusedReasonPregnancy => 'Ujauzito na kunyonyesha';
+
+  @override
+  String get excusedMenuStart => 'Anza siku za udhuru';
+
+  @override
+  String get excusedMenuEnd => 'Maliza siku za udhuru';
+
+  @override
+  String get excusedMenuSettings => 'Mipangilio ya siku za udhuru';
+
+  @override
+  String excusedBannerTitle(String day) {
+    return 'Siku za udhuru · siku ya $day';
+  }
+
+  @override
+  String excusedBannerSince(String date) {
+    return 'Tangu $date';
+  }
+
+  @override
+  String get excusedBannerSinceToday => 'Tangu leo';
+
+  @override
+  String excusedPausedToday(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText zimesitishwa leo',
+      one: '$countText imesitishwa leo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedPrayersStayOn => 'swala zinaendelea';
+
+  @override
+  String get excusedEnd => 'Maliza';
+
+  @override
+  String get excusedPausedGroup => 'Zilizositishwa';
+
+  @override
+  String excusedCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText zimehesabiwa',
+      one: '$countText imehesabiwa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedShowLess => 'Onyesha kidogo';
+
+  @override
+  String get excusedRowHint =>
+      'Imesitishwa ukiwa na udhuru. Gusa “Nimeifanya” kama umeifanya.';
+
+  @override
+  String get excusedDidIt => 'Nimeifanya';
+
+  @override
+  String get excusedCountItToday => 'Ihesabu kwa leo?';
+
+  @override
+  String get excusedCountItDay => 'Ihesabu kwa siku hii?';
+
+  @override
+  String get excusedCountItBody =>
+      'Inaongeza kwenye mfululizo wako, kama siku ya kawaida.';
+
+  @override
+  String get excusedCountIt => 'Ihesabu';
+
+  @override
+  String get excusedNoLongerExcused => 'Udhuru umekwisha?';
+
+  @override
+  String excusedCountedSnack(String amal) {
+    return '$amal imehesabiwa kwa leo.';
+  }
+
+  @override
+  String get excusedCountedTag => 'Imehesabiwa';
+
+  @override
+  String get excusedUndo => 'Tendua';
+
+  @override
+  String get excusedTodayOnly =>
+      'Udhuru wa leo tu. Kesho kila kitu kitarudi kawaida.';
+
+  @override
+  String get excusedDayLine => 'Siku ya udhuru';
+
+  @override
+  String get excusedStartTitle => 'Anza siku za udhuru';
+
+  @override
+  String get excusedHowItWorks => 'Jinsi inavyofanya kazi';
+
+  @override
+  String get excusedReason => 'Sababu';
+
+  @override
+  String get excusedNewReason => 'Sababu mpya';
+
+  @override
+  String get excusedFirstDay => 'Siku ya kwanza ya udhuru';
+
+  @override
+  String get excusedToday => 'Leo';
+
+  @override
+  String get excusedYesterday => 'Jana';
+
+  @override
+  String get excusedPickDate => 'Chagua tarehe';
+
+  @override
+  String get excusedSuggestedSetup => 'Mpangilio uliopendekezwa';
+
+  @override
+  String get excusedSetupLastTime => 'Mpangilio wako wa mara iliyopita';
+
+  @override
+  String get excusedYourSetup => 'Mpangilio wako';
+
+  @override
+  String excusedAmalsPause(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'amali $countText zinasitishwa',
+      one: 'amali $countText inasitishwa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChange => 'Badilisha';
+
+  @override
+  String get excusedChoose => 'Chagua';
+
+  @override
+  String get excusedNothingPausesYet => 'Bado hakuna kinachositishwa';
+
+  @override
+  String get excusedChooseFirst =>
+      'Kwanza chagua kinachositishwa kwa sababu hii.';
+
+  @override
+  String get excusedSavedForNextTime => 'Imehifadhiwa kwa mara ijayo.';
+
+  @override
+  String get excusedStart => 'Anza';
+
+  @override
+  String excusedOverlaps(String range) {
+    return 'Inaingiliana na siku za udhuru za $range.';
+  }
+
+  @override
+  String excusedStartedSnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Amali $countText zimesitishwa. Mifululizo yako itakusubiri.',
+      one: 'Amali $countText imesitishwa. Mifululizo yako itakusubiri.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedWhatPauses => 'Kinachositishwa';
+
+  @override
+  String get excusedDone => 'Maliza';
+
+  @override
+  String get excusedCategoryHeader => 'Aina';
+
+  @override
+  String get excusedPauseHeader => 'Sitisha';
+
+  @override
+  String excusedStateAll(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Zote $countText zinasitishwa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedStateSome(num count, String countText, String totalText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText kati ya $totalText zinasitishwa',
+      one: '$countText kati ya $totalText inasitishwa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedStateNone => 'Hakuna inayositishwa';
+
+  @override
+  String excusedStateOne(String amal) {
+    return '$amal inasitishwa';
+  }
+
+  @override
+  String excusedAlwaysOn(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText zinaendelea daima',
+      one: '$countText inaendelea daima',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedChallenges => 'Changamoto';
+
+  @override
+  String get excusedLockedSnack =>
+      'Swala tano husitishwa kwa Hedhi na Nifasi pekee.';
+
+  @override
+  String get excusedNoteQuranPeriod =>
+      'Wanazuoni wametofautiana kuhusu kusoma Qurani wakati wa hedhi. Fuata madhehebu yako.';
+
+  @override
+  String get excusedNoteQuranPostpartum =>
+      'Wanazuoni wametofautiana kuhusu kusoma Qurani baada ya kujifungua. Fuata madhehebu yako.';
+
+  @override
+  String get excusedNoteSalahIllness =>
+      'Swala tano zinaendelea. Zikiswaliwa ukiwa umekaa au umelala, zinahesabiwa.';
+
+  @override
+  String get excusedNoteSalahTravel =>
+      'Swala tano zinaendelea. Zikifupishwa, zinahesabiwa.';
+
+  @override
+  String get excusedNoteSunnahTravel =>
+      'Wengi huacha swala za sunna safarini, isipokuwa Sunna ya Alfajiri na Witri.';
+
+  @override
+  String get excusedNoteSalahPregnancy =>
+      'Ujauzito na kunyonyesha ni udhuru wa kufunga, si wa kuswali.';
+
+  @override
+  String get excusedNoteSalahCustom =>
+      'Hedhi na Nifasi pekee ndizo husitisha swala tano.';
+
+  @override
+  String get excusedNew => 'MPYA';
+
+  @override
+  String excusedNowDay(String day) {
+    return 'Una udhuru · siku ya $day';
+  }
+
+  @override
+  String get excusedNotNow => 'Huna udhuru kwa sasa';
+
+  @override
+  String get excusedNotNowBody =>
+      'Siku zako za udhuru zinapoanza, anza hapa au kwenye menyu ya Leo. Amali zilizo hapa chini zinasitishwa, na hakuna kinachohesabiwa kuwa kimekosekana.';
+
+  @override
+  String excusedSince(String date) {
+    return 'tangu $date';
+  }
+
+  @override
+  String get excusedResetToSuggested => 'Rudisha mapendekezo';
+
+  @override
+  String get excusedHide => 'Ficha wakati wa kuanza';
+
+  @override
+  String get excusedShow => 'Onyesha wakati wa kuanza';
+
+  @override
+  String get excusedRename => 'Badilisha jina';
+
+  @override
+  String get excusedDeleteReason => 'Futa sababu';
+
+  @override
+  String get excusedEndFirst => 'Maliza siku za udhuru kwanza.';
+
+  @override
+  String get excusedHidden => 'Imefichwa';
+
+  @override
+  String get excusedHiddenLine =>
+      'Imefichwa wakati wa kuanza. Tumia menyu kuionyesha tena.';
+
+  @override
+  String excusedPauseForReason(num count, String countText, String reason) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Amali $countText zinasitishwa kwa $reason',
+      one: 'Amali $countText inasitishwa kwa $reason',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedNothingForReason(String reason) {
+    return 'Bado hakuna kinachositishwa kwa $reason';
+  }
+
+  @override
+  String get excusedSuggested => 'Imependekezwa';
+
+  @override
+  String get excusedResetSnack => 'Umerudi kwenye mpangilio uliopendekezwa.';
+
+  @override
+  String get excusedSavedAsYouGo =>
+      'Huhifadhiwa unapobadilisha na hutumika mara ijayo.';
+
+  @override
+  String get excusedChoicesReplace =>
+      'Chaguo zako zinachukua nafasi ya mapendekezo yetu.';
+
+  @override
+  String get excusedPast => 'Siku za udhuru zilizopita';
+
+  @override
+  String excusedPastSummary(num count, String countText, String range) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText zimerekodiwa · ya mwisho $range',
+      one: '$countText imerekodiwa · ya mwisho $range',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedNoneYet => 'Bado hakuna';
+
+  @override
+  String get excusedFooter => 'Arifa hazitaji kamwe siku za udhuru.';
+
+  @override
+  String excusedAddedSnack(String name) {
+    return '“$name” imeongezwa. Chagua kinachositishwa kwa sababu hii.';
+  }
+
+  @override
+  String excusedDeletedReasonSnack(String name) {
+    return '“$name” imefutwa.';
+  }
+
+  @override
+  String get excusedRenameReason => 'Badilisha jina la sababu';
+
+  @override
+  String get excusedName => 'Jina';
+
+  @override
+  String get excusedIcon => 'Ikoni';
+
+  @override
+  String get excusedMore => 'Zaidi';
+
+  @override
+  String get excusedCreate => 'Unda';
+
+  @override
+  String get excusedNameTaken => 'Tayari una sababu yenye jina hili.';
+
+  @override
+  String get excusedChooseIcon => 'Chagua ikoni';
+
+  @override
+  String get excusedIconsHealth => 'Afya';
+
+  @override
+  String get excusedIconsTravel => 'Safari';
+
+  @override
+  String get excusedIconsFamily => 'Familia na nyumbani';
+
+  @override
+  String get excusedIconsStudy => 'Masomo na kazi';
+
+  @override
+  String get excusedIconsRest => 'Mapumziko na hisia';
+
+  @override
+  String get excusedIconsWorship => 'Ibada';
+
+  @override
+  String get excusedIconsNature => 'Maumbile';
+
+  @override
+  String get excusedEndTitle => 'Maliza siku za udhuru';
+
+  @override
+  String excusedEndSubtitle(String reason, String day, String date) {
+    return '$reason · siku ya $day · tangu $date';
+  }
+
+  @override
+  String get excusedWhenEnded => 'Udhuru uliisha lini?';
+
+  @override
+  String get excusedWhichToday => 'Ulikuwa na udhuru kwa zipi leo?';
+
+  @override
+  String get excusedWhichYesterday => 'Ulikuwa na udhuru kwa zipi jana?';
+
+  @override
+  String excusedWhichOn(String date) {
+    return 'Ulikuwa na udhuru kwa zipi tarehe $date?';
+  }
+
+  @override
+  String get excusedEndNote =>
+      'Madhehebu yametofautiana kuhusu swala zinazowajibika udhuru unapoisha katikati ya siku. Fuata madhehebu yako.';
+
+  @override
+  String get excusedAllCountToday => 'Leo kila kitu kinahesabiwa kama kawaida.';
+
+  @override
+  String get excusedAllCountYesterday =>
+      'Jana kila kitu kinahesabiwa kama kawaida.';
+
+  @override
+  String excusedAllCountOn(String date) {
+    return 'Tarehe $date kila kitu kinahesabiwa kama kawaida.';
+  }
+
+  @override
+  String get excusedWontCount => 'Hazitahesabiwa kuwa zimekosekana:';
+
+  @override
+  String get excusedCountToday => 'Zinahesabiwa kama kawaida leo:';
+
+  @override
+  String get excusedCountYesterday => 'Zinahesabiwa kama kawaida jana:';
+
+  @override
+  String excusedCountOn(String date) {
+    return 'Zinahesabiwa kama kawaida tarehe $date:';
+  }
+
+  @override
+  String get excusedNothingMissedToday =>
+      'Hakuna cha leo kinachohesabiwa kuwa kimekosekana.';
+
+  @override
+  String get excusedNothingMissedYesterday =>
+      'Hakuna cha jana kinachohesabiwa kuwa kimekosekana.';
+
+  @override
+  String excusedNothingMissedOn(String date) {
+    return 'Hakuna cha tarehe $date kinachohesabiwa kuwa kimekosekana.';
+  }
+
+  @override
+  String get excusedTodayNormal => 'Leo inahesabiwa kama siku ya kawaida.';
+
+  @override
+  String get excusedDaysAfterNormal =>
+      'Siku zinazofuata zinahesabiwa kama kawaida.';
+
+  @override
+  String get excusedListSeparator => ', ';
+
+  @override
+  String excusedListAnd(String items, String last) {
+    return '$items na $last';
+  }
+
+  @override
+  String excusedRamadanOffer(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Siku $countText za udhuru zimetolewa kwenye lengo lake. Unaweza kuziongeza kwenye funga zako za kulipa.',
+      one:
+          'Siku $countText ya udhuru imetolewa kwenye lengo lake. Unaweza kuiongeza kwenye funga zako za kulipa.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedRamadanAdd(String countText, String title) {
+    return 'Ongeza $countText kwenye “$title”';
+  }
+
+  @override
+  String excusedRamadanAdded(String title) {
+    return 'Imeongezwa kwenye “$title”';
+  }
+
+  @override
+  String get excusedEndedSnack =>
+      'Siku za udhuru zimeisha. Leo kila kitu kinahesabiwa kama kawaida.';
+
+  @override
+  String excusedEndedOneSnack(String amal) {
+    return 'Siku za udhuru zimeisha. $amal inabaki imesitishwa kwa leo.';
+  }
+
+  @override
+  String excusedEndedManySnack(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Siku za udhuru zimeisha. Amali $countText zinabaki zimesitishwa kwa leo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedEndedEarlierSnack =>
+      'Siku za udhuru zimeisha. Leo inahesabiwa kama kawaida.';
+
+  @override
+  String get excusedPastEmpty => 'Bado hakuna siku za udhuru.';
+
+  @override
+  String excusedRangeNow(String start) {
+    return '$start – sasa';
+  }
+
+  @override
+  String excusedDayCount(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'siku $countText',
+      one: 'siku $countText',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedDaysSoFar(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'siku $countText hadi sasa',
+      one: 'siku $countText hadi sasa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedAddDays => 'Ongeza siku';
+
+  @override
+  String get excusedEditTitle => 'Hariri siku za udhuru';
+
+  @override
+  String get excusedAddTitle => 'Ongeza siku za udhuru';
+
+  @override
+  String get excusedFirstDayLabel => 'Siku ya kwanza';
+
+  @override
+  String get excusedLastDayLabel => 'Siku ya mwisho';
+
+  @override
+  String get excusedStillGoing => 'Bado inaendelea';
+
+  @override
+  String get excusedEndNow => 'Maliza sasa';
+
+  @override
+  String get excusedDelete => 'Futa';
+
+  @override
+  String get excusedDeletedSnack => 'Imefutwa.';
+
+  @override
+  String get excusedSavedSnack => 'Imehifadhiwa.';
+
+  @override
+  String get excusedPreviousDay => 'Siku iliyotangulia';
+
+  @override
+  String get excusedNextDay => 'Siku inayofuata';
+
+  @override
+  String get excusedInfoTitle => 'Jinsi siku za udhuru zinavyofanya kazi';
+
+  @override
+  String get excusedInfoIntro =>
+      'Ukiwa na udhuru wa baadhi ya ibada, amali zako zinaweza kusitishwa. Siku zilizositishwa hazihesabiwi kuwa zimekamilika wala zimekosekana, hivyo mifululizo yako inakusubiri.';
+
+  @override
+  String get excusedInfo1Title => 'Wakati wa kuitumia';
+
+  @override
+  String get excusedInfo1Body =>
+      'Unapokuwa na udhuru wa baadhi ya ibada: wakati wa hedhi, baada ya kujifungua, ukiwa mgonjwa au msafiri, au ukiwa mjamzito au unanyonyesha.';
+
+  @override
+  String get excusedInfo2Title => 'Anza';
+
+  @override
+  String get excusedInfo2Body =>
+      'Kwenye Leo, gusa ⋮ kisha “Anza siku za udhuru”, au anza kutoka Mipangilio › Siku za udhuru. Chagua sababu na siku ya kwanza: leo, jana au tarehe ya awali. Sababu moja tu inaweza kuendelea kwa wakati mmoja. Zikiwa mbili zinahusika, chagua ile inayositisha zaidi.';
+
+  @override
+  String get excusedInfo3Title => 'Ukiwa na udhuru';
+
+  @override
+  String get excusedInfo3Body =>
+      'Amali zilizositishwa hukusanywa katika kikundi kimoja cha “Zilizositishwa” chini ya Leo, na vikumbusho vyake husimama. Kila kitu kingine hufanya kazi kama kawaida.';
+
+  @override
+  String get excusedInfo4Title => 'Ukifanya amali iliyositishwa';
+
+  @override
+  String get excusedInfo4Body =>
+      'Gusa “Nimeifanya”, kisha “Ihesabu”. Inahesabiwa kama siku ya kawaida, na mfululizo wako unaongezeka.';
+
+  @override
+  String get excusedInfo5Title => 'Maliza';
+
+  @override
+  String get excusedInfo5Body =>
+      'Gusa “Maliza” kwenye bango la Leo kisha uchague ulipoisha. Kama uliisha katikati ya siku, weka alama kwenye amali ambazo bado ulikuwa na udhuru siku hiyo. Zilizobaki zinahesabiwa kama kawaida.';
+
+  @override
+  String get excusedInfo6Title => 'Kinachositishwa';
+
+  @override
+  String get excusedInfo6Body =>
+      'Kila sababu ina orodha yake, inayohifadhiwa kwa mara ijayo. Tunapendekeza swala na funga kwa Hedhi na Nifasi, funga na Swala ya Ijumaa kwa Ugonjwa na Safari, na funga kwa Ujauzito na kunyonyesha. Badilisha orodha yoyote katika Mipangilio › Siku za udhuru. Swala tano husitishwa kwa Hedhi na Nifasi pekee. Mabadiliko yanahusu pia siku zako za udhuru zilizopita.';
+
+  @override
+  String get excusedInfo7Title => 'Sababu zako mwenyewe';
+
+  @override
+  String get excusedInfo7Body =>
+      'Ongeza moja yenye jina na ikoni yako mwenyewe kutoka chini ya orodha ya sababu. Hakuna kinachositishwa kwa sababu hiyo hadi uchague. Ficha sababu usizohitaji kupitia ⋮ kando ya sababu.';
+
+  @override
+  String get excusedInfo8Title => 'Changamoto';
+
+  @override
+  String get excusedInfo8Body =>
+      'Changamoto iliyositishwa nayo husubiri: muda wake wa mwisho unasogezwa mbele siku moja kwa kila siku ya udhuru. Changamoto zinazofungamana na tarehe, kama Ramadhani, haziwezi kusogezwa, kwa hivyo malengo yao hupungua badala yake. Unaweza kuongeza funga za Ramadhani ulizokosa kwenye “Lipa funga ulizokosa”.';
+
+  @override
+  String get excusedInfo9Title => 'Siku za udhuru zilizopita';
+
+  @override
+  String get excusedInfo9Body =>
+      'Ziangalie, zirekebishe au ziongeze katika Mipangilio › Siku za udhuru › Siku za udhuru zilizopita.';
+
+  @override
+  String get excusedInfo10Title => 'Faragha';
+
+  @override
+  String get excusedInfo10Body =>
+      'Muhasaba haitumi siku zako za udhuru popote. Arifa hazizitaji kamwe, na bango la Leo halisemi kamwe sababu. Kama data yako nyingine ya Muhasaba, zimo kwenye nakala rudufu unazounda na kwenye nakala rudufu ya simu yako yenyewe.';
+
+  @override
+  String get excusedInfo11Title => 'Kuhusu hukumu';
+
+  @override
+  String get excusedInfo11Body =>
+      'Muhasaba haitoi hukumu. Wanazuoni wametofautiana katika baadhi ya masuala, kama kusoma Qurani wakati wa hedhi, au swala zipi zinawajibika udhuru unapoisha katikati ya siku. Fuata madhehebu yako, na muulize mwanazuoni unayemwamini.';
+
+  @override
+  String excusedNotCounted(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Siku $countText za udhuru hazikuhesabiwa',
+      one: 'Siku $countText ya udhuru haikuhesabiwa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedWaited(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'umesubiri siku $countText',
+      one: 'umesubiri siku $countText',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedLegend => 'Udhuru';
+
+  @override
+  String get excusedChallengePill => 'Imesitishwa · udhuru';
+
+  @override
+  String excusedDaysAdded(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+siku $countText za udhuru',
+      one: '+siku $countText ya udhuru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String excusedCameOff(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Siku $countText za udhuru zimetolewa kwenye lengo',
+      one: 'Siku $countText ya udhuru imetolewa kwenye lengo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get excusedTodayCounted => 'leo imehesabiwa';
+
+  @override
+  String get excusedPausesWhen => 'Husitishwa ukiwa na udhuru';
+
+  @override
+  String get excusedNever => 'Kamwe';
 }

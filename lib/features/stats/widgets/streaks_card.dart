@@ -9,11 +9,15 @@ class StreaksCard extends StatelessWidget {
     required this.currentStreak,
     required this.longestStreak,
     required this.totalCompletedDays,
+    this.waitedDays = 0,
   });
 
   final int currentStreak;
   final int longestStreak;
   final int totalCompletedDays;
+
+  /// Excused days the current streak waited over.
+  final int waitedDays;
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +33,9 @@ class StreaksCard extends StatelessWidget {
                 icon: '\u{1F525}', // fire
                 value: currentStreak,
                 label: l.statsCurrentStreak,
+                note: currentStreak > 0 && waitedDays > 0
+                    ? l.excusedWaited(waitedDays, lnum(context, waitedDays))
+                    : null,
               ),
             ),
             const SizedBox(width: 8),
@@ -59,11 +66,15 @@ class _StreakBox extends StatelessWidget {
     required this.icon,
     required this.value,
     required this.label,
+    this.note,
   });
 
   final String icon;
   final int value;
   final String label;
+
+  /// A line under the label, shown with a pause sign.
+  final String? note;
 
   @override
   Widget build(BuildContext context) {
@@ -95,6 +106,30 @@ class _StreakBox extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
+          if (note != null) ...[
+            const SizedBox(height: 4),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.pause_rounded,
+                  size: 12,
+                  color: theme.colorScheme.primary,
+                ),
+                const SizedBox(width: 2),
+                Flexible(
+                  child: Text(
+                    note!,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: theme.colorScheme.primary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ],
+            ),
+          ],
         ],
       ),
     );
