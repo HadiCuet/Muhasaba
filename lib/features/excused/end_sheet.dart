@@ -54,8 +54,9 @@ class _EndSheetState extends ConsumerState<_EndSheet> {
   var _ticked = <int>{};
   var _busy = false;
 
-  /// Days to add to "Make up missed fasts" when the stretch ends.
-  int? _makeUp;
+  /// Add the Ramadan offer's days to "Make up missed fasts" when the stretch
+  /// ends, counted for the end day chosen by then.
+  var _addMakeUp = false;
 
   DateTime _day(DateTime today) => switch (_endDay) {
     _EndDay.today => today,
@@ -136,6 +137,7 @@ class _EndSheetState extends ConsumerState<_EndSheet> {
     required DateTime day,
     required DateTime today,
     required List<AmalRow> candidates,
+    required int? makeUp,
   }) async {
     if (_busy) return;
     setState(() => _busy = true);
@@ -161,7 +163,6 @@ class _EndSheetState extends ConsumerState<_EndSheet> {
       );
     }
 
-    final makeUp = _makeUp;
     await container
         .read(excuseRepositoryProvider)
         .end(
@@ -169,7 +170,9 @@ class _EndSheetState extends ConsumerState<_EndSheet> {
           lastDay: day,
           excusedOnLastDay: {for (final a in ticked) a.id},
         );
-    if (makeUp != null) await _addToMakeUp(container, makeUp, l, today);
+    if (_addMakeUp && makeUp != null) {
+      await _addToMakeUp(container, makeUp, l, today);
+    }
     final counting = widget.countingAmal;
     // One that needs an option picked is left for its row, where the options
     // show again once the stretch has ended.
@@ -305,8 +308,8 @@ class _EndSheetState extends ConsumerState<_EndSheet> {
             _RamadanOffer(
               title: offer.$1,
               count: offer.$2,
-              added: _makeUp != null,
-              onAdd: () => setState(() => _makeUp = offer.$2),
+              added: _addMakeUp,
+              onAdd: () => setState(() => _addMakeUp = true),
             ),
           ],
           const SizedBox(height: 20),
@@ -323,6 +326,7 @@ class _EndSheetState extends ConsumerState<_EndSheet> {
                       day: day,
                       today: today,
                       candidates: candidates,
+                      makeUp: offer?.$2,
                     ),
               child: Text(l.excusedEnd),
             ),
