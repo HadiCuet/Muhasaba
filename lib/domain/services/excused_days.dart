@@ -54,6 +54,7 @@ class ChallengeExcuse {
     this.excusedBeforeToday = 0,
     this.pausedToday = false,
     this.countedToday = false,
+    this.allExcused = false,
   });
 
   /// The deadline after moving it back; the stored one for date-bound
@@ -75,6 +76,10 @@ class ChallengeExcuse {
 
   /// Today would be excused, but progress was logged.
   final bool countedToday;
+
+  /// Every day of a date-bound window was excused and nothing was logged, so
+  /// once it closes it ends quietly: neither missed nor finished.
+  final bool allExcused;
 }
 
 /// The one rule for what is excused (§6), shared by Today, every stat,
@@ -254,10 +259,13 @@ class ExcusedDays {
     var end = stored;
     var target = c.target;
     var added = 0;
+    var allExcused = false;
     if (stored != null) {
       if (isDateBound(c)) {
-        final cut = math.max(0, countBefore(stored) - spareDays(c));
+        final inWindow = countBefore(stored);
+        final cut = math.max(0, inWindow - spareDays(c));
         target = math.max(1, c.target - cut);
+        allExcused = inWindow >= stored.difference(c.startDate).inDays;
       } else {
         var moved = stored;
         while (true) {
@@ -286,6 +294,7 @@ class ExcusedDays {
       excusedBeforeToday: excused - (listedToday && !loggedToday ? 1 : 0),
       pausedToday: listedToday && !loggedToday,
       countedToday: listedToday && loggedToday,
+      allExcused: allExcused,
     );
   }
 

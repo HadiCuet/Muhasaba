@@ -192,6 +192,9 @@ class ChallengeCard extends StatelessWidget {
   }
 
   String _progressLine(BuildContext context, AppLocalizations l) {
+    if (view.isPast && (view.excuse?.allExcused ?? false)) {
+      return l.excusedChallengePill;
+    }
     final done = lnum(context, view.progress);
     final target = lnum(context, view.target);
     final base = switch (view.row.mode) {

@@ -32,6 +32,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen>
   late final TabController _tabs;
   bool _promptShown = false;
   bool _promptPending = false;
+  final _endedQuietly = <int>{};
   int _tourCheckedEpoch = -1;
   // Local copy so a drag-reorder updates synchronously (smooth drop); the DB
   // write flows back through the stream and is reconciled in place.
@@ -317,17 +318,31 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen>
   /// cannot open over it. A frame-scoped flag would not hold: the views stream
   /// composes two Drift streams, so more builds land while the dialog is open.
   void _maybePrompt(List<ChallengeView> views) {
-    if (_promptShown) return;
     final expired = views.where(
       (v) =>
           v.row.status == ChallengeStatus.active &&
           !v.row.expiryHandled &&
           v.pace.state == PaceState.expired,
     );
-    if (expired.isEmpty) return;
+    final quiet = [
+      for (final v in expired)
+        if ((v.excuse?.allExcused ?? false) && _endedQuietly.add(v.row.id))
+          v.row.id,
+    ];
+    if (quiet.isNotEmpty) {
+      final repo = ref.read(challengeRepositoryProvider);
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        for (final id in quiet) {
+          await repo.markEnded(id);
+        }
+      });
+    }
+    if (_promptShown) return;
+    final toAsk = expired.where((v) => !(v.excuse?.allExcused ?? false));
+    if (toAsk.isEmpty) return;
     _promptShown = true;
     _promptPending = true;
-    final first = expired.first;
+    final first = toAsk.first;
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
       await showExpiryPrompt(context, ref, first);

@@ -238,7 +238,7 @@ class _ChallengeDetailScreenState extends ConsumerState<ChallengeDetailScreen> {
     ChallengeView view,
   ) {
     final excuse = view.excuse;
-    if (excuse == null) return null;
+    if (excuse == null || excuse.allExcused) return null;
     final parts = [
       if (excuse.pausedToday) l.excusedChallengePill,
       if (excuse.addedDays > 0)
@@ -258,6 +258,7 @@ class _ChallengeDetailScreenState extends ConsumerState<ChallengeDetailScreen> {
     AppLocalizations l,
     ChallengeView view,
   ) {
+    if (view.excuse?.allExcused ?? false) return l.excusedChallengePill;
     final done = lnum(context, view.progress);
     final target = lnum(context, view.target);
     return switch (view.row.mode) {
