@@ -216,6 +216,7 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
     final theme = Theme.of(context);
     final isDone = row.isCompleted;
     final pausedIdle = row.isPausedIdle;
+    final pausedLook = row.paused && !isDone;
 
     // Progressive tint: lerp surface → primaryContainer by progress ratio.
     final progress01 = row.fraction;
@@ -237,7 +238,11 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
         : amal.isSimple
         ? '$title, ${isDone ? l.completed : l.notCompleted}'
         : '$title, ${l.progressOf(lnum(context, row.progress), lnum(context, amal.target))}';
-    if (pausedIdle) semanticsLabel = '$title, ${l.excusedPausedGroup}';
+    if (pausedIdle) {
+      semanticsLabel = '$title, ${l.excusedPausedGroup}';
+    } else if (pausedLook) {
+      semanticsLabel = '$semanticsLabel, ${l.excusedPausedGroup}';
+    }
     if (row.isCounted) {
       semanticsLabel = '$semanticsLabel, ${l.excusedCountedTag}';
     }
@@ -276,7 +281,7 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
         button: true,
         child: Card(
           color: pausedIdle ? theme.colorScheme.surface : cardColor,
-          shape: pausedIdle
+          shape: pausedLook
               ? DashedBorder(
                   color: theme.colorScheme.outline,
                   borderRadius: BorderRadius.circular(12),
@@ -340,7 +345,7 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
                                   _StreakBadge(
                                     streak: widget.streak!,
                                     row: row,
-                                    paused: pausedIdle,
+                                    paused: pausedLook,
                                   ),
                                 ],
                                 if (row.isCounted) ...[
