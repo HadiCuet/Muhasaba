@@ -1,6 +1,6 @@
 JazakAllah for using Muhasaba.
 
-• Insights now counts each amal from the day you added it, so a new amal no longer lowers your overall rate or breaks your streak.
-• This week and this month count only the days so far, so a good week reads as one.
-• The New amal button now stands out clearly over completed amals.
-• Ready for iPhone Duo.
+• New: Excused days. When you're excused from some worship (during a period, after childbirth, while ill or travelling, or while pregnant or nursing), your amals can pause. Paused days count as neither done nor missed, so your streaks wait for you.
+• Start it from the ⋮ menu on Today or in Settings › Excused days. Each reason keeps its own list of what pauses, and you can add your own.
+• Reminders for paused amals stop. Paused challenges wait too: the deadline moves back a day for each excused day, and for date-bound ones like Ramadan the target gets smaller instead.
+• It all stays on your phone, and notifications never mention it.

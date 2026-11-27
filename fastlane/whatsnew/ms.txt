@@ -1,6 +1,6 @@
 JazakAllah kerana menggunakan Muhasabah.
 
-• Statistik kini mengira setiap amal mulai hari amal itu ditambah, jadi amal baharu tidak lagi menurunkan kadar penyelesaian keseluruhan atau memutuskan rentetan anda.
-• "Minggu Ini" dan "Bulan Ini" kini hanya mengira hari yang sudah berlalu, jadi minggu yang baik tidak lagi kelihatan lebih teruk.
-• Butang Amal baharu kini jelas kelihatan di atas amal yang sudah selesai.
-• Sedia untuk iPhone Duo.
+• Baharu: Hari uzur. Apabila anda uzur daripada sebahagian ibadah (ketika haid, selepas bersalin, ketika sakit atau musafir, atau ketika hamil atau menyusukan anak), amal anda boleh dijeda. Hari yang dijeda tidak dikira selesai mahupun terlepas, jadi rentetan anda menunggu anda.
+• Mulakan dari menu ⋮ di Hari Ini atau di Tetapan › Hari uzur. Setiap sebab ada senarai sendiri tentang apa yang dijeda, dan anda boleh menambah sebab anda sendiri.
+• Peringatan untuk amal yang dijeda berhenti. Cabaran yang dijeda juga menunggu: had masanya dilanjutkan sehari bagi setiap hari uzur, dan bagi cabaran yang terikat pada tarikh seperti Ramadan, sasarannya pula dikurangkan.
+• Semuanya kekal dalam telefon anda, dan notifikasi tidak pernah menyebutnya.

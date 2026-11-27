@@ -1,6 +1,6 @@
 Muhasebe'yi kullandığınız için Allah razı olsun.
 
-• İstatistik artık her ameli eklendiği günden itibaren sayıyor; yeni bir amel eklemek genel tamamlanma oranınızı düşürmüyor, serinizi de bozmuyor.
-• "Bu Hafta" ve "Bu Ay" artık yalnızca geçen günleri sayıyor; iyi geçen bir hafta artık olduğundan kötü görünmüyor.
-• "Yeni amel" düğmesi tamamlanan amellerin üzerinde artık net biçimde seçiliyor.
-• iPhone Duo için hazır.
+• Yeni: Mazeretli günler. Bazı ibadetlerden mazeretli olduğunuzda (âdet hâlinde, lohusalık döneminde, hastayken ya da yolculuktayken, hamilelik veya emzirme döneminde) amelleriniz duraklatılabilir. Duraklatılan günler ne yapılmış ne de kaçırılmış sayılır; böylece serileriniz sizi bekler.
+• Bugün ekranındaki ⋮ menüsünden ya da Ayarlar › Mazeretli günler bölümünden başlatın. Her mazeretin neyin duraklatılacağına dair kendi listesi vardır; kendi mazeretlerinizi de ekleyebilirsiniz.
+• Duraklatılan amellerin hatırlatıcıları durur. Duraklatılan hedefler de bekler: her mazeretli gün için bitiş tarihi bir gün ertelenir; Ramazan gibi belirli tarihlere bağlı hedeflerde ise hedef sayısı küçülür.
+• Hepsi telefonunuzda kalır ve bildirimlerde bundan asla bahsedilmez.

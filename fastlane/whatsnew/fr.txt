@@ -1,6 +1,6 @@
 Qu'Allah vous récompense d'utiliser Muhasaba.
 
-• Les Statistiques comptent désormais chaque amal à partir du jour où vous l'avez ajouté : un nouvel amal ne fait plus baisser votre taux d'accomplissement global ni ne casse votre série.
-• « Cette semaine » et « Ce mois-ci » ne comptent plus que les jours écoulés : une bonne semaine ne paraît plus moins bonne qu'elle ne l'est.
-• Le bouton « Nouvel amal » se détache désormais nettement au-dessus des amals accomplis.
-• Prêt pour l'iPhone Duo.
+• Nouveau : les jours de dispense. Pendant une dispense de certains actes d'adoration (pendant les règles, après l'accouchement, en cas de maladie ou de voyage, ou pendant la grossesse ou l'allaitement), vos amals peuvent se mettre en pause. Les jours en pause ne comptent ni comme accomplis ni comme manqués : vos séries vous attendent.
+• Lancez-les depuis le menu ⋮ d'Aujourd'hui ou dans Paramètres › Jours de dispense. Chaque motif garde sa propre liste de ce qui se met en pause, et vous pouvez ajouter vos propres motifs.
+• Les rappels des amals en pause s'arrêtent. Les défis en pause attendent eux aussi : leur échéance recule d'un jour pour chaque jour de dispense et, pour ceux liés à des dates comme le Ramadan, c'est l'objectif qui diminue.
+• Tout reste sur votre téléphone, et les notifications n'en parlent jamais.

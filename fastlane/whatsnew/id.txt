@@ -1,6 +1,6 @@
 JazakAllah telah menggunakan Muhasabah.
 
-• Statistik kini menghitung setiap amal sejak hari amal itu ditambahkan, jadi amal baru tidak lagi menurunkan tingkat penyelesaian keseluruhan atau memutus runtunan Anda.
-• "Minggu Ini" dan "Bulan Ini" kini hanya menghitung hari yang sudah berlalu, jadi minggu yang baik tidak lagi tampak lebih buruk.
-• Tombol Amal baru kini terlihat jelas di atas amal yang sudah selesai.
-• Siap untuk iPhone Duo.
+• Baru: Hari berhalangan. Saat Anda berhalangan untuk sebagian ibadah (ketika haid, setelah melahirkan, saat sakit atau dalam perjalanan, atau saat hamil atau menyusui), amal Anda bisa dijeda. Hari yang dijeda tidak dihitung selesai maupun terlewat, jadi runtunan Anda menunggu Anda.
+• Mulai dari menu ⋮ di Hari Ini atau di Pengaturan › Hari berhalangan. Setiap alasan punya daftar sendiri tentang apa yang dijeda, dan Anda bisa menambahkan alasan sendiri.
+• Pengingat untuk amal yang dijeda berhenti. Tantangan yang dijeda juga menunggu: batas waktunya diundur satu hari untuk setiap hari berhalangan, dan untuk tantangan yang terikat tanggal seperti Ramadan, targetnya yang dikurangi.
+• Semuanya tetap di ponsel Anda, dan notifikasi tidak pernah menyebutnya.

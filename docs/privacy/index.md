@@ -1,24 +1,26 @@
 ---
 layout: default
 title: Privacy Policy for Muhasaba
-description: Effective 11 September 2026
+description: Effective 28 November 2026
 permalink: /privacy/
 ---
 
-**Effective date:** 11 September 2026
-**Last updated:** 11 September 2026
-**Version:** 1.2
+**Effective date:** 28 November 2026
+**Last updated:** 28 November 2026
+**Version:** 1.3
 
 ---
 
 ## 0. Plain-language summary (TL;DR)
 
-Muhasaba is a local-first personal deen tracker. **Everything you enter in the app — your amals, completions, notes, categories, and settings — stays on your device.** We do not have a server that stores your content, and we cannot read it.
+Muhasaba is a local-first personal deen tracker. **Everything you enter in the app — your amals, completions, notes, categories, excused days, and settings — stays on your device.** We do not have a server that stores your content, and we cannot read it.
 
 In release builds of the app, we collect two kinds of anonymous diagnostic data through Google's Firebase service:
 
 1. **Usage analytics** — which buttons you tap and which screens you open (event names only, no user content). This helps us understand how the app is used and what to improve.
 2. **Crash reports** — technical information when the app crashes, so we can fix bugs.
+
+Excused days are never part of this: their screens and actions send no analytics, and notifications never mention them.
 
 We do not know who you are. We do not collect your name, email, phone number, precise location, contacts, photos, or any advertising identifier. We do not sell or share your data with advertisers. We do not profile you, target you with ads, or combine your data with other sources.
 
@@ -79,7 +81,10 @@ The app stores the following locally in an SQLite database on your device, using
 | Hidden-day markers (transient) | Device SQLite (`HiddenDays` table) | No |
 | Challenges: title, icon, mode (count or day-streak), target, step size, unit, category, reminder time, start/end dates, status, timestamps | Device SQLite (`Challenges` table) | No |
 | Challenge daily entries: the date and the amount you logged on it | Device SQLite (`ChallengeEntries` table) | No |
-| App settings: locale, theme, rollover hour, start-of-week, view mode, reminder preferences, and flags for whether you have seen the first-run walkthrough | Device SQLite (`SettingsKv` table) | No |
+| Excused days: the built-in reasons and any you create (name and icon), what each reason pauses, each stretch's first and last day, and which amals stayed paused on a stretch's last day | Device SQLite (`ExcuseReasons`, `ExcuseAmalPauses`, `ExcuseChallengePauses`, `ExcusedSpans`, `ExcusedSpanLastDay` tables) | No |
+| App settings: locale, theme, rollover hour, start-of-week, view mode, reminder preferences, the excused-days reason you used last, and flags for whether you have seen the first-run walkthrough and the Excused days screen | Device SQLite (`SettingsKv` table) | No |
+
+Excused days can reveal health-related information, such as a period, childbirth, illness or pregnancy. They are stored only on your device like the rest of your content, and we never receive them.
 
 Your device's operating system may back up the app's local data to iCloud (iOS) or Google Drive (Android) as part of **OS-level backups you control in system settings**. Those backups are governed by Apple's or Google's terms and are outside our access. You can disable them in your device settings.
 
@@ -97,6 +102,8 @@ In release builds of the app, we use **Google Firebase Analytics** (provided by 
 - **Navigation & filters** — day and tab selection in Insights, and filter changes there.
 - **Support actions** — rate-the-app, contact-us, report-bug, feature-request.
 - **Notification permission outcome** — whether you granted or denied the OS notification prompt.
+
+**Excused days are never logged.** Starting or ending excused days, changing what pauses, and opening the Excused days screens send no event, parameter or user property, and those screens are left out of screen tracking. Counting a paused amal logs exactly what an ordinary tick logs.
 
 Each event carries at most a handful of categorical parameters (e.g. `frequency: daily`, `theme_mode: light`). **No free-form text** — amal titles, category names, notes, etc. — is ever included. The complete, up-to-date list of event names and parameters is available on request at mukashi.dev@gmail.com.
 
@@ -175,7 +182,7 @@ For the avoidance of doubt, Muhasaba does **not** collect, process, or have acce
 
 | Data | Purpose | Why it is necessary |
 | --- | --- | --- |
-| Local content (amals, completions, notes, settings) | To provide the app's core functionality | Without it, the app cannot show you your tracker |
+| Local content (amals, completions, notes, excused days, settings) | To provide the app's core functionality | Without it, the app cannot show you your tracker |
 | Firebase Analytics events and properties | To understand aggregate usage patterns, prioritise improvements, detect regressions (for example, if a feature suddenly stops being used) | Product improvement |
 | Firebase Crashlytics reports | To detect, diagnose, and fix bugs and crashes | App stability |
 | Support emails | To respond to your question, bug report, or feature request | Customer support |
@@ -238,7 +245,7 @@ You may request a copy of the relevant transfer mechanisms by contacting us.
 
 | Data | Retention period |
 | --- | --- |
-| Local content on your device (amals, completions, notes, settings) | Until you delete it or uninstall the app. Uninstalling the app removes the local database. |
+| Local content on your device (amals, completions, notes, excused days, settings) | Until you delete it or uninstall the app. Uninstalling the app removes the local database. |
 | Firebase Analytics events | Google retains event-level data for **2 months** by default (our configured setting); aggregated reports may be retained longer by Google per its own policies |
 | Firebase Analytics user-property values (`app_language`, `theme_mode`) | Until you uninstall and reinstall (which resets the app-instance ID), or until Google's own retention window expires |
 | Firebase Crashlytics crash reports | Google retains Crashlytics data for **90 days** per its standard configuration |
