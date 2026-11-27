@@ -2720,6 +2720,16 @@ class AppLocalizationsTg extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return 'Аз $date оғоз мешавад';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return 'Рӯзҳои узр аз $date оғоз мешаванд.';
+  }
+
+  @override
   String get excusedResetToSuggested => 'Пешниҳодро барқарор кардан';
 
   @override

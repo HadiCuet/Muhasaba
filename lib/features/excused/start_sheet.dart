@@ -64,11 +64,12 @@ class _StartSheetState extends ConsumerState<_StartSheet> {
   Future<void> _pickDate(DateTime today) async {
     final initial = _picked ?? today.subtract(const Duration(days: 2));
     final first = today.subtract(const Duration(days: 60));
+    final last = today.add(const Duration(days: kExcusedPlanAheadDays));
     final picked = await showDatePicker(
       context: context,
       initialDate: DateTime(initial.year, initial.month, initial.day),
       firstDate: DateTime(first.year, first.month, first.day),
-      lastDate: DateTime(today.year, today.month, today.day),
+      lastDate: DateTime(last.year, last.month, last.day),
     );
     if (picked == null || !mounted) return;
     setState(() {
@@ -110,10 +111,9 @@ class _StartSheetState extends ConsumerState<_StartSheet> {
     if (_busy) return;
     setState(() => _busy = true);
     final l = AppLocalizations.of(context);
-    final message = l.excusedStartedSnack(
-      pausedCount,
-      lnum(context, pausedCount),
-    );
+    final message = firstDay.isAfter(today)
+        ? l.excusedPlannedSnack(weekdayDate(context, firstDay))
+        : l.excusedStartedSnack(pausedCount, lnum(context, pausedCount));
     final container = ProviderScope.containerOf(context, listen: false);
     await ref
         .read(excuseRepositoryProvider)
@@ -160,12 +160,7 @@ class _StartSheetState extends ConsumerState<_StartSheet> {
 
     final overlap = reason == null
         ? null
-        : ExcuseRepository.overlapping(
-            data.spans,
-            first: firstDay,
-            last: null,
-            today: today,
-          );
+        : ExcuseRepository.overlapping(data.spans, first: firstDay, last: null);
     final reopens =
         reason != null &&
         ExcuseRepository.reopenable(

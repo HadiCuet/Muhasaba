@@ -130,19 +130,20 @@ class ExcuseRepository {
   // ── Stretches ────────────────────────────────────────────────────────────
 
   /// The stretch, other than [excludeId], that [first]..[last] would overlap.
-  /// A null [last] means ongoing, which runs through [today].
+  /// A stretch without a last day runs on with no end, so two of them always
+  /// overlap: only one is open at a time, planned ones included.
   static ExcusedSpanRow? overlapping(
     List<ExcusedSpanRow> spans, {
     required DateTime first,
     required DateTime? last,
-    required DateTime today,
     int? excludeId,
   }) {
-    final end = last ?? today;
     for (final s in spans) {
       if (s.id == excludeId) continue;
-      final sEnd = s.lastDayAsOf(today);
-      if (!s.firstDay.isAfter(end) && !first.isAfter(sEnd)) return s;
+      final sLast = s.lastDay;
+      final before = last != null && last.isBefore(s.firstDay);
+      final after = sLast != null && first.isAfter(sLast);
+      if (!before && !after) return s;
     }
     return null;
   }
@@ -155,7 +156,7 @@ class ExcuseRepository {
     required DateTime first,
     required DateTime today,
   }) {
-    final hit = overlapping(spans, first: first, last: null, today: today);
+    final hit = overlapping(spans, first: first, last: null);
     if (hit == null ||
         hit.reasonId != reasonId ||
         hit.lastDay == null ||
@@ -166,7 +167,6 @@ class ExcuseRepository {
       spans,
       first: first,
       last: null,
-      today: today,
       excludeId: hit.id,
     );
     return other == null ? hit : null;

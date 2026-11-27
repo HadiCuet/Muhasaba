@@ -741,6 +741,8 @@
   "excusedNotNow": "Sedang tidak berhalangan",
   "excusedNotNowBody": "Saat Anda mulai berhalangan, mulai dari sini atau dari menu di Hari Ini. Amal di bawah akan dijeda, dan tidak ada yang dihitung terlewat.",
   "excusedSince": "sejak {date}",
+  "excusedStartsOn": "Mulai {date}",
+  "excusedPlannedSnack": "Hari berhalangan mulai {date}.",
   "excusedResetToSuggested": "Kembalikan ke saran",
   "excusedHide": "Sembunyikan saat memulai",
   "excusedShow": "Tampilkan saat memulai",

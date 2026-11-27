@@ -2730,6 +2730,16 @@ class AppLocalizationsSq extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return 'Fillimi: $date';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return 'Ditët e justifikuara fillojnë më $date.';
+  }
+
+  @override
   String get excusedResetToSuggested => 'Rikthe përzgjedhjen e sugjeruar';
 
   @override

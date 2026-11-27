@@ -2754,6 +2754,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return 'Début le $date';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return 'Les jours de dispense commencent le $date.';
+  }
+
+  @override
   String get excusedResetToSuggested => 'Revenir à la suggestion';
 
   @override

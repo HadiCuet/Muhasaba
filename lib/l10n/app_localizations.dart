@@ -4604,6 +4604,18 @@ abstract class AppLocalizations {
   /// **'since {date}'**
   String excusedSince(String date);
 
+  /// Excused days set to begin on a later day, on the Settings row, the status card and in Past excused days, e.g. 'Starts Wed, Dec 10'
+  ///
+  /// In en, this message translates to:
+  /// **'Starts {date}'**
+  String excusedStartsOn(String date);
+
+  /// Snackbar after starting excused days with a first day in the future
+  ///
+  /// In en, this message translates to:
+  /// **'Excused days start {date}.'**
+  String excusedPlannedSnack(String date);
+
   /// Menu item / link
   ///
   /// In en, this message translates to:

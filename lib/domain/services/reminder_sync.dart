@@ -11,14 +11,21 @@ import 'excused_days.dart';
 import 'reminder_scheduler.dart';
 
 /// Which reminders excused days hold back right now: none at all for items
-/// paused by the ongoing stretch, and none before tomorrow for items still
-/// excused on the last day of a stretch that ended today.
+/// paused by the ongoing stretch, none before tomorrow for items still
+/// excused on the last day of a stretch that ended today, and none from
+/// tomorrow for items a stretch planned to start tomorrow pauses.
+///
+/// A repeating reminder can't be told to stop on a date: a planned stretch
+/// stops them on time only if the app syncs on the day before it starts,
+/// otherwise at the first sync on or after its first day.
 class ReminderGate {
   const ReminderGate({
     this.pausedAmals = const {},
     this.pausedChallenges = const {},
     this.tomorrowAmals = const {},
     this.tomorrowChallenges = const {},
+    this.stopAmals = const {},
+    this.stopChallenges = const {},
     this.tomorrow,
   });
 
@@ -26,6 +33,8 @@ class ReminderGate {
   final Set<int> pausedChallenges;
   final Set<int> tomorrowAmals;
   final Set<int> tomorrowChallenges;
+  final Set<int> stopAmals;
+  final Set<int> stopChallenges;
 
   /// The instant the next muhasaba day starts.
   final DateTime? tomorrow;
@@ -40,19 +49,36 @@ class ReminderGate {
     final today = muhasabaDateOf(now, rollover);
     final excused = ExcusedDays(data, today: today);
     final span = excused.spanOn(today);
-    if (span == null) return const ReminderGate();
+    final planned = excused.planned;
+    final plannedTomorrow =
+        planned != null &&
+            ExcusedDays.dayKey(planned.firstDay) ==
+                ExcusedDays.dayKey(today.add(const Duration(days: 1)))
+        ? planned
+        : null;
+    if (span == null && plannedTomorrow == null) return const ReminderGate();
 
-    final amals = {
-      for (final id in data.amalPauses[span.reasonId] ?? const <int>{})
-        if (excused.amalPausedOn(id, today)) id,
-    };
-    final challenges = data.challengePauses[span.reasonId] ?? const <int>{};
-    if (span.isOngoing) {
+    final amals = span == null
+        ? const <int>{}
+        : {
+            for (final id in data.amalPauses[span.reasonId] ?? const <int>{})
+              if (excused.amalPausedOn(id, today)) id,
+          };
+    final challenges = span == null
+        ? const <int>{}
+        : data.challengePauses[span.reasonId] ?? const <int>{};
+    if (span != null && span.isOngoing) {
       return ReminderGate(pausedAmals: amals, pausedChallenges: challenges);
     }
     return ReminderGate(
       tomorrowAmals: amals,
       tomorrowChallenges: challenges,
+      stopAmals: plannedTomorrow == null
+          ? const {}
+          : excused.amalsPausedBy(plannedTomorrow),
+      stopChallenges: plannedTomorrow == null
+          ? const {}
+          : data.challengePauses[plannedTomorrow.reasonId] ?? const {},
       tomorrow: nextRolloverInstant(now, rollover),
     );
   }
@@ -66,6 +92,16 @@ class ReminderGate {
     final t = parseReminderTime(reminderTime);
     if (t == null || pausedAmals.contains(id)) {
       await scheduler.cancel(id);
+      return;
+    }
+    if (stopAmals.contains(id)) {
+      await _lastBeforeTomorrow(
+        scheduler,
+        id: id,
+        title: title,
+        time: t,
+        heldToday: tomorrowAmals.contains(id),
+      );
       return;
     }
     await scheduler.scheduleDaily(
@@ -89,6 +125,16 @@ class ReminderGate {
       await scheduler.cancel(id);
       return;
     }
+    if (stopChallenges.contains(challengeId)) {
+      await _lastBeforeTomorrow(
+        scheduler,
+        id: id,
+        title: title,
+        time: t,
+        heldToday: tomorrowChallenges.contains(challengeId),
+      );
+      return;
+    }
     await scheduler.scheduleDaily(
       id: id,
       title: title,
@@ -96,6 +142,28 @@ class ReminderGate {
       minute: t.minute,
       notBefore: tomorrowChallenges.contains(challengeId) ? tomorrow : null,
     );
+  }
+
+  /// Today's reminder as a one-off if it still comes before [tomorrow], when
+  /// the planned stretch pauses it.
+  Future<void> _lastBeforeTomorrow(
+    ReminderScheduler scheduler, {
+    required int id,
+    required String title,
+    required ({int hour, int minute}) time,
+    required bool heldToday,
+  }) async {
+    final end = tomorrow;
+    final now = DateTime.now();
+    var at = DateTime(now.year, now.month, now.day, time.hour, time.minute);
+    if (!at.isAfter(now)) {
+      at = DateTime(now.year, now.month, now.day + 1, time.hour, time.minute);
+    }
+    if (heldToday || end == null || !at.isBefore(end)) {
+      await scheduler.cancel(id);
+      return;
+    }
+    await scheduler.scheduleOneShot(id: id, body: title, when: at);
   }
 }
 

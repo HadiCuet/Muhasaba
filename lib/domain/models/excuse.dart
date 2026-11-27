@@ -1,5 +1,8 @@
 import '../../data/db/database.dart';
 
+/// How far ahead a stretch's first day can be set.
+const kExcusedPlanAheadDays = 60;
+
 /// The reasons every install starts with, in the order they are listed.
 ///
 /// [key] is what `excuse_reasons.builtin_key` stores, so it must never change.
@@ -36,6 +39,9 @@ extension ExcuseReasonX on ExcuseReasonRow {
 
 extension ExcusedSpanX on ExcusedSpanRow {
   bool get isOngoing => lastDay == null;
+
+  bool isPlannedAsOf(DateTime today) =>
+      lastDay == null && firstDay.isAfter(today);
 
   /// The last day the stretch covers as of [today]: its stored last day, or
   /// [today] while it is ongoing.

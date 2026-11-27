@@ -2704,6 +2704,16 @@ class AppLocalizationsTk extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return '$date senesinden başlaýar';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return 'Sebäpli günler $date senesinden başlaýar.';
+  }
+
+  @override
   String get excusedResetToSuggested => 'Teklip edileni dikeltmek';
 
   @override

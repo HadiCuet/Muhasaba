@@ -741,6 +741,8 @@
   "excusedNotNow": "Babu uzuri a yanzu",
   "excusedNotNowBody": "Idan kwanakin uzuri suka fara, a fara su a nan ko daga menu na shafin Yau. Za a dakatar da amalin da ke ƙasa, kuma babu abin da za a ƙidaya a matsayin wanda aka rasa.",
   "excusedSince": "tun {date}",
+  "excusedStartsOn": "Za a fara {date}",
+  "excusedPlannedSnack": "Kwanakin uzuri za su fara {date}.",
   "excusedResetToSuggested": "Mayar da tsarin shawara",
   "excusedHide": "Ɓoye lokacin farawa",
   "excusedShow": "Nuna lokacin farawa",

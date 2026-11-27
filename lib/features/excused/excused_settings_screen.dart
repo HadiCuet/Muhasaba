@@ -16,6 +16,7 @@ import 'excused_sync.dart';
 import 'reason_dropdown.dart';
 import 'reason_sheet.dart';
 import 'start_sheet.dart';
+import 'stretch_edit_sheet.dart';
 import 'what_pauses_editor.dart';
 
 class ExcusedSettingsScreen extends ConsumerStatefulWidget {
@@ -153,11 +154,13 @@ class _ExcusedSettingsScreenState extends ConsumerState<ExcusedSettingsScreen> {
   ) {
     final excused = ExcusedDays(data, today: today);
     final ongoing = excused.ongoing;
+    final planned = excused.planned;
+    final open = ongoing ?? planned;
     final reasons = liveReasons(data);
     final lastId = ref.watch(lastExcuseReasonIdProvider).value;
     final reason =
         reasons.where((r) => r.id == _reasonId).firstOrNull ??
-        reasons.where((r) => r.id == ongoing?.reasonId).firstOrNull ??
+        reasons.where((r) => r.id == open?.reasonId).firstOrNull ??
         reasons.where((r) => r.id == lastId).firstOrNull ??
         reasons.firstOrNull;
     if (reason == null) return const SizedBox.shrink();
@@ -169,8 +172,11 @@ class _ExcusedSettingsScreenState extends ConsumerState<ExcusedSettingsScreen> {
     final suggested =
         reason.isBuiltin && matchesSuggestion(reason, data, amals, challenges);
     final visibleCount = reasons.where((r) => !r.hidden).length;
-    final inUse = ongoing?.reasonId == reason.id;
-    final spans = data.spans;
+    final inUse = open?.reasonId == reason.id;
+    final spans = [
+      for (final s in data.spans)
+        if (!s.isPlannedAsOf(today)) s,
+    ];
     final latest = spans.isEmpty ? null : spans.last;
 
     return ListView(
@@ -178,7 +184,8 @@ class _ExcusedSettingsScreenState extends ConsumerState<ExcusedSettingsScreen> {
       children: [
         _StatusCard(
           ongoing: ongoing,
-          reason: ongoing == null ? null : excused.reason(ongoing.reasonId),
+          planned: planned,
+          reason: open == null ? null : excused.reason(open.reasonId),
           today: today,
         ),
         const SizedBox(height: 20),
@@ -206,6 +213,7 @@ class _ExcusedSettingsScreenState extends ConsumerState<ExcusedSettingsScreen> {
                 suggested: suggested,
                 canHide: reason.hidden || visibleCount > 1,
                 inUse: inUse,
+                endFirst: inUse && ongoing != null,
                 onReset: () => _reset(reason, amals, challenges),
                 onToggleHidden: () => ref
                     .read(excuseRepositoryProvider)
@@ -329,11 +337,13 @@ class _ExcusedSettingsScreenState extends ConsumerState<ExcusedSettingsScreen> {
 class _StatusCard extends StatelessWidget {
   const _StatusCard({
     required this.ongoing,
+    required this.planned,
     required this.reason,
     required this.today,
   });
 
   final ExcusedSpanRow? ongoing;
+  final ExcusedSpanRow? planned;
   final ExcuseReasonRow? reason;
   final DateTime today;
 
@@ -342,7 +352,9 @@ class _StatusCard extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final span = ongoing;
+    final plan = planned;
     final on = span != null && reason != null;
+    final ahead = !on && plan != null && reason != null;
     return Container(
       padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 12, 12),
       decoration: BoxDecoration(
@@ -354,12 +366,14 @@ class _StatusCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          if (on) ...[
+          if (on || ahead) ...[
             CircleAvatar(
               radius: 18,
-              backgroundColor: theme.colorScheme.surface,
+              backgroundColor: on
+                  ? theme.colorScheme.surface
+                  : theme.colorScheme.surfaceContainerHighest,
               child: Icon(
-                Icons.pause_rounded,
+                on ? Icons.pause_rounded : Icons.event_rounded,
                 color: theme.colorScheme.primary,
               ),
             ),
@@ -372,6 +386,8 @@ class _StatusCard extends StatelessWidget {
                 Text(
                   on
                       ? l.excusedNowDay(lnum(context, span.lengthAsOf(today)))
+                      : ahead
+                      ? l.excusedStartsOn(weekdayDate(context, plan.firstDay))
                       : l.excusedNotNow,
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w700,
@@ -381,6 +397,8 @@ class _StatusCard extends StatelessWidget {
                 Text(
                   on
                       ? '${reason!.icon} ${reasonName(reason!, l)}${l.listSeparator}${l.excusedSince(weekdayDate(context, span.firstDay))}'
+                      : ahead
+                      ? '${reason!.icon} ${reasonName(reason!, l)}'
                       : l.excusedNotNowBody,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
@@ -390,11 +408,17 @@ class _StatusCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          FilledButton(
-            onPressed: () =>
-                on ? showEndSheet(context) : showStartSheet(context),
-            child: Text(on ? l.excusedEnd : l.excusedStart),
-          ),
+          if (ahead)
+            FilledButton.tonal(
+              onPressed: () => showStretchEditSheet(context, span: plan),
+              child: Text(l.excusedChange),
+            )
+          else
+            FilledButton(
+              onPressed: () =>
+                  on ? showEndSheet(context) : showStartSheet(context),
+              child: Text(on ? l.excusedEnd : l.excusedStart),
+            ),
         ],
       ),
     );
@@ -407,6 +431,7 @@ class _ReasonMenu extends StatelessWidget {
     required this.suggested,
     required this.canHide,
     required this.inUse,
+    required this.endFirst,
     required this.onReset,
     required this.onToggleHidden,
     required this.onRename,
@@ -417,6 +442,7 @@ class _ReasonMenu extends StatelessWidget {
   final bool suggested;
   final bool canHide;
   final bool inUse;
+  final bool endFirst;
   final VoidCallback onReset;
   final VoidCallback onToggleHidden;
   final VoidCallback onRename;
@@ -463,7 +489,7 @@ class _ReasonMenu extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(l.excusedDeleteReason),
-                if (inUse)
+                if (endFirst)
                   Text(
                     l.excusedEndFirst,
                     style: theme.textTheme.bodySmall?.copyWith(

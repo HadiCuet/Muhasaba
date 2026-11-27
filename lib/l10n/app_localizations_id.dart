@@ -2715,6 +2715,16 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return 'Mulai $date';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return 'Hari berhalangan mulai $date.';
+  }
+
+  @override
   String get excusedResetToSuggested => 'Kembalikan ke saran';
 
   @override

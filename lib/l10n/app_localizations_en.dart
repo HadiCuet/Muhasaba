@@ -2732,6 +2732,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return 'Starts $date';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return 'Excused days start $date.';
+  }
+
+  @override
   String get excusedResetToSuggested => 'Reset to suggested';
 
   @override

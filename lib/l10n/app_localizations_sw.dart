@@ -2724,6 +2724,16 @@ class AppLocalizationsSw extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return 'Kuanzia $date';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return 'Siku za udhuru zitaanza $date.';
+  }
+
+  @override
   String get excusedResetToSuggested => 'Rudisha mapendekezo';
 
   @override

@@ -2768,6 +2768,16 @@ class AppLocalizationsBs extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return 'Početak: $date';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return 'Opravdani dani počinju $date.';
+  }
+
+  @override
   String get excusedResetToSuggested => 'Vrati predloženi izbor';
 
   @override

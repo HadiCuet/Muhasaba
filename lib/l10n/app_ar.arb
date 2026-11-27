@@ -741,6 +741,8 @@
   "excusedNotNow": "لست في أيام العذر الآن",
   "excusedNotNowBody": "عندما تبدأ أيام عذرك، ابدأها من هنا أو من القائمة في صفحة اليوم. تتوقف الأعمال أدناه مؤقتًا، ولا يُعدّ شيء منها فائتًا.",
   "excusedSince": "منذ {date}",
+  "excusedStartsOn": "تبدأ يوم {date}",
+  "excusedPlannedSnack": "تبدأ أيام العذر يوم {date}.",
   "excusedResetToSuggested": "استعادة الإعداد المقترح",
   "excusedHide": "إخفاء عند البدء",
   "excusedShow": "إظهار عند البدء",

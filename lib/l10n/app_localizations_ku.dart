@@ -2721,6 +2721,16 @@ class AppLocalizationsKu extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return 'Ji $date dest pê dike';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return 'Rojên uzrê ji $date dest pê dikin.';
+  }
+
+  @override
   String get excusedResetToSuggested => 'Pêşniyarê vegerîne';
 
   @override

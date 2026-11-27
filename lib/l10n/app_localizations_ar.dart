@@ -2789,6 +2789,16 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return 'تبدأ يوم $date';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return 'تبدأ أيام العذر يوم $date.';
+  }
+
+  @override
   String get excusedResetToSuggested => 'استعادة الإعداد المقترح';
 
   @override

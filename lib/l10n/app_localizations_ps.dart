@@ -2710,6 +2710,16 @@ class AppLocalizationsPs extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return 'له $date پیلېږي';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return 'د عذر ورځې له $date پیلېږي.';
+  }
+
+  @override
   String get excusedResetToSuggested => 'وړاندیز شوي تنظیم ته بېرته راګرځول';
 
   @override

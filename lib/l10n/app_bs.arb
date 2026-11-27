@@ -741,6 +741,8 @@
   "excusedNotNow": "Trenutno nemate opravdane dane",
   "excusedNotNowBody": "Kada vam počnu opravdani dani, započnite ih ovdje ili iz menija na ekranu Danas. Ameli ispod tada pauziraju i ništa se ne računa kao propušteno.",
   "excusedSince": "od {date}",
+  "excusedStartsOn": "Početak: {date}",
+  "excusedPlannedSnack": "Opravdani dani počinju {date}.",
   "excusedResetToSuggested": "Vrati predloženi izbor",
   "excusedHide": "Sakrij kod započinjanja",
   "excusedShow": "Prikaži kod započinjanja",

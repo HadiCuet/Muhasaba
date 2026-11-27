@@ -741,6 +741,8 @@
   "excusedNotNow": "Hazırda üzrlü deyilsiniz",
   "excusedNotNowBody": "Üzrlü günləriniz başlayanda buradan və ya «Bu gün» bölməsindəki menyudan başladın. Aşağıdakı əməllərə fasilə verilir və heç nə buraxılmış sayılmır.",
   "excusedSince": "{date} tarixindən bəri",
+  "excusedStartsOn": "{date} tarixində başlayır",
+  "excusedPlannedSnack": "Üzrlü günlər {date} tarixində başlayır.",
   "excusedResetToSuggested": "Tövsiyə olunana qaytar",
   "excusedHide": "Başlayarkən gizlət",
   "excusedShow": "Başlayarkən göstər",

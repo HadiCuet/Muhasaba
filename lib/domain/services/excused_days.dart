@@ -86,7 +86,7 @@ class ChallengeExcuse {
 /// challenge pace and the reminders so no two numbers can disagree.
 ///
 /// An ongoing stretch covers its first day through [today]; later days count
-/// as not excused until they arrive.
+/// as not excused until they arrive, so a planned stretch covers nothing yet.
 class ExcusedDays {
   ExcusedDays(this.data, {required this.today}) {
     for (final span in data.spans) {
@@ -116,11 +116,31 @@ class ExcusedDays {
 
   bool get isEmpty => data.spans.isEmpty;
 
+  /// The stretch running today; a planned one isn't ongoing yet.
   ExcusedSpanRow? get ongoing {
     for (final s in data.spans) {
-      if (s.isOngoing) return s;
+      if (s.isOngoing && !s.isPlannedAsOf(today)) return s;
     }
     return null;
+  }
+
+  /// Only one stretch is open at a time, so this never coexists with
+  /// [ongoing].
+  ExcusedSpanRow? get planned {
+    for (final s in data.spans) {
+      if (s.isPlannedAsOf(today)) return s;
+    }
+    return null;
+  }
+
+  /// The amals [span] pauses on a day it fully covers: its reason's list,
+  /// without the five daily prayers unless the reason can pause them.
+  Set<int> amalsPausedBy(ExcusedSpanRow span) {
+    final prayersToo = reason(span.reasonId)?.canPausePrayers ?? false;
+    return {
+      for (final id in data.amalPauses[span.reasonId] ?? const <int>{})
+        if (prayersToo || !data.prayerAmalIds.contains(id)) id,
+    };
   }
 
   ExcusedSpanRow? spanOn(DateTime day) => _spanByDay[dayKey(day)];

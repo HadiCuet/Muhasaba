@@ -741,6 +741,8 @@
   "excusedNotNow": "Niha uzir tune",
   "excusedNotNowBody": "Dema rojên uzra te dest pê dikin, ji vir an ji menuya Îro dest pê bike. Kirinên li jêr radiwestin û tiştek wek ji dest çûyî nayê hesibandin.",
   "excusedSince": "ji {date} ve",
+  "excusedStartsOn": "Ji {date} dest pê dike",
+  "excusedPlannedSnack": "Rojên uzrê ji {date} dest pê dikin.",
   "excusedResetToSuggested": "Pêşniyarê vegerîne",
   "excusedHide": "Dema destpêkê veşêre",
   "excusedShow": "Dema destpêkê nîşan bide",

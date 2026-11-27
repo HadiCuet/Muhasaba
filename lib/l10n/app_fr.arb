@@ -741,6 +741,8 @@
   "excusedNotNow": "Aucune dispense en cours",
   "excusedNotNowBody": "Quand vos jours de dispense commencent, démarrez-les ici ou depuis le menu d'Aujourd'hui. Les amals ci-dessous se mettent en pause, et rien ne compte comme manqué.",
   "excusedSince": "depuis le {date}",
+  "excusedStartsOn": "Début le {date}",
+  "excusedPlannedSnack": "Les jours de dispense commencent le {date}.",
   "excusedResetToSuggested": "Revenir à la suggestion",
   "excusedHide": "Masquer au moment de commencer",
   "excusedShow": "Afficher au moment de commencer",

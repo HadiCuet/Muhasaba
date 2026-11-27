@@ -741,6 +741,8 @@
   "excusedNotNow": "اکنون در روزهای عذر نیستید",
   "excusedNotNowBody": "وقتی روزهای عذرتان شروع شد، از همین‌جا یا از منوی بخش امروز شروعش کنید. اعمال زیر متوقف می‌شوند و هیچ‌چیز جامانده حساب نمی‌شود.",
   "excusedSince": "از {date}",
+  "excusedStartsOn": "از {date} شروع می‌شود",
+  "excusedPlannedSnack": "روزهای عذر از {date} شروع می‌شود.",
   "excusedResetToSuggested": "بازگشت به تنظیم پیشنهادی",
   "excusedHide": "پنهان کردن هنگام شروع",
   "excusedShow": "نمایش هنگام شروع",

@@ -2712,6 +2712,16 @@ class AppLocalizationsHa extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return 'Za a fara $date';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return 'Kwanakin uzuri za su fara $date.';
+  }
+
+  @override
   String get excusedResetToSuggested => 'Mayar da tsarin shawara';
 
   @override

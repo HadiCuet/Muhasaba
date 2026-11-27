@@ -741,6 +741,8 @@
   "excusedNotNow": "Huna udhuru kwa sasa",
   "excusedNotNowBody": "Siku zako za udhuru zinapoanza, anza hapa au kwenye menyu ya Leo. Amali zilizo hapa chini zinasitishwa, na hakuna kinachohesabiwa kuwa kimekosekana.",
   "excusedSince": "tangu {date}",
+  "excusedStartsOn": "Kuanzia {date}",
+  "excusedPlannedSnack": "Siku za udhuru zitaanza {date}.",
   "excusedResetToSuggested": "Rudisha mapendekezo",
   "excusedHide": "Ficha wakati wa kuanza",
   "excusedShow": "Onyesha wakati wa kuanza",

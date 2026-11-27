@@ -56,8 +56,10 @@ class PastExcusedScreen extends ConsumerWidget {
           ),
           title: Text(reason == null ? '' : reasonName(reason, l)),
           subtitle: Text(
-            '${spanRange(context, span, today, l)}${l.listSeparator}'
-            '${span.isOngoing ? l.excusedDaysSoFar(length, lnum(context, length)) : l.excusedDayCount(length, lnum(context, length))}',
+            span.isPlannedAsOf(today)
+                ? l.excusedStartsOn(weekdayDate(context, span.firstDay))
+                : '${spanRange(context, span, today, l)}${l.listSeparator}'
+                      '${span.isOngoing ? l.excusedDaysSoFar(length, lnum(context, length)) : l.excusedDayCount(length, lnum(context, length))}',
           ),
           trailing: const Icon(Icons.chevron_right_rounded),
           onTap: () => showStretchEditSheet(context, span: span),

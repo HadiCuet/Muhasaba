@@ -741,6 +741,8 @@
   "excusedNotNow": "Hozir uzrli emassiz",
   "excusedNotNowBody": "Uzrli kunlaringiz boshlanganda shu yerdan yoki «Bugun» bo'limidagi menyudan boshlang. Quyidagi amallar to'xtatiladi va hech narsa o'tkazib yuborilgan hisoblanmaydi.",
   "excusedSince": "{date} dan beri",
+  "excusedStartsOn": "{date} dan boshlanadi",
+  "excusedPlannedSnack": "Uzrli kunlar {date} dan boshlanadi.",
   "excusedResetToSuggested": "Tavsiyaga qaytarish",
   "excusedHide": "Boshlash oynasida yashirish",
   "excusedShow": "Boshlash oynasida ko'rsatish",

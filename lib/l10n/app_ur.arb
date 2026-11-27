@@ -741,6 +741,8 @@
   "excusedNotNow": "ابھی عذر کے دن نہیں",
   "excusedNotNowBody": "جب آپ کے عذر کے دن شروع ہوں تو یہاں سے یا آج ٹیب کے مینو سے شروع کریں۔ نیچے دیے گئے اعمال موقوف ہو جائیں گے اور کچھ بھی چھوٹا ہوا شمار نہیں ہوگا۔",
   "excusedSince": "{date} سے",
+  "excusedStartsOn": "{date} سے شروع",
+  "excusedPlannedSnack": "عذر کے دن {date} سے شروع ہوں گے۔",
   "excusedResetToSuggested": "تجویز کردہ ترتیب بحال کریں",
   "excusedHide": "شروع کرتے وقت چھپائیں",
   "excusedShow": "شروع کرتے وقت دکھائیں",

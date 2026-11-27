@@ -741,6 +741,8 @@
   "excusedNotNow": "Hadda cudurdaar ma socdo",
   "excusedNotNowBody": "Marka maalmaha cudurdaarkaagu bilaabmaan, halkan ama liiska bogga Maanta ka bilow. Camallada hoose waa la hakinayaa, waxna looma tirinayo mid la seegay.",
   "excusedSince": "laga bilaabo {date}",
+  "excusedStartsOn": "Bilowga: {date}",
+  "excusedPlannedSnack": "Maalmaha cudurdaarku waxay bilaabmayaan {date}.",
   "excusedResetToSuggested": "Ku celi kii la soo jeediyay",
   "excusedHide": "Qari marka la bilaabayo",
   "excusedShow": "Muuji marka la bilaabayo",

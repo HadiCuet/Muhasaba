@@ -2714,6 +2714,16 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return '$date से शुरू';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return 'उज़्र के दिन $date से शुरू होंगे।';
+  }
+
+  @override
   String get excusedResetToSuggested => 'सुझाए गए सेटअप पर लौटाएँ';
 
   @override

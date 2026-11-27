@@ -741,6 +741,8 @@
   "excusedNotNow": "अभी कोई उज़्र नहीं",
   "excusedNotNowBody": "जब आपके उज़्र के दिन शुरू हों, तो यहाँ से या “आज” के मेनू से शुरू करें। नीचे दिए गए अमल रुक जाएँगे, और कुछ भी छूटा हुआ नहीं गिना जाएगा।",
   "excusedSince": "{date} से",
+  "excusedStartsOn": "{date} से शुरू",
+  "excusedPlannedSnack": "उज़्र के दिन {date} से शुरू होंगे।",
   "excusedResetToSuggested": "सुझाए गए सेटअप पर लौटाएँ",
   "excusedHide": "शुरू करते समय छुपाएँ",
   "excusedShow": "शुरू करते समय दिखाएँ",

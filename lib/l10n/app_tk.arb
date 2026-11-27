@@ -741,6 +741,8 @@
   "excusedNotNow": "Häzir sebäpli gün däl",
   "excusedNotNowBody": "Sebäpli günleriňiz başlanda, şu ýerden ýa-da «Bu gün» sahypasyndaky menýudan başladyň. Aşakdaky amallar togtaýar we hiç zat sypdyrylan hasaplanmaýar.",
   "excusedSince": "{date} senesinden bäri",
+  "excusedStartsOn": "{date} senesinden başlaýar",
+  "excusedPlannedSnack": "Sebäpli günler {date} senesinden başlaýar.",
   "excusedResetToSuggested": "Teklip edileni dikeltmek",
   "excusedHide": "Başlanda gizlemek",
   "excusedShow": "Başlanda görkezmek",

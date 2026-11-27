@@ -2717,6 +2717,16 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return '$date سے شروع';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return 'عذر کے دن $date سے شروع ہوں گے۔';
+  }
+
+  @override
   String get excusedResetToSuggested => 'تجویز کردہ ترتیب بحال کریں';
 
   @override

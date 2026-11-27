@@ -741,6 +741,8 @@
   "excusedNotNow": "Tidak uzur sekarang",
   "excusedNotNowBody": "Apabila hari uzur anda bermula, mulakan di sini atau daripada menu di Hari Ini. Amal di bawah akan dijeda, dan tiada yang dikira terlepas.",
   "excusedSince": "sejak {date}",
+  "excusedStartsOn": "Bermula {date}",
+  "excusedPlannedSnack": "Hari uzur bermula {date}.",
   "excusedResetToSuggested": "Set semula kepada cadangan",
   "excusedHide": "Sembunyikan semasa memulakan",
   "excusedShow": "Tunjukkan semasa memulakan",

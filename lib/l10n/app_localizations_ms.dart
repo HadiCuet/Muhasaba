@@ -2709,6 +2709,16 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return 'Bermula $date';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return 'Hari uzur bermula $date.';
+  }
+
+  @override
   String get excusedResetToSuggested => 'Set semula kepada cadangan';
 
   @override

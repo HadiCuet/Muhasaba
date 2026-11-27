@@ -741,6 +741,8 @@
   "excusedNotNow": "Şu an mazeretli değilsiniz",
   "excusedNotNowBody": "Mazeretli günleriniz başladığında buradan ya da Bugün ekranındaki menüden başlatın. Aşağıdaki ameller duraklatılır ve hiçbir şey kaçırılmış sayılmaz.",
   "excusedSince": "{date} tarihinden beri",
+  "excusedStartsOn": "{date} tarihinde başlıyor",
+  "excusedPlannedSnack": "Mazeretli günler {date} tarihinde başlıyor.",
   "excusedResetToSuggested": "Önerilene sıfırla",
   "excusedHide": "Başlatırken gizle",
   "excusedShow": "Başlatırken göster",

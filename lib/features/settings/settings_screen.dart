@@ -19,6 +19,7 @@ import '../../domain/services/reminder_sync.dart';
 import '../../domain/utils/app_locale.dart';
 import '../../domain/utils/localized_number.dart';
 import '../../domain/utils/supported_languages.dart';
+import '../excused/excused_format.dart';
 import '../support/support_card.dart';
 import '../support/support_prompt.dart';
 import '../tutorial/tutorial_controller.dart';
@@ -69,6 +70,7 @@ class _SettingsList extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final excused = ref.watch(excusedDaysProvider).value;
     final ongoing = excused?.ongoing;
+    final planned = excused?.planned;
     final excusedSeen = ref.watch(excusedScreenSeenProvider).value ?? true;
 
     return ListView(
@@ -124,11 +126,13 @@ class _SettingsList extends ConsumerWidget {
               icon: '⏸️',
               iconColor: Colors.blue,
               title: l.excusedDays,
-              subtitle: ongoing == null
-                  ? l.excusedNotNow
-                  : l.excusedNowDay(
+              subtitle: ongoing != null
+                  ? l.excusedNowDay(
                       lnum(context, ongoing.lengthAsOf(excused!.today)),
-                    ),
+                    )
+                  : planned != null
+                  ? l.excusedStartsOn(weekdayDate(context, planned.firstDay))
+                  : l.excusedNotNow,
               trailing: '',
               badge: excusedSeen ? null : l.excusedNew,
               onTap: () => context.pushNamed('excused'),

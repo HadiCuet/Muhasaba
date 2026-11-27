@@ -741,6 +741,8 @@
   "excusedNotNow": "اوس د عذر ورځې نه دي",
   "excusedNotNowBody": "کله چې ستاسو د عذر ورځې پیل شي، له همدې ځایه یا د «نن» له مینو څخه یې پیل کړئ. لاندې عملونه درېږي او هېڅ شی پاتې شوی نه ګڼل کېږي.",
   "excusedSince": "له {date} راهیسې",
+  "excusedStartsOn": "له {date} پیلېږي",
+  "excusedPlannedSnack": "د عذر ورځې له {date} پیلېږي.",
   "excusedResetToSuggested": "وړاندیز شوي تنظیم ته بېرته راګرځول",
   "excusedHide": "د پیل پر مهال پټول",
   "excusedShow": "د پیل پر مهال ښودل",

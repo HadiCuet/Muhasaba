@@ -741,6 +741,8 @@
   "excusedNotNow": "Tani nuk jeni në ditë të justifikuara",
   "excusedNotNowBody": "Kur të fillojnë ditët tuaja të justifikuara, nisini këtu ose nga menyja te Sot. Amalet më poshtë pezullohen dhe asgjë nuk llogaritet si e humbur.",
   "excusedSince": "që nga {date}",
+  "excusedStartsOn": "Fillimi: {date}",
+  "excusedPlannedSnack": "Ditët e justifikuara fillojnë më {date}.",
   "excusedResetToSuggested": "Rikthe përzgjedhjen e sugjeruar",
   "excusedHide": "Fshih gjatë nisjes",
   "excusedShow": "Shfaq gjatë nisjes",

@@ -62,6 +62,7 @@ Future<void> syncChallengeNudges({
   final logged = await db.challengeDao.getLoggedDays();
   final excused = ExcusedDays(await db.excuseDao.loadData(), today: today);
   final ongoing = excused.ongoing;
+  final planned = excused.planned;
 
   for (final id in await scheduler.pendingIds()) {
     if (ReminderScheduler.isChallengeNotificationId(id)) {
@@ -88,6 +89,12 @@ Future<void> syncChallengeNudges({
       continue;
     }
     final excuse = excused.challenge(row, logged[row.id] ?? const {});
+    final pausedFrom =
+        planned != null &&
+            (excused.data.challengePauses[planned.reasonId]?.contains(row.id) ??
+                false)
+        ? planned.firstDay
+        : null;
 
     final ownReminder = parseReminderTime(row.reminderTime);
     if (ownReminder != null &&
@@ -100,6 +107,7 @@ Future<void> syncChallengeNudges({
       if (scheduled >= _maxChallengeNotifications) break;
       if (offset == 0 && excuse.pausedToday) continue;
       final day = today.add(Duration(days: offset));
+      if (pausedFrom != null && !day.isBefore(pausedFrom)) break;
       final pace = computePace(
         mode: row.mode,
         target: excuse.target,

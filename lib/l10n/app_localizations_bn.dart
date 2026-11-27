@@ -2717,6 +2717,16 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return '$date থেকে শুরু';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return '$date থেকে ওজরের দিন শুরু হবে।';
+  }
+
+  @override
   String get excusedResetToSuggested => 'প্রস্তাবিত সেটআপে ফেরান';
 
   @override

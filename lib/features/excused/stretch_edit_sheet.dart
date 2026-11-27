@@ -85,6 +85,8 @@ class _StretchEditSheetState extends ConsumerState<_StretchEditSheet> {
 
   bool get _adding => widget.span == null;
   bool get _ongoing => widget.span != null && widget.span!.lastDay == null;
+  bool _started(DateTime today) =>
+      widget.span != null && !widget.span!.firstDay.isAfter(today);
 
   @override
   void initState() {
@@ -211,15 +213,17 @@ class _StretchEditSheetState extends ConsumerState<_StretchEditSheet> {
             ? {for (final a in candidates) a.id}
             : (data.lastDayAmals[widget.span!.id] ?? const <int>{}));
 
+    final latestFirst =
+        last ?? today.add(const Duration(days: kExcusedPlanAheadDays));
     final valid =
-        !first.isAfter(last ?? today) && !(last ?? today).isAfter(today);
+        !first.isAfter(latestFirst) && (last == null || !last.isAfter(today));
     final overlap = ExcuseRepository.overlapping(
       data.spans,
       first: first,
       last: last,
-      today: today,
       excludeId: widget.span?.id,
     );
+    final ahead = last == null && first.isAfter(today);
     final length = (last ?? today).difference(first).inDays + 1;
 
     return SingleChildScrollView(
@@ -246,17 +250,28 @@ class _StretchEditSheetState extends ConsumerState<_StretchEditSheet> {
             label: l.excusedFirstDayLabel,
             day: first,
             canBack: true,
-            canForward: first.isBefore(last ?? today),
+            canForward: first.isBefore(latestFirst),
             onStep: (d) => setState(() => _first = d),
             onTap: () => _pick(
               first,
               first.subtract(const Duration(days: 365)),
-              last ?? today,
+              first.isAfter(latestFirst) ? first : latestFirst,
               (d) => setState(() => _first = d),
             ),
           ),
           const Divider(height: 1),
-          if (last == null)
+          if (last != null)
+            _DateRow(
+              label: l.excusedLastDayLabel,
+              day: last,
+              canBack: last.isAfter(first),
+              canForward: last.isBefore(today),
+              onStep: (d) => setState(() => _last = d),
+              onTap: () => _pick(last, first, today, (d) {
+                setState(() => _last = d);
+              }),
+            )
+          else if (!ahead)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
               child: Row(
@@ -269,33 +284,27 @@ class _StretchEditSheetState extends ConsumerState<_StretchEditSheet> {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  const SizedBox(width: 4),
-                  TextButton(
-                    onPressed: () => Navigator.of(context).pop(_Outcome.endNow),
-                    child: Text(l.excusedEndNow),
-                  ),
+                  if (_started(today)) ...[
+                    const SizedBox(width: 4),
+                    TextButton(
+                      onPressed: () =>
+                          Navigator.of(context).pop(_Outcome.endNow),
+                      child: Text(l.excusedEndNow),
+                    ),
+                  ],
                 ],
               ),
-            )
-          else
-            _DateRow(
-              label: l.excusedLastDayLabel,
-              day: last,
-              canBack: last.isAfter(first),
-              canForward: last.isBefore(today),
-              onStep: (d) => setState(() => _last = d),
-              onTap: () => _pick(last, first, today, (d) {
-                setState(() => _last = d);
-              }),
             ),
-          const Divider(height: 1),
-          const SizedBox(height: 12),
-          Text(
-            l.excusedDayCount(length, lnum(context, length)),
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w700,
+          if (!ahead) ...[
+            const Divider(height: 1),
+            const SizedBox(height: 12),
+            Text(
+              l.excusedDayCount(length, lnum(context, length)),
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
             ),
-          ),
+          ],
           if (overlap != null) ...[
             const SizedBox(height: 6),
             Text(

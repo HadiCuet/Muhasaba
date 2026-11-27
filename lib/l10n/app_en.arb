@@ -2266,6 +2266,24 @@
       }
     }
   },
+  "excusedStartsOn": "Starts {date}",
+  "@excusedStartsOn": {
+    "description": "Excused days set to begin on a later day, on the Settings row, the status card and in Past excused days, e.g. 'Starts Wed, Dec 10'",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "excusedPlannedSnack": "Excused days start {date}.",
+  "@excusedPlannedSnack": {
+    "description": "Snackbar after starting excused days with a first day in the future",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "excusedResetToSuggested": "Reset to suggested",
   "@excusedResetToSuggested": {
     "description": "Menu item / link"

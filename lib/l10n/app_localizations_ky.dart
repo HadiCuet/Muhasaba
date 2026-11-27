@@ -2708,6 +2708,16 @@ class AppLocalizationsKy extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return '$date күнү башталат';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return 'Себептүү күндөр $date күнү башталат.';
+  }
+
+  @override
   String get excusedResetToSuggested => 'Сунушталганга кайтаруу';
 
   @override

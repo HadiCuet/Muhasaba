@@ -2729,6 +2729,16 @@ class AppLocalizationsSo extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return 'Bilowga: $date';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return 'Maalmaha cudurdaarku waxay bilaabmayaan $date.';
+  }
+
+  @override
   String get excusedResetToSuggested => 'Ku celi kii la soo jeediyay';
 
   @override

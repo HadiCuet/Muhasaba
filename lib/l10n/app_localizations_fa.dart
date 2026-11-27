@@ -2708,6 +2708,16 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return 'از $date شروع می‌شود';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return 'روزهای عذر از $date شروع می‌شود.';
+  }
+
+  @override
   String get excusedResetToSuggested => 'بازگشت به تنظیم پیشنهادی';
 
   @override

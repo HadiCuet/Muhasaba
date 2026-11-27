@@ -2715,6 +2715,16 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
+  String excusedStartsOn(String date) {
+    return '$date dan boshlanadi';
+  }
+
+  @override
+  String excusedPlannedSnack(String date) {
+    return 'Uzrli kunlar $date dan boshlanadi.';
+  }
+
+  @override
   String get excusedResetToSuggested => 'Tavsiyaga qaytarish';
 
   @override

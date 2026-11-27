@@ -741,6 +741,8 @@
   "excusedNotNow": "এখন কোনো ওজর নেই",
   "excusedNotNowBody": "ওজরের দিন শুরু হলে এখান থেকে বা আজ ট্যাবের মেনু থেকে শুরু করুন। নিচের আমলগুলো বিরতিতে যাবে, আর কিছুই বাদ পড়া হিসেবে গণ্য হবে না।",
   "excusedSince": "{date} থেকে",
+  "excusedStartsOn": "{date} থেকে শুরু",
+  "excusedPlannedSnack": "{date} থেকে ওজরের দিন শুরু হবে।",
   "excusedResetToSuggested": "প্রস্তাবিত সেটআপে ফেরান",
   "excusedHide": "শুরু করার সময় লুকান",
   "excusedShow": "শুরু করার সময় দেখান",

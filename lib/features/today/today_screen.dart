@@ -15,6 +15,7 @@ import '../../domain/utils/localized_category.dart';
 import '../../domain/utils/localized_number.dart';
 import '../excused/end_sheet.dart';
 import '../excused/start_sheet.dart';
+import '../excused/stretch_edit_sheet.dart';
 import '../library/amal_library_screen.dart';
 import '../stats/stats_providers.dart';
 import '../support/support_prompt.dart';
@@ -74,7 +75,7 @@ class TodayScreen extends ConsumerWidget {
               );
             },
           ),
-          _ExcusedMenu(excused: ongoing != null),
+          _ExcusedMenu(excused: ongoing != null, planned: excused?.planned),
         ],
       ),
       body: MaxWidthBody(
@@ -505,13 +506,15 @@ Future<void> _count(
 }
 
 class _ExcusedMenu extends StatelessWidget {
-  const _ExcusedMenu({required this.excused});
+  const _ExcusedMenu({required this.excused, required this.planned});
 
   final bool excused;
+  final ExcusedSpanRow? planned;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final plan = planned;
     return PopupMenuButton<int>(
       icon: const Icon(Icons.more_vert_rounded),
       onSelected: (v) {
@@ -519,6 +522,8 @@ class _ExcusedMenu extends StatelessWidget {
           context.pushNamed('excused');
         } else if (excused) {
           showEndSheet(context);
+        } else if (plan != null) {
+          showStretchEditSheet(context, span: plan);
         } else {
           showStartSheet(context);
         }
@@ -529,9 +534,19 @@ class _ExcusedMenu extends StatelessWidget {
           child: ListTile(
             contentPadding: EdgeInsets.zero,
             leading: Icon(
-              excused ? Icons.play_arrow_rounded : Icons.pause_rounded,
+              excused
+                  ? Icons.play_arrow_rounded
+                  : plan != null
+                  ? Icons.edit_calendar_rounded
+                  : Icons.pause_rounded,
             ),
-            title: Text(excused ? l.excusedMenuEnd : l.excusedMenuStart),
+            title: Text(
+              excused
+                  ? l.excusedMenuEnd
+                  : plan != null
+                  ? l.excusedEditTitle
+                  : l.excusedMenuStart,
+            ),
           ),
         ),
         PopupMenuItem(
