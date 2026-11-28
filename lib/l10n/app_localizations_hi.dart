@@ -2494,6 +2494,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'उज़्र की वजह से रुका हुआ है। अगर आपने किया है, तो “कर लिया” दबाएँ।';
 
   @override
+  String get excusedRowHintPartial =>
+      'उज़्र की वजह से रुका हुआ है। अगर आपने और किया है, तो “+” दबाएँ।';
+
+  @override
   String get excusedDidIt => 'कर लिया';
 
   @override

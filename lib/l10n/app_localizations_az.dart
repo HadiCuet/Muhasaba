@@ -2487,6 +2487,10 @@ class AppLocalizationsAz extends AppLocalizations {
       'Üzrlü olduğunuz müddətdə fasilədədir. Etmisinizsə, «Etdim» düyməsinə toxunun.';
 
   @override
+  String get excusedRowHintPartial =>
+      'Üzrlü olduğunuz müddətdə fasilədədir. Daha çox etmisinizsə, «+» düyməsinə toxunun.';
+
+  @override
   String get excusedDidIt => 'Etdim';
 
   @override

@@ -1982,6 +1982,10 @@
   "@excusedRowHint": {
     "description": "Snackbar when a paused row is tapped. \"Did it\" must match excusedDidIt"
   },
+  "excusedRowHintPartial": "Paused while you're excused. Use + if you did more.",
+  "@excusedRowHintPartial": {
+    "description": "Snackbar when a paused row that is partly done (its stepper shows e.g. 2/8) is tapped. \"+\" is the stepper's add button"
+  },
   "excusedDidIt": "Did it",
   "@excusedDidIt": {
     "description": "Button on a paused amal row to record that the user did it anyway (short)"

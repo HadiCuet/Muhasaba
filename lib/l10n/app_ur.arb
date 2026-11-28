@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, =1{{countText} شمار ہوا} other{{countText} شمار ہوئے}}",
   "excusedShowLess": "کم دکھائیں",
   "excusedRowHint": "عذر کی وجہ سے موقوف ہے۔ اگر آپ نے یہ کر لیا ہے تو \"کر لیا\" دبائیں۔",
+  "excusedRowHintPartial": "عذر کی وجہ سے موقوف ہے۔ اگر آپ نے مزید کیا ہے تو \"+\" دبائیں۔",
   "excusedDidIt": "کر لیا",
   "excusedCountItToday": "آج کے لیے شمار کریں؟",
   "excusedCountItDay": "اس دن کے لیے شمار کریں؟",

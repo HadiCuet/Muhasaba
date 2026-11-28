@@ -2501,6 +2501,10 @@ class AppLocalizationsSw extends AppLocalizations {
       'Imesitishwa ukiwa na udhuru. Gusa “Nimeifanya” kama umeifanya.';
 
   @override
+  String get excusedRowHintPartial =>
+      'Imesitishwa ukiwa na udhuru. Gusa “+” kama umefanya zaidi.';
+
+  @override
   String get excusedDidIt => 'Nimeifanya';
 
   @override

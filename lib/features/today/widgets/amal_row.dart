@@ -153,7 +153,15 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
     final l = AppLocalizations.of(context);
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(l.excusedRowHint)));
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            widget.row.isPausedIdle
+                ? l.excusedRowHint
+                : l.excusedRowHintPartial,
+          ),
+        ),
+      );
   }
 
   void _count([int? itemId]) {
@@ -297,7 +305,7 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
               // Main tappable row.
               InkWell(
                 borderRadius: BorderRadius.circular(12),
-                onTap: pausedIdle ? _pausedHint : _toggleCompletion,
+                onTap: pausedLook ? _pausedHint : _toggleCompletion,
                 onDoubleTap: widget.onEdit,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
@@ -348,12 +356,13 @@ class _AmalRowTileState extends ConsumerState<AmalRowTile> {
                                     paused: pausedLook,
                                   ),
                                 ],
-                                if (row.isCounted) ...[
-                                  const SizedBox(width: 6),
-                                  _CountedTag(label: l.excusedCountedTag),
-                                ],
                               ],
                             ),
+                            if (row.isCounted)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 3),
+                                child: _CountedTag(label: l.excusedCountedTag),
+                              ),
                             // Note preview (collapsed).
                             if (!_noteExpanded &&
                                 row.note != null &&

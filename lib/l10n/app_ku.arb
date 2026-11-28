@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, one{{countText} hat hesibandin} other{{countText} hatin hesibandin}}",
   "excusedShowLess": "Kêmtir nîşan bide",
   "excusedRowHint": "Dema uzra te hebe rawestiyayî ye. Heke te ew kiribe, li “Min kir” bitikîne.",
+  "excusedRowHintPartial": "Dema uzra te hebe rawestiyayî ye. Heke te zêdetir kiribe, li “+” bitikîne.",
   "excusedDidIt": "Min kir",
   "excusedCountItToday": "Ji bo îro were hesibandin?",
   "excusedCountItDay": "Ji bo vê rojê were hesibandin?",

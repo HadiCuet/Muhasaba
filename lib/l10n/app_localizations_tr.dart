@@ -2489,6 +2489,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Mazeretli günlerinizde duraklatılır. Yaptıysanız “Yaptım” düğmesine dokunun.';
 
   @override
+  String get excusedRowHintPartial =>
+      'Mazeretli günlerinizde duraklatılır. Daha fazlasını yaptıysanız “+” düğmesine dokunun.';
+
+  @override
   String get excusedDidIt => 'Yaptım';
 
   @override

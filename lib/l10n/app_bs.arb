@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, one{{countText} uračunat} few{{countText} uračunata} other{{countText} uračunato}}",
   "excusedShowLess": "Prikaži manje",
   "excusedRowHint": "Pauzirano dok imate opravdanje. Ako ste ga obavili, dodirnite „Obavljeno“.",
+  "excusedRowHintPartial": "Pauzirano dok imate opravdanje. Ako ste obavili više, dodirnite „+“.",
   "excusedDidIt": "Obavljeno",
   "excusedCountItToday": "Uračunati za danas?",
   "excusedCountItDay": "Uračunati za ovaj dan?",

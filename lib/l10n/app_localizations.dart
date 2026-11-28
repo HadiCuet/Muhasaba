@@ -4280,6 +4280,12 @@ abstract class AppLocalizations {
   /// **'Paused while you\'re excused. Use \"Did it\" if you did it.'**
   String get excusedRowHint;
 
+  /// Snackbar when a paused row that is partly done (its stepper shows e.g. 2/8) is tapped. "+" is the stepper's add button
+  ///
+  /// In en, this message translates to:
+  /// **'Paused while you\'re excused. Use + if you did more.'**
+  String get excusedRowHintPartial;
+
   /// Button on a paused amal row to record that the user did it anyway (short)
   ///
   /// In en, this message translates to:

@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, other{an ƙidaya {countText}}}",
   "excusedShowLess": "Nuna kaɗan",
   "excusedRowHint": "An dakatar da shi saboda uzuri. Idan an yi shi, danna “Na yi”.",
+  "excusedRowHintPartial": "An dakatar da shi saboda uzuri. Idan an yi fiye da haka, danna “+”.",
   "excusedDidIt": "Na yi",
   "excusedCountItToday": "A ƙidaya shi a yau?",
   "excusedCountItDay": "A ƙidaya shi a wannan rana?",

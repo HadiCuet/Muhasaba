@@ -2499,6 +2499,10 @@ class AppLocalizationsTg extends AppLocalizations {
       'Дар рӯзҳои узр таваққуф шудааст. Агар иҷро кардед, «Иҷро кардам»-ро пахш кунед.';
 
   @override
+  String get excusedRowHintPartial =>
+      'Дар рӯзҳои узр таваққуф шудааст. Агар бештар иҷро кардед, «+»-ро пахш кунед.';
+
+  @override
   String get excusedDidIt => 'Иҷро кардам';
 
   @override

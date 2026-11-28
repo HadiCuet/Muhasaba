@@ -2484,6 +2484,10 @@ class AppLocalizationsTk extends AppLocalizations {
       'Sebäpli günleriňizde togtadyldy. Eden bolsaňyz, «Etdim» düwmesine basyň.';
 
   @override
+  String get excusedRowHintPartial =>
+      'Sebäpli günleriňizde togtadyldy. Köpräk eden bolsaňyz, «+» düwmesine basyň.';
+
+  @override
   String get excusedDidIt => 'Etdim';
 
   @override

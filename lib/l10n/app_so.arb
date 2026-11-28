@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, other{{countText} la tiriyay}}",
   "excusedShowLess": "Muuji in ka yar",
   "excusedRowHint": "Waa la hakiyay inta aad cudurdaar leedahay. Haddii aad samaysay, taabo “Waan sameeyay”.",
+  "excusedRowHintPartial": "Waa la hakiyay inta aad cudurdaar leedahay. Haddii aad intaas ka badan samaysay, taabo “+”.",
   "excusedDidIt": "Waan sameeyay",
   "excusedCountItToday": "Ma u tirinaysaa maanta?",
   "excusedCountItDay": "Ma u tirinaysaa maalintan?",

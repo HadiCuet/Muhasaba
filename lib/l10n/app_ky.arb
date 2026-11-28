@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, other{{countText} эсепке алынды}}",
   "excusedShowLess": "Азыраак көрсөтүү",
   "excusedRowHint": "Себептүү күндөрүңүздө тындырылган. Аткарган болсоңуз, «Аткардым» баскычын басыңыз.",
+  "excusedRowHintPartial": "Себептүү күндөрүңүздө тындырылган. Көбүрөөк аткарган болсоңуз, «+» баскычын басыңыз.",
   "excusedDidIt": "Аткардым",
   "excusedCountItToday": "Бүгүнгө эсепке алынсынбы?",
   "excusedCountItDay": "Бул күнгө эсепке алынсынбы?",

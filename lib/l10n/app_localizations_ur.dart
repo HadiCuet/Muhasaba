@@ -2496,6 +2496,10 @@ class AppLocalizationsUr extends AppLocalizations {
       'عذر کی وجہ سے موقوف ہے۔ اگر آپ نے یہ کر لیا ہے تو \"کر لیا\" دبائیں۔';
 
   @override
+  String get excusedRowHintPartial =>
+      'عذر کی وجہ سے موقوف ہے۔ اگر آپ نے مزید کیا ہے تو \"+\" دبائیں۔';
+
+  @override
   String get excusedDidIt => 'کر لیا';
 
   @override

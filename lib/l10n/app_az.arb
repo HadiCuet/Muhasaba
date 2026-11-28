@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, other{{countText} sayıldı}}",
   "excusedShowLess": "Daha az göstər",
   "excusedRowHint": "Üzrlü olduğunuz müddətdə fasilədədir. Etmisinizsə, «Etdim» düyməsinə toxunun.",
+  "excusedRowHintPartial": "Üzrlü olduğunuz müddətdə fasilədədir. Daha çox etmisinizsə, «+» düyməsinə toxunun.",
   "excusedDidIt": "Etdim",
   "excusedCountItToday": "Bu gün üçün sayılsın?",
   "excusedCountItDay": "Bu tarix üçün sayılsın?",

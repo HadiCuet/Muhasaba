@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, other{{countText} ҳисоб шуд}}",
   "excusedShowLess": "Камтар нишон додан",
   "excusedRowHint": "Дар рӯзҳои узр таваққуф шудааст. Агар иҷро кардед, «Иҷро кардам»-ро пахш кунед.",
+  "excusedRowHintPartial": "Дар рӯзҳои узр таваққуф шудааст. Агар бештар иҷро кардед, «+»-ро пахш кунед.",
   "excusedDidIt": "Иҷро кардам",
   "excusedCountItToday": "Барои имрӯз ҳисоб карда шавад?",
   "excusedCountItDay": "Барои ин рӯз ҳисоб карда шавад?",

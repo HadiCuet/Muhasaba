@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, =1{{countText} गिना गया} other{{countText} गिने गए}}",
   "excusedShowLess": "कम दिखाएँ",
   "excusedRowHint": "उज़्र की वजह से रुका हुआ है। अगर आपने किया है, तो “कर लिया” दबाएँ।",
+  "excusedRowHintPartial": "उज़्र की वजह से रुका हुआ है। अगर आपने और किया है, तो “+” दबाएँ।",
   "excusedDidIt": "कर लिया",
   "excusedCountItToday": "आज के लिए गिनें?",
   "excusedCountItDay": "इस दिन के लिए गिनें?",

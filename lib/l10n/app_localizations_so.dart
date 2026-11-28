@@ -2506,6 +2506,10 @@ class AppLocalizationsSo extends AppLocalizations {
       'Waa la hakiyay inta aad cudurdaar leedahay. Haddii aad samaysay, taabo “Waan sameeyay”.';
 
   @override
+  String get excusedRowHintPartial =>
+      'Waa la hakiyay inta aad cudurdaar leedahay. Haddii aad intaas ka badan samaysay, taabo “+”.';
+
+  @override
   String get excusedDidIt => 'Waan sameeyay';
 
   @override

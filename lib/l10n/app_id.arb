@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, other{{countText} dihitung}}",
   "excusedShowLess": "Ciutkan",
   "excusedRowHint": "Dijeda selama Anda berhalangan. Ketuk “Sudah” jika Anda mengerjakannya.",
+  "excusedRowHintPartial": "Dijeda selama Anda berhalangan. Ketuk “+” jika Anda mengerjakan lebih banyak.",
   "excusedDidIt": "Sudah",
   "excusedCountItToday": "Hitung untuk hari ini?",
   "excusedCountItDay": "Hitung untuk hari itu?",

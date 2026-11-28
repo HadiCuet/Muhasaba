@@ -2494,6 +2494,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'ওজরের কারণে বিরতিতে আছে। করে থাকলে “করেছি” চাপুন।';
 
   @override
+  String get excusedRowHintPartial =>
+      'ওজরের কারণে বিরতিতে আছে। আরও করে থাকলে “+” চাপুন।';
+
+  @override
   String get excusedDidIt => 'করেছি';
 
   @override

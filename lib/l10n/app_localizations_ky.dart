@@ -2490,6 +2490,10 @@ class AppLocalizationsKy extends AppLocalizations {
       'Себептүү күндөрүңүздө тындырылган. Аткарган болсоңуз, «Аткардым» баскычын басыңыз.';
 
   @override
+  String get excusedRowHintPartial =>
+      'Себептүү күндөрүңүздө тындырылган. Көбүрөөк аткарган болсоңуз, «+» баскычын басыңыз.';
+
+  @override
   String get excusedDidIt => 'Аткардым';
 
   @override

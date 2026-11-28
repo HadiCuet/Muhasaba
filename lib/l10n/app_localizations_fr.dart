@@ -2532,6 +2532,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'En pause pendant votre dispense. Si vous l\'avez accompli, appuyez sur « Je l\'ai fait ».';
 
   @override
+  String get excusedRowHintPartial =>
+      'En pause pendant votre dispense. Si vous en avez fait plus, appuyez sur « + ».';
+
+  @override
   String get excusedDidIt => 'Je l\'ai fait';
 
   @override

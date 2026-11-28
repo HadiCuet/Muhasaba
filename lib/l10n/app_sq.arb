@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, =1{{countText} u llogarit} other{{countText} u llogaritën}}",
   "excusedShowLess": "Shfaq më pak",
   "excusedRowHint": "Pezullohet gjatë ditëve të justifikuara. Nëse e keni kryer, prekni “E kreva”.",
+  "excusedRowHintPartial": "Pezullohet gjatë ditëve të justifikuara. Nëse keni kryer më shumë, prekni “+”.",
   "excusedDidIt": "E kreva",
   "excusedCountItToday": "Të llogaritet për sot?",
   "excusedCountItDay": "Të llogaritet për këtë ditë?",

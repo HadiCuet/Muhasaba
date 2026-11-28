@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, one{{countText} compté} other{{countText} comptés}}",
   "excusedShowLess": "Afficher moins",
   "excusedRowHint": "En pause pendant votre dispense. Si vous l'avez accompli, appuyez sur « Je l'ai fait ».",
+  "excusedRowHintPartial": "En pause pendant votre dispense. Si vous en avez fait plus, appuyez sur « + ».",
   "excusedDidIt": "Je l'ai fait",
   "excusedCountItToday": "Le compter pour aujourd'hui ?",
   "excusedCountItDay": "Le compter pour ce jour ?",

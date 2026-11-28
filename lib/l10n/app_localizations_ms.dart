@@ -2490,6 +2490,10 @@ class AppLocalizationsMs extends AppLocalizations {
       'Dijeda semasa anda uzur. Ketik “Sudah buat” jika anda telah melakukannya.';
 
   @override
+  String get excusedRowHintPartial =>
+      'Dijeda semasa anda uzur. Ketik “+” jika anda telah melakukan lebih banyak.';
+
+  @override
   String get excusedDidIt => 'Sudah buat';
 
   @override

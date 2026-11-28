@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, other{{countText} tasi hisoblandi}}",
   "excusedShowLess": "Kamroq ko'rsatish",
   "excusedRowHint": "Uzrli paytingizda to'xtatilgan. Agar bajargan bo'lsangiz, «Bajardim» tugmasini bosing.",
+  "excusedRowHintPartial": "Uzrli paytingizda to'xtatilgan. Agar ko'proq bajargan bo'lsangiz, «+» tugmasini bosing.",
   "excusedDidIt": "Bajardim",
   "excusedCountItToday": "Bugun uchun hisoblansinmi?",
   "excusedCountItDay": "Shu kun uchun hisoblansinmi?",

@@ -2572,6 +2572,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'متوقف مؤقتًا أثناء العذر. إن أدّيته فاضغط «أدّيته».';
 
   @override
+  String get excusedRowHintPartial =>
+      'متوقف مؤقتًا أثناء العذر. إن أدّيت المزيد فاضغط «+».';
+
+  @override
   String get excusedDidIt => 'أدّيته';
 
   @override

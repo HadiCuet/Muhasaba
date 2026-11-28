@@ -2496,6 +2496,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Dijeda selama Anda berhalangan. Ketuk “Sudah” jika Anda mengerjakannya.';
 
   @override
+  String get excusedRowHintPartial =>
+      'Dijeda selama Anda berhalangan. Ketuk “+” jika Anda mengerjakan lebih banyak.';
+
+  @override
   String get excusedDidIt => 'Sudah';
 
   @override

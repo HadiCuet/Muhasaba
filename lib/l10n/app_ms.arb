@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, other{{countText} dikira}}",
   "excusedShowLess": "Tunjukkan kurang",
   "excusedRowHint": "Dijeda semasa anda uzur. Ketik “Sudah buat” jika anda telah melakukannya.",
+  "excusedRowHintPartial": "Dijeda semasa anda uzur. Ketik “+” jika anda telah melakukan lebih banyak.",
   "excusedDidIt": "Sudah buat",
   "excusedCountItToday": "Kira untuk hari ini?",
   "excusedCountItDay": "Kira untuk hari itu?",

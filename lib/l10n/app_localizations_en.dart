@@ -2513,6 +2513,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Paused while you\'re excused. Use \"Did it\" if you did it.';
 
   @override
+  String get excusedRowHintPartial =>
+      'Paused while you\'re excused. Use + if you did more.';
+
+  @override
   String get excusedDidIt => 'Did it';
 
   @override

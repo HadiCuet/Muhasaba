@@ -2499,6 +2499,10 @@ class AppLocalizationsKu extends AppLocalizations {
       'Dema uzra te hebe rawestiyayî ye. Heke te ew kiribe, li “Min kir” bitikîne.';
 
   @override
+  String get excusedRowHintPartial =>
+      'Dema uzra te hebe rawestiyayî ye. Heke te zêdetir kiribe, li “+” bitikîne.';
+
+  @override
   String get excusedDidIt => 'Min kir';
 
   @override

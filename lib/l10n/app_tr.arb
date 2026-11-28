@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, other{{countText} tanesi sayıldı}}",
   "excusedShowLess": "Daha az göster",
   "excusedRowHint": "Mazeretli günlerinizde duraklatılır. Yaptıysanız “Yaptım” düğmesine dokunun.",
+  "excusedRowHintPartial": "Mazeretli günlerinizde duraklatılır. Daha fazlasını yaptıysanız “+” düğmesine dokunun.",
   "excusedDidIt": "Yaptım",
   "excusedCountItToday": "Bugün için sayılsın mı?",
   "excusedCountItDay": "Bu tarih için sayılsın mı?",

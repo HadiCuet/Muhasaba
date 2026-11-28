@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, other{{countText} hasaba alyndy}}",
   "excusedShowLess": "Azrak görkezmek",
   "excusedRowHint": "Sebäpli günleriňizde togtadyldy. Eden bolsaňyz, «Etdim» düwmesine basyň.",
+  "excusedRowHintPartial": "Sebäpli günleriňizde togtadyldy. Köpräk eden bolsaňyz, «+» düwmesine basyň.",
   "excusedDidIt": "Etdim",
   "excusedCountItToday": "Bu gün üçin hasaba alynsynmy?",
   "excusedCountItDay": "Bu sene üçin hasaba alynsynmy?",

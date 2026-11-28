@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, =1{{countText} حساب شوی} other{{countText} حساب شوي}}",
   "excusedShowLess": "لږ ښودل",
   "excusedRowHint": "د عذر له امله ودرول شوی. که مو ترسره کړی وي، په «ترسره مې کړ» ټک وکړئ.",
+  "excusedRowHintPartial": "د عذر له امله ودرول شوی. که مو نور هم ترسره کړي وي، په «+» ټک وکړئ.",
   "excusedDidIt": "ترسره مې کړ",
   "excusedCountItToday": "د نن لپاره دې حساب شي؟",
   "excusedCountItDay": "د دې ورځې لپاره دې حساب شي؟",

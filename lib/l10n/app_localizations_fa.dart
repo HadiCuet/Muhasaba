@@ -2489,6 +2489,10 @@ class AppLocalizationsFa extends AppLocalizations {
       'در روزهای عذر متوقف است. اگر انجامش داده‌اید، «انجام دادم» را بزنید.';
 
   @override
+  String get excusedRowHintPartial =>
+      'در روزهای عذر متوقف است. اگر بیشتر انجام داده‌اید، «+» را بزنید.';
+
+  @override
   String get excusedDidIt => 'انجام دادم';
 
   @override

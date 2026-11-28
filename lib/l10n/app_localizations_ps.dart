@@ -2490,6 +2490,10 @@ class AppLocalizationsPs extends AppLocalizations {
       'د عذر له امله ودرول شوی. که مو ترسره کړی وي، په «ترسره مې کړ» ټک وکړئ.';
 
   @override
+  String get excusedRowHintPartial =>
+      'د عذر له امله ودرول شوی. که مو نور هم ترسره کړي وي، په «+» ټک وکړئ.';
+
+  @override
   String get excusedDidIt => 'ترسره مې کړ';
 
   @override

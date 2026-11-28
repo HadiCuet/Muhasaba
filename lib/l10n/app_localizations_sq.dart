@@ -2507,6 +2507,10 @@ class AppLocalizationsSq extends AppLocalizations {
       'Pezullohet gjatë ditëve të justifikuara. Nëse e keni kryer, prekni “E kreva”.';
 
   @override
+  String get excusedRowHintPartial =>
+      'Pezullohet gjatë ditëve të justifikuara. Nëse keni kryer më shumë, prekni “+”.';
+
+  @override
   String get excusedDidIt => 'E kreva';
 
   @override

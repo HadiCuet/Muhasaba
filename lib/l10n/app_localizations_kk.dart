@@ -2490,6 +2490,10 @@ class AppLocalizationsKk extends AppLocalizations {
       'Ғұзырлы кезіңізде кідіртілген. Орындаған болсаңыз, «Орындадым» түймесін басыңыз.';
 
   @override
+  String get excusedRowHintPartial =>
+      'Ғұзырлы кезіңізде кідіртілген. Көбірек орындаған болсаңыз, «+» түймесін басыңыз.';
+
+  @override
   String get excusedDidIt => 'Орындадым';
 
   @override

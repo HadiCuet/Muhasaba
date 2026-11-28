@@ -2540,6 +2540,10 @@ class AppLocalizationsBs extends AppLocalizations {
       'Pauzirano dok imate opravdanje. Ako ste ga obavili, dodirnite „Obavljeno“.';
 
   @override
+  String get excusedRowHintPartial =>
+      'Pauzirano dok imate opravdanje. Ako ste obavili više, dodirnite „+“.';
+
+  @override
   String get excusedDidIt => 'Obavljeno';
 
   @override

@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, other{{countText}টি গণ্য হয়েছে}}",
   "excusedShowLess": "কম দেখান",
   "excusedRowHint": "ওজরের কারণে বিরতিতে আছে। করে থাকলে “করেছি” চাপুন।",
+  "excusedRowHintPartial": "ওজরের কারণে বিরতিতে আছে। আরও করে থাকলে “+” চাপুন।",
   "excusedDidIt": "করেছি",
   "excusedCountItToday": "আজকের জন্য গণ্য করবেন?",
   "excusedCountItDay": "এই দিনের জন্য গণ্য করবেন?",

@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, one{{countText} imehesabiwa} other{{countText} zimehesabiwa}}",
   "excusedShowLess": "Onyesha kidogo",
   "excusedRowHint": "Imesitishwa ukiwa na udhuru. Gusa “Nimeifanya” kama umeifanya.",
+  "excusedRowHintPartial": "Imesitishwa ukiwa na udhuru. Gusa “+” kama umefanya zaidi.",
   "excusedDidIt": "Nimeifanya",
   "excusedCountItToday": "Ihesabu kwa leo?",
   "excusedCountItDay": "Ihesabu kwa siku hii?",

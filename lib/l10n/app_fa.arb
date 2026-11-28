@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, other{{countText} حساب‌شده}}",
   "excusedShowLess": "نمایش کمتر",
   "excusedRowHint": "در روزهای عذر متوقف است. اگر انجامش داده‌اید، «انجام دادم» را بزنید.",
+  "excusedRowHintPartial": "در روزهای عذر متوقف است. اگر بیشتر انجام داده‌اید، «+» را بزنید.",
   "excusedDidIt": "انجام دادم",
   "excusedCountItToday": "برای امروز حساب شود؟",
   "excusedCountItDay": "برای این روز حساب شود؟",

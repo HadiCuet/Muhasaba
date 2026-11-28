@@ -2495,6 +2495,10 @@ class AppLocalizationsUz extends AppLocalizations {
       'Uzrli paytingizda to\'xtatilgan. Agar bajargan bo\'lsangiz, «Bajardim» tugmasini bosing.';
 
   @override
+  String get excusedRowHintPartial =>
+      'Uzrli paytingizda to\'xtatilgan. Agar ko\'proq bajargan bo\'lsangiz, «+» tugmasini bosing.';
+
+  @override
   String get excusedDidIt => 'Bajardim';
 
   @override

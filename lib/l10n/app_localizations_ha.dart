@@ -2494,6 +2494,10 @@ class AppLocalizationsHa extends AppLocalizations {
       'An dakatar da shi saboda uzuri. Idan an yi shi, danna “Na yi”.';
 
   @override
+  String get excusedRowHintPartial =>
+      'An dakatar da shi saboda uzuri. Idan an yi fiye da haka, danna “+”.';
+
+  @override
   String get excusedDidIt => 'Na yi';
 
   @override

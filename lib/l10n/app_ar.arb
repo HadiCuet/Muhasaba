@@ -687,6 +687,7 @@
   "excusedCounted": "{count, plural, other{المحتسبة: {countText}}}",
   "excusedShowLess": "عرض أقل",
   "excusedRowHint": "متوقف مؤقتًا أثناء العذر. إن أدّيته فاضغط «أدّيته».",
+  "excusedRowHintPartial": "متوقف مؤقتًا أثناء العذر. إن أدّيت المزيد فاضغط «+».",
   "excusedDidIt": "أدّيته",
   "excusedCountItToday": "احتسابه اليوم؟",
   "excusedCountItDay": "احتسابه لهذا اليوم؟",
