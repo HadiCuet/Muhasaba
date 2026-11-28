@@ -1712,7 +1712,8 @@ class AppLocalizationsSo extends AppLocalizations {
   }
 
   @override
-  String get tipSheetOtherWays => 'Ma waydaa ikhtiyaar kugu habboon?';
+  String get tipSheetOtherWays =>
+      'Ma rabtaa inaad bixiso lacag kale, mise inaad si toos ah noo soo dirto?';
 
   @override
   String get tipSheetWriteToUs => 'Noo qor';
@@ -1742,6 +1743,37 @@ class AppLocalizationsSo extends AppLocalizations {
 
   @override
   String get tipUnavailable => 'Iibsashada hadda laguma heli karo qalabkan.';
+
+  @override
+  String get todaySupportTitle =>
+      'Camallada maanta oo dhan waa la dhammeeyay, Alxamdulillaah';
+
+  @override
+  String get todaySupportBody =>
+      'Muhasaba waa bilaash, xayeysiisna ma leh. Haddii uu ku anfaco, horumarintiisa waxaad ku taageeri kartaa hadiyad.';
+
+  @override
+  String get todaySupportNotNow => 'Hadda maya';
+
+  @override
+  String supportTotalAmals(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In ka badan $countText camal ayaa lagu diiwaangeliyay Muhasaba',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String supportTotalPeople(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In ka badan $countText qof ayaa isticmaala Muhasaba',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get optionSetJamaa => 'Jamaaco';

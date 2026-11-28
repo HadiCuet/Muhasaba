@@ -1699,7 +1699,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get tipSheetOtherWays =>
-      'کوئی ایسا آپشن نہیں مل رہا جو آپ کے لیے مناسب ہو؟';
+      'کوئی اور رقم دینا یا براہِ راست ہمیں ادائیگی کرنا چاہتے ہیں؟';
 
   @override
   String get tipSheetWriteToUs => 'ہمیں لکھیں';
@@ -1730,6 +1730,36 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get tipUnavailable => 'اس ڈیوائس پر فی الحال خریداری دستیاب نہیں۔';
+
+  @override
+  String get todaySupportTitle => 'آج کے تمام اعمال مکمل، الحمد للہ';
+
+  @override
+  String get todaySupportBody =>
+      'محاسبہ ایپ مفت ہے اور اس میں کوئی اشتہار نہیں۔ اگر یہ آپ کے کام آتی ہے تو آپ ہدیے کے ذریعے اس کی ترقی میں تعاون کر سکتے ہیں۔';
+
+  @override
+  String get todaySupportNotNow => 'ابھی نہیں';
+
+  @override
+  String supportTotalAmals(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'محاسبہ میں $countText سے زیادہ اعمال درج ہو چکے ہیں',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String supportTotalPeople(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText سے زیادہ لوگ محاسبہ استعمال کر رہے ہیں',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get optionSetJamaa => 'جماعت';

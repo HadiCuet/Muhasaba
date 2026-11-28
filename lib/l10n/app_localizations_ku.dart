@@ -1703,7 +1703,8 @@ class AppLocalizationsKu extends AppLocalizations {
   }
 
   @override
-  String get tipSheetOtherWays => 'Vebijarkeke ku ji te re guncav be nabînî?';
+  String get tipSheetOtherWays =>
+      'Dixwazî mîqdareke din bidî, an jî rasterast ji me re bişînî?';
 
   @override
   String get tipSheetWriteToUs => 'Ji me re binivîse';
@@ -1733,6 +1734,36 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get tipUnavailable => 'Niha li ser vê amûrê kirîn ne mumkin e.';
+
+  @override
+  String get todaySupportTitle => 'Hemû kirinên îro qediyan, elhemdulillah';
+
+  @override
+  String get todaySupportBody =>
+      'Muhasaba belaş û bê reklam e. Heke ji te re bi kêr tê, tu dikarî bi bexşîşekê piştgiriya pêşxistina wê bikî.';
+
+  @override
+  String get todaySupportNotNow => 'Ne niha';
+
+  @override
+  String supportTotalAmals(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Zêdetirî $countText kirin bi Muhasaba hatin tomarkirin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String supportTotalPeople(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Zêdetirî $countText kes Muhasaba bi kar tînin',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get optionSetJamaa => 'Cemaet';

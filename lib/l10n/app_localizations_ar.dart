@@ -1749,7 +1749,8 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get tipSheetOtherWays => 'لا تجد خيارًا يناسبك؟';
+  String get tipSheetOtherWays =>
+      'تريد المساهمة بمبلغ آخر أو الدفع لنا مباشرةً؟';
 
   @override
   String get tipSheetWriteToUs => 'راسلنا';
@@ -1779,6 +1780,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tipUnavailable => 'عمليات الشراء غير متاحة على هذا الجهاز حاليًا.';
+
+  @override
+  String get todaySupportTitle => 'اكتمل كل شيء لهذا اليوم، الحمد لله';
+
+  @override
+  String get todaySupportBody =>
+      'تطبيق محاسبة مجاني وبلا إعلانات. إن وجدته مفيدًا، يمكنك دعم تطويره بمساهمة.';
+
+  @override
+  String get todaySupportNotNow => 'ليس الآن';
+
+  @override
+  String supportTotalAmals(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'سُجِّل أكثر من $countText عمل في محاسبة',
+      many: 'سُجِّل أكثر من $countText عملًا في محاسبة',
+      few: 'سُجِّل أكثر من $countText أعمال في محاسبة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String supportTotalPeople(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يستخدم محاسبة أكثر من $countText شخص',
+      many: 'يستخدم محاسبة أكثر من $countText شخصًا',
+      few: 'يستخدم محاسبة أكثر من $countText أشخاص',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get optionSetJamaa => 'الجماعة';

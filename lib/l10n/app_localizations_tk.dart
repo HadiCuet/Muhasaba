@@ -1693,7 +1693,8 @@ class AppLocalizationsTk extends AppLocalizations {
   }
 
   @override
-  String get tipSheetOtherWays => 'Size laýyk wariant tapmadyňyzmy?';
+  String get tipSheetOtherWays =>
+      'Başga möçber bermek ýa-da bize gönüden-göni tölemek isleýärsiňizmi?';
 
   @override
   String get tipSheetWriteToUs => 'Bize ýazyň';
@@ -1723,6 +1724,37 @@ class AppLocalizationsTk extends AppLocalizations {
 
   @override
   String get tipUnavailable => 'Häzir bu enjamda satyn almak mümkin däl.';
+
+  @override
+  String get todaySupportTitle =>
+      'Şu günki amallaryň hemmesi berjaý edildi, alhamdulillah';
+
+  @override
+  String get todaySupportBody =>
+      'Muhasaba mugt we mahabatsyz. Peýdaly bolsa, goşant bilen onuň ösüşini goldap bilersiňiz.';
+
+  @override
+  String get todaySupportNotNow => 'Häzir däl';
+
+  @override
+  String supportTotalAmals(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Muhasaba bilen $countText+ amal bellendi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String supportTotalPeople(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText+ adam ulanýar',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get optionSetJamaa => 'Jemagat';

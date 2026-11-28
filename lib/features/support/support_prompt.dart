@@ -7,6 +7,7 @@ import '../../data/repositories/settings_repository.dart';
 import '../../domain/models/support_prompt_state.dart';
 import '../../l10n/app_localizations.dart';
 import '../tutorial/tutorial_controller.dart';
+import 'support_totals.dart';
 import 'tip_sheet.dart';
 
 /// Active days before the first ask.
@@ -36,7 +37,9 @@ Future<void> maybeShowSupportPrompt(
   final completions = ref.read(completionRepositoryProvider);
   final settings = await repo.get();
   final state = settings.supportPromptState;
-  if (state == SupportPromptState.never || state == SupportPromptState.done) {
+  if (state == SupportPromptState.never ||
+      state == SupportPromptState.done ||
+      state == SupportPromptState.allAsked) {
     return;
   }
 
@@ -53,6 +56,7 @@ Future<void> maybeShowSupportPrompt(
     repo,
     ask: settings.supportAskCount + 1,
     activeDays: activeDays,
+    today: completedDate,
   );
 }
 
@@ -71,7 +75,9 @@ Future<void> maybeShowSupportIntro(BuildContext context, WidgetRef ref) async {
   if (settings.supportIntroSeen) return;
 
   final state = settings.supportPromptState;
-  if (state == SupportPromptState.never || state == SupportPromptState.done) {
+  if (state == SupportPromptState.never ||
+      state == SupportPromptState.done ||
+      state == SupportPromptState.allAsked) {
     await repo.setSupportIntroSeen(true);
     return;
   }
@@ -92,6 +98,7 @@ Future<void> maybeShowSupportIntro(BuildContext context, WidgetRef ref) async {
     repo,
     ask: settings.supportAskCount,
     activeDays: activeDays,
+    today: ref.read(currentMuhasabaDateProvider),
     isIntro: true,
   );
 }
@@ -112,6 +119,7 @@ Future<void> showSupportPromptForDebug(
     repo,
     ask: settings.supportAskCount + 1,
     activeDays: activeDays,
+    today: ref.read(currentMuhasabaDateProvider),
   );
 }
 
@@ -122,8 +130,10 @@ Future<void> _run(
   SettingsRepository repo, {
   required int ask,
   required int activeDays,
+  required DateTime today,
   bool isIntro = false,
 }) async {
+  await repo.setSupportPromptShownOn(today);
   if (!isIntro) await repo.setSupportAskCount(ask);
   FirebaseAnalytics.instance.logEvent(
     name: 'support_prompt_shown',
@@ -134,6 +144,7 @@ Future<void> _run(
   final choice =
       await showModalBottomSheet<_Choice>(
         context: context,
+        useRootNavigator: true,
         showDragHandle: true,
         useSafeArea: true,
         builder: (_) => const _PromptSheet(),
@@ -178,7 +189,7 @@ Future<void> _snoozeUnlessDone(
   final settings = await repo.get();
   if (settings.supportPromptState == SupportPromptState.done) return;
   if (ask >= kSupportPromptMaxAsks) {
-    await repo.setSupportPromptState(SupportPromptState.never);
+    await repo.setSupportPromptState(SupportPromptState.allAsked);
     return;
   }
   await repo.snoozeSupportPrompt(activeDays: activeDays);
@@ -191,6 +202,7 @@ class _PromptSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final total = supportTotalLine(context);
     return SafeArea(
       top: false,
       child: Padding(
@@ -208,6 +220,10 @@ class _PromptSheet extends StatelessWidget {
                 height: 1.4,
               ),
             ),
+            if (total != null) ...[
+              const SizedBox(height: 10),
+              Text(total, style: supportTotalStyle(theme)),
+            ],
             const SizedBox(height: 20),
             FilledButton(
               onPressed: () => Navigator.of(context).pop(_Choice.now),

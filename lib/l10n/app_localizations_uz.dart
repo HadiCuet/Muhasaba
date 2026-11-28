@@ -1702,7 +1702,8 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get tipSheetOtherWays => 'O\'zingizga mos variantni topmadingizmi?';
+  String get tipSheetOtherWays =>
+      'Boshqa miqdorda hissa qo\'shmoqchimisiz yoki bizga bevosita to\'lamoqchimisiz?';
 
   @override
   String get tipSheetWriteToUs => 'Bizga yozing';
@@ -1732,6 +1733,37 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get tipUnavailable => 'Hozircha bu qurilmada xarid qilib bo\'lmaydi.';
+
+  @override
+  String get todaySupportTitle =>
+      'Bugungi amallarning hammasi bajarildi, alhamdulilloh';
+
+  @override
+  String get todaySupportBody =>
+      'Muhosaba bepul va reklamasiz. Foydali deb bilsangiz, ilova rivojiga hissa qo\'shishingiz mumkin.';
+
+  @override
+  String get todaySupportNotNow => 'Hozir emas';
+
+  @override
+  String supportTotalAmals(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Muhosaba orqali $countText+ amal qayd etildi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String supportTotalPeople(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText+ kishi foydalanmoqda',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get optionSetJamaa => 'Jamoat';

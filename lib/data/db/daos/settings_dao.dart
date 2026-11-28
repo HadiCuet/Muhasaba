@@ -30,6 +30,10 @@ class SettingKeys {
   static const supportSnoozedAtActiveDays = 'support_snoozed_at_active_days';
   static const supportAskCount = 'support_ask_count'; // 0..3
   static const supportIntroSeen = 'support_intro_seen'; // "1" | "0"
+  static const supportPromptShownOn = 'support_prompt_shown_on'; // yyyy-MM-dd
+  static const supportCardShownOn = 'support_card_shown_on'; // yyyy-MM-dd
+  static const supportCardHiddenOn = 'support_card_hidden_on'; // yyyy-MM-dd
+  static const supportCardNotNowOn = 'support_card_not_now_on'; // yyyy-MM-dd
   static const excuseLastReason = 'excuse_last_reason'; // excuse_reasons.id
   static const excusedScreenSeen = 'excused_screen_seen'; // "1" | absent
 }

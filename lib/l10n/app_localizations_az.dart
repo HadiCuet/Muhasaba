@@ -1696,7 +1696,8 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
-  String get tipSheetOtherWays => 'Sizə uyğun bir seçim tapmadınız?';
+  String get tipSheetOtherWays =>
+      'Başqa məbləğdə töhfə vermək və ya birbaşa bizə ödəmək istəyirsiniz?';
 
   @override
   String get tipSheetWriteToUs => 'Bizə yazın';
@@ -1726,6 +1727,37 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get tipUnavailable => 'Hazırda bu cihazda alış mümkün deyil.';
+
+  @override
+  String get todaySupportTitle =>
+      'Bugünkü əməllərin hamısı tamamlandı, əlhəmdulillah';
+
+  @override
+  String get todaySupportBody =>
+      'Mühasibə pulsuz və reklamsızdır. Faydalı bilirsinizsə, töhfə ilə inkişafına dəstək ola bilərsiniz.';
+
+  @override
+  String get todaySupportNotNow => 'İndi yox';
+
+  @override
+  String supportTotalAmals(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mühasibə ilə $countText+ əməl qeyd olunub',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String supportTotalPeople(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText+ nəfər istifadə edir',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get optionSetJamaa => 'Camaat';

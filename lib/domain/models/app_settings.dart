@@ -23,6 +23,10 @@ class AppSettings {
     this.supportSnoozedAtActiveDays = 0,
     this.supportAskCount = 0,
     this.supportIntroSeen = false,
+    this.supportPromptShownOn,
+    this.supportCardShownOn,
+    this.supportCardHiddenOn,
+    this.supportCardNotNowOn,
   });
 
   /// 1..7, `DateTime.monday == 1`, `DateTime.saturday == 6`. Default: Saturday.
@@ -66,6 +70,18 @@ class AppSettings {
   /// Whether the one-time "tips exist now" intro has been shown.
   final bool supportIntroSeen;
 
+  /// Muhasaba date the support prompt sheet last appeared.
+  final DateTime? supportPromptShownOn;
+
+  /// Muhasaba date the support card on Today last appeared.
+  final DateTime? supportCardShownOn;
+
+  /// Muhasaba date the support card on Today was put away for the day.
+  final DateTime? supportCardHiddenOn;
+
+  /// Muhasaba date "Not now" was last tapped on the support card on Today.
+  final DateTime? supportCardNotNowOn;
+
   static const defaults = AppSettings(
     startOfWeek: DateTime.saturday,
     startOfMonth: 1,
@@ -89,6 +105,10 @@ class AppSettings {
     int? supportSnoozedAtActiveDays,
     int? supportAskCount,
     bool? supportIntroSeen,
+    DateTime? Function()? supportPromptShownOn,
+    DateTime? Function()? supportCardShownOn,
+    DateTime? Function()? supportCardHiddenOn,
+    DateTime? Function()? supportCardNotNowOn,
   }) {
     return AppSettings(
       startOfWeek: startOfWeek ?? this.startOfWeek,
@@ -111,6 +131,18 @@ class AppSettings {
           supportSnoozedAtActiveDays ?? this.supportSnoozedAtActiveDays,
       supportAskCount: supportAskCount ?? this.supportAskCount,
       supportIntroSeen: supportIntroSeen ?? this.supportIntroSeen,
+      supportPromptShownOn: supportPromptShownOn != null
+          ? supportPromptShownOn()
+          : this.supportPromptShownOn,
+      supportCardShownOn: supportCardShownOn != null
+          ? supportCardShownOn()
+          : this.supportCardShownOn,
+      supportCardHiddenOn: supportCardHiddenOn != null
+          ? supportCardHiddenOn()
+          : this.supportCardHiddenOn,
+      supportCardNotNowOn: supportCardNotNowOn != null
+          ? supportCardNotNowOn()
+          : this.supportCardNotNowOn,
     );
   }
 
@@ -132,7 +164,11 @@ class AppSettings {
           other.supportPromptState == supportPromptState &&
           other.supportSnoozedAtActiveDays == supportSnoozedAtActiveDays &&
           other.supportAskCount == supportAskCount &&
-          other.supportIntroSeen == supportIntroSeen;
+          other.supportIntroSeen == supportIntroSeen &&
+          other.supportPromptShownOn == supportPromptShownOn &&
+          other.supportCardShownOn == supportCardShownOn &&
+          other.supportCardHiddenOn == supportCardHiddenOn &&
+          other.supportCardNotNowOn == supportCardNotNowOn;
 
   @override
   int get hashCode => Object.hash(
@@ -151,5 +187,9 @@ class AppSettings {
     supportSnoozedAtActiveDays,
     supportAskCount,
     supportIntroSeen,
+    supportPromptShownOn,
+    supportCardShownOn,
+    supportCardHiddenOn,
+    supportCardNotNowOn,
   );
 }

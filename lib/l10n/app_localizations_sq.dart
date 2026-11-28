@@ -1706,7 +1706,8 @@ class AppLocalizationsSq extends AppLocalizations {
   }
 
   @override
-  String get tipSheetOtherWays => 'Nuk po gjeni një opsion që ju përshtatet?';
+  String get tipSheetOtherWays =>
+      'Dëshironi të jepni një shumë tjetër ose të na paguani drejtpërdrejt?';
 
   @override
   String get tipSheetWriteToUs => 'Na shkruani';
@@ -1738,6 +1739,37 @@ class AppLocalizationsSq extends AppLocalizations {
   @override
   String get tipUnavailable =>
       'Blerjet nuk janë të disponueshme në këtë pajisje për momentin.';
+
+  @override
+  String get todaySupportTitle =>
+      'Të gjitha amalet e sotme u kryen, elhamdulilah';
+
+  @override
+  String get todaySupportBody =>
+      'Muhasaba është falas dhe pa reklama. Nëse aplikacioni ju duket i dobishëm, mund ta mbështetni zhvillimin e tij me një kontribut.';
+
+  @override
+  String get todaySupportNotNow => 'Jo tani';
+
+  @override
+  String supportTotalAmals(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mbi $countText amale të regjistruara me Muhasaba',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String supportTotalPeople(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mbi $countText njerëz përdorin Muhasaba',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get optionSetJamaa => 'Xhemati';

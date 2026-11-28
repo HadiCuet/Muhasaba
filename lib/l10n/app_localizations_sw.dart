@@ -1701,7 +1701,8 @@ class AppLocalizationsSw extends AppLocalizations {
   }
 
   @override
-  String get tipSheetOtherWays => 'Huoni chaguo linalokufaa?';
+  String get tipSheetOtherWays =>
+      'Ungependa kutoa kiasi kingine, au kutulipa moja kwa moja?';
 
   @override
   String get tipSheetWriteToUs => 'Tuandikie';
@@ -1733,6 +1734,37 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get tipUnavailable =>
       'Ununuzi haupatikani kwenye kifaa hiki kwa sasa.';
+
+  @override
+  String get todaySupportTitle =>
+      'Amali zote za leo zimekamilika, alhamdulillah';
+
+  @override
+  String get todaySupportBody =>
+      'Muhasaba ni bure na haina matangazo. Ikiwa inakufaa, unaweza kuunga mkono maendeleo yake kwa zawadi ndogo.';
+
+  @override
+  String get todaySupportNotNow => 'Si sasa';
+
+  @override
+  String supportTotalAmals(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Zaidi ya amali $countText zimerekodiwa kwenye Muhasaba',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String supportTotalPeople(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Inatumiwa na zaidi ya watu $countText',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get optionSetJamaa => 'Jamaa';

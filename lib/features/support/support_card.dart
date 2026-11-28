@@ -6,6 +6,7 @@ import '../../domain/models/app_settings.dart';
 import '../../domain/models/tip_tier.dart';
 import '../../domain/utils/localized_number.dart';
 import '../../l10n/app_localizations.dart';
+import 'support_totals.dart';
 import 'tip_sheet.dart';
 
 /// Top card of Settings: the app's identity, and under it either the support
@@ -69,15 +70,19 @@ class SupportCard extends ConsumerWidget {
             const SizedBox(height: 10),
             Divider(height: 1, color: seed.withValues(alpha: 0.14)),
             const SizedBox(height: 10),
-            if (tier == null)
+            if (tier == null) ...[
               Text(
                 l.supportCardBody,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                   height: 1.35,
                 ),
-              )
-            else
+              ),
+              if (supportTotalLine(context) case final total?) ...[
+                const SizedBox(height: 6),
+                Text(total, style: supportTotalStyle(theme)),
+              ],
+            ] else
               _SupporterLines(tier: tier, since: settings.supporterSince),
             const SizedBox(height: 12),
             FilledButton(

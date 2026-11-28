@@ -1699,7 +1699,8 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get tipSheetOtherWays => 'Size uygun bir seçenek göremiyor musunuz?';
+  String get tipSheetOtherWays =>
+      'Farklı bir tutarla destek olmak ya da doğrudan bize ödeme yapmak mı istiyorsunuz?';
 
   @override
   String get tipSheetWriteToUs => 'Bize yazın';
@@ -1729,6 +1730,37 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tipUnavailable => 'Satın alma şu anda bu cihazda kullanılamıyor.';
+
+  @override
+  String get todaySupportTitle =>
+      'Bugünkü amellerin hepsi tamam, elhamdülillah';
+
+  @override
+  String get todaySupportBody =>
+      'Muhasaba ücretsiz ve reklamsız. İşinize yarıyorsa, geliştirilmesine küçük bir katkıyla destek olabilirsiniz.';
+
+  @override
+  String get todaySupportNotNow => 'Şimdi değil';
+
+  @override
+  String supportTotalAmals(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Muhasaba ile $countText+ amel kaydedildi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String supportTotalPeople(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText+ kişi kullanıyor',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get optionSetJamaa => 'Cemaat';

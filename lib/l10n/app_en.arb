@@ -1350,9 +1350,9 @@
       }
     }
   },
-  "tipSheetOtherWays": "Not seeing an option that works for you?",
+  "tipSheetOtherWays": "Want to give a different amount, or pay us directly?",
   "@tipSheetOtherWays": {
-    "description": "Fine print line before the 'Write to us' link. Reaches someone the four amounts do not suit — a different sum, or a store payment that will not go through for them. Must not mention paying, amounts, or the store."
+    "description": "Fine print line before the 'Write to us' link. Asks outright whether the user wants to give a sum the four amounts do not cover, or to pay the developer directly instead of through the store (bank transfer, mobile wallet and so on)."
   },
   "tipSheetWriteToUs": "Write to us",
   "@tipSheetWriteToUs": {
@@ -1395,6 +1395,42 @@
   "tipUnavailable": "Purchases aren't available on this device right now.",
   "@tipUnavailable": {
     "description": "Replaces the amounts when the store cannot be reached or products fail to load"
+  },
+  "todaySupportTitle": "All done for today, alhamdulillah",
+  "@todaySupportTitle": {
+    "description": "Title of the support card on Today, shown once every amal for the day is done. Praise in this language's own idiom; it credits no one with the result."
+  },
+  "todaySupportBody": "Muhasaba is free and ad-free. If you find it useful, you can support its development with a tip.",
+  "@todaySupportBody": {
+    "description": "Body of the support card on Today. Same promise as the Settings card: no guilt, no 'donate', no mention of who builds the app or what tips pay for."
+  },
+  "todaySupportNotNow": "Not now",
+  "@todaySupportNotNow": {
+    "description": "Text button that puts the support card on Today away for the rest of the day"
+  },
+  "supportTotalAmals": "{count, plural, other{{countText}+ amals logged with Muhasaba}}",
+  "@supportTotalAmals": {
+    "description": "Store-wide total on the support asks. countText is a number rounded down, e.g. 250,000; '+' or 'more than' says it is at least that. count only picks the plural form.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "countText": {
+        "type": "String"
+      }
+    }
+  },
+  "supportTotalPeople": "{count, plural, other{Used by {countText}+ people}}",
+  "@supportTotalPeople": {
+    "description": "Store-wide number of people using the app, shown on the support asks on alternate days with supportTotalAmals. Same number rules.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "countText": {
+        "type": "String"
+      }
+    }
   },
   "optionSetJamaa": "Jamaa",
   "optionJamaaAlone": "Alone",

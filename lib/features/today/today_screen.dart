@@ -19,6 +19,7 @@ import '../excused/stretch_edit_sheet.dart';
 import '../library/amal_library_screen.dart';
 import '../stats/stats_providers.dart';
 import '../support/support_prompt.dart';
+import '../support/support_today_card.dart';
 import '../tutorial/tutorial_anchors.dart';
 import 'completion_actions.dart';
 import 'widgets/amal_row.dart';
@@ -39,6 +40,7 @@ class TodayScreen extends ConsumerWidget {
     final viewMode = settingsAsync.value?.todayViewMode ?? 'grouped';
     final excused = ref.watch(excusedDaysProvider).value;
     final ongoing = excused?.ongoing;
+    final supportDue = ref.watch(supportCardDueProvider(date)).value ?? false;
 
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toString();
@@ -121,6 +123,11 @@ class TodayScreen extends ConsumerWidget {
             if (all.isEmpty && header == null) {
               return const _EmptyState();
             }
+            final supportCard =
+                supportDue &&
+                ongoing == null &&
+                rows.isNotEmpty &&
+                rows.every((r) => r.isCompleted);
             if (viewMode == 'grouped') {
               return _GroupedView(
                 rows: rows,
@@ -128,6 +135,7 @@ class TodayScreen extends ConsumerWidget {
                 streaks: streaks,
                 header: header,
                 footer: footer,
+                supportCard: supportCard,
               );
             }
             return _FlatView(
@@ -136,6 +144,7 @@ class TodayScreen extends ConsumerWidget {
               streaks: streaks,
               header: header,
               footer: footer,
+              supportCard: supportCard,
             );
           },
         ),
@@ -162,6 +171,14 @@ List<TodayRow> _reconcileOrder(List<TodayRow> local, List<TodayRow> incoming) {
   return List<TodayRow>.of(incoming);
 }
 
+Widget _stacked(Widget? above, Widget below) => above == null
+    ? below
+    : Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [above, below],
+      );
+
 class _FlatView extends ConsumerStatefulWidget {
   const _FlatView({
     required this.rows,
@@ -169,6 +186,7 @@ class _FlatView extends ConsumerStatefulWidget {
     required this.streaks,
     this.header,
     this.footer,
+    this.supportCard = false,
   });
 
   final List<TodayRow> rows;
@@ -176,20 +194,26 @@ class _FlatView extends ConsumerStatefulWidget {
   final Map<int, int> streaks;
   final Widget? header;
   final Widget? footer;
+  final bool supportCard;
 
   @override
   ConsumerState<_FlatView> createState() => _FlatViewState();
 }
 
-class _FlatViewState extends ConsumerState<_FlatView> {
+class _FlatViewState extends ConsumerState<_FlatView>
+    with SupportCardPlacement<_FlatView> {
   // Local copy so a drag-reorder updates the list synchronously (smooth drop);
   // the DB write flows back through the stream and is reconciled in place.
   late List<TodayRow> _rows;
 
   @override
+  bool get showsSupportCard => widget.supportCard;
+
+  @override
   void initState() {
     super.initState();
     _rows = List<TodayRow>.of(widget.rows);
+    placeSupportCard();
   }
 
   @override
@@ -198,15 +222,25 @@ class _FlatViewState extends ConsumerState<_FlatView> {
     if (!identical(oldWidget.rows, widget.rows)) {
       _rows = _reconcileOrder(_rows, widget.rows);
     }
+    placeSupportCard();
   }
 
   @override
   Widget build(BuildContext context) {
     final anchors = _tutorialAnchorIds(_rows);
+    final slot = supportSlot;
+    final card = slot == null
+        ? null
+        : SupportTodayCard(date: widget.date, slot: slot);
     return ReorderableListView.builder(
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 80),
-      header: widget.header,
-      footer: widget.footer,
+      scrollController: supportScroll,
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, kTodayListBottomSpacer),
+      header: slot == SupportCardSlot.top
+          ? _stacked(widget.header, card!)
+          : widget.header,
+      footer: slot == SupportCardSlot.end
+          ? _stacked(widget.footer, card!)
+          : widget.footer,
       itemCount: _rows.length,
       proxyDecorator: reorderProxyDecorator,
       onReorder: _reorder,
@@ -263,6 +297,7 @@ class _GroupedView extends ConsumerStatefulWidget {
     required this.streaks,
     this.header,
     this.footer,
+    this.supportCard = false,
   });
 
   final List<TodayRow> rows;
@@ -270,20 +305,26 @@ class _GroupedView extends ConsumerStatefulWidget {
   final Map<int, int> streaks;
   final Widget? header;
   final Widget? footer;
+  final bool supportCard;
 
   @override
   ConsumerState<_GroupedView> createState() => _GroupedViewState();
 }
 
-class _GroupedViewState extends ConsumerState<_GroupedView> {
+class _GroupedViewState extends ConsumerState<_GroupedView>
+    with SupportCardPlacement<_GroupedView> {
   // Local copy so a within-section drag-reorder updates synchronously (smooth
   // drop); the DB write flows back through the stream and is reconciled.
   late List<TodayRow> _rows;
 
   @override
+  bool get showsSupportCard => widget.supportCard;
+
+  @override
   void initState() {
     super.initState();
     _rows = List<TodayRow>.of(widget.rows);
+    placeSupportCard();
   }
 
   @override
@@ -292,12 +333,21 @@ class _GroupedViewState extends ConsumerState<_GroupedView> {
     if (!identical(oldWidget.rows, widget.rows)) {
       _rows = _reconcileOrder(_rows, widget.rows);
     }
+    placeSupportCard();
   }
+
+  Widget _supportSliver(SupportCardSlot slot) => SliverToBoxAdapter(
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: SupportTodayCard(date: widget.date, slot: slot),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
     final categories = ref.watch(categoriesProvider).value ?? <CategoryRow>[];
     final groups = TodayBuilder.groupRows(_rows, categories);
+    final slot = supportSlot;
 
     final slivers = <Widget>[
       const SliverToBoxAdapter(child: SizedBox(height: 8)),
@@ -308,6 +358,7 @@ class _GroupedViewState extends ConsumerState<_GroupedView> {
             child: widget.header,
           ),
         ),
+      if (slot == SupportCardSlot.top) _supportSliver(slot!),
     ];
     final anchors = _tutorialAnchorIds([for (final g in groups) ...g.rows]);
     for (var gi = 0; gi < groups.length; gi++) {
@@ -367,9 +418,12 @@ class _GroupedViewState extends ConsumerState<_GroupedView> {
         ),
       );
     }
-    slivers.add(const SliverToBoxAdapter(child: SizedBox(height: 80)));
+    if (slot == SupportCardSlot.end) slivers.add(_supportSliver(slot!));
+    slivers.add(
+      const SliverToBoxAdapter(child: SizedBox(height: kTodayListBottomSpacer)),
+    );
 
-    return CustomScrollView(slivers: slivers);
+    return CustomScrollView(controller: supportScroll, slivers: slivers);
   }
 
   void _reorderWithinGroup(

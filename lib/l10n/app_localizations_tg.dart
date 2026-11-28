@@ -1702,7 +1702,8 @@ class AppLocalizationsTg extends AppLocalizations {
   }
 
   @override
-  String get tipSheetOtherWays => 'Варианти мувофиқ наёфтед?';
+  String get tipSheetOtherWays =>
+      'Мехоҳед маблағи дигар диҳед ё бевосита ба мо пардохт кунед?';
 
   @override
   String get tipSheetWriteToUs => 'Ба мо нависед';
@@ -1733,6 +1734,37 @@ class AppLocalizationsTg extends AppLocalizations {
 
   @override
   String get tipUnavailable => 'Ҳоло дар ин дастгоҳ харид дастрас нест.';
+
+  @override
+  String get todaySupportTitle =>
+      'Ҳамаи амалҳои имрӯз анҷом ёфт, алҳамдулиллоҳ';
+
+  @override
+  String get todaySupportBody =>
+      'Муҳосиба ройгон ва бе реклама аст. Агар ба кори шумо ояд, метавонед рушди онро бо ҳадя дастгирӣ кунед.';
+
+  @override
+  String get todaySupportNotNow => 'Ҳоло не';
+
+  @override
+  String supportTotalAmals(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Дар Муҳосиба беш аз $countText амал сабт шудааст',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String supportTotalPeople(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Беш аз $countText нафар аз Муҳосиба истифода мебаранд',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get optionSetJamaa => 'Ҷамоат';

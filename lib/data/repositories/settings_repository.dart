@@ -83,6 +83,20 @@ class SettingsRepository {
   Future<void> setSupportIntroSeen(bool seen) =>
       _dao.set(SettingKeys.supportIntroSeen, seen ? '1' : '0');
 
+  Future<void> setSupportPromptShownOn(DateTime day) =>
+      _dao.set(SettingKeys.supportPromptShownOn, _formatDay(day));
+
+  Future<void> setSupportCardShownOn(DateTime day) =>
+      _dao.set(SettingKeys.supportCardShownOn, _formatDay(day));
+
+  /// Puts the Today support card away for [day]; [notNow] also starts the
+  /// longer wait before it may come back.
+  Future<void> hideSupportCard(DateTime day, {bool notNow = false}) =>
+      _dao.setAll({
+        SettingKeys.supportCardHiddenOn: _formatDay(day),
+        if (notNow) SettingKeys.supportCardNotNowOn: _formatDay(day),
+      });
+
   Future<void> snoozeSupportPrompt({required int activeDays}) => _dao.setAll({
     SettingKeys.supportPromptState: SupportPromptState.snoozed.name,
     SettingKeys.supportSnoozedAtActiveDays: activeDays.toString(),
@@ -129,7 +143,22 @@ class SettingsRepository {
           int.tryParse(m[SettingKeys.supportSnoozedAtActiveDays] ?? '') ?? 0,
       supportAskCount: int.tryParse(m[SettingKeys.supportAskCount] ?? '') ?? 0,
       supportIntroSeen: (m[SettingKeys.supportIntroSeen] ?? '0') == '1',
+      supportPromptShownOn: _parseDay(m[SettingKeys.supportPromptShownOn]),
+      supportCardShownOn: _parseDay(m[SettingKeys.supportCardShownOn]),
+      supportCardHiddenOn: _parseDay(m[SettingKeys.supportCardHiddenOn]),
+      supportCardNotNowOn: _parseDay(m[SettingKeys.supportCardNotNowOn]),
     );
+  }
+
+  String _formatDay(DateTime day) => DateTime.utc(
+    day.year,
+    day.month,
+    day.day,
+  ).toIso8601String().substring(0, 10);
+
+  DateTime? _parseDay(String? v) {
+    final d = DateTime.tryParse(v ?? '');
+    return d == null ? null : DateTime.utc(d.year, d.month, d.day);
   }
 
   String? _parseLocale(String? v) {

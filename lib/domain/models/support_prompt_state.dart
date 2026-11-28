@@ -2,8 +2,13 @@
 enum SupportPromptState {
   pending,
   snoozed,
+
+  /// The user tapped "Don't ask again": no prompt and no Today card.
   never,
-  done;
+  done,
+
+  /// The prompt has used all its asks; the Today card still shows.
+  allAsked;
 
   static SupportPromptState parse(String? v) {
     for (final s in values) {

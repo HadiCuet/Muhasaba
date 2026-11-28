@@ -2937,10 +2937,10 @@ abstract class AppLocalizations {
   /// **'Handled by {store} — we never see your payment details.'**
   String tipSheetStoreNote(String store);
 
-  /// Fine print line before the 'Write to us' link. Reaches someone the four amounts do not suit — a different sum, or a store payment that will not go through for them. Must not mention paying, amounts, or the store.
+  /// Fine print line before the 'Write to us' link. Asks outright whether the user wants to give a sum the four amounts do not cover, or to pay the developer directly instead of through the store (bank transfer, mobile wallet and so on).
   ///
   /// In en, this message translates to:
-  /// **'Not seeing an option that works for you?'**
+  /// **'Want to give a different amount, or pay us directly?'**
   String get tipSheetOtherWays;
 
   /// Link that opens an email to the developer
@@ -2990,6 +2990,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Purchases aren\'t available on this device right now.'**
   String get tipUnavailable;
+
+  /// Title of the support card on Today, shown once every amal for the day is done. Praise in this language's own idiom; it credits no one with the result.
+  ///
+  /// In en, this message translates to:
+  /// **'All done for today, alhamdulillah'**
+  String get todaySupportTitle;
+
+  /// Body of the support card on Today. Same promise as the Settings card: no guilt, no 'donate', no mention of who builds the app or what tips pay for.
+  ///
+  /// In en, this message translates to:
+  /// **'Muhasaba is free and ad-free. If you find it useful, you can support its development with a tip.'**
+  String get todaySupportBody;
+
+  /// Text button that puts the support card on Today away for the rest of the day
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get todaySupportNotNow;
+
+  /// Store-wide total on the support asks. countText is a number rounded down, e.g. 250,000; '+' or 'more than' says it is at least that. count only picks the plural form.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{countText}+ amals logged with Muhasaba}}'**
+  String supportTotalAmals(num count, String countText);
+
+  /// Store-wide number of people using the app, shown on the support asks on alternate days with supportTotalAmals. Same number rules.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{Used by {countText}+ people}}'**
+  String supportTotalPeople(num count, String countText);
 
   /// No description provided for @optionSetJamaa.
   ///

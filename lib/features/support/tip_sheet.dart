@@ -12,11 +12,12 @@ import '../../domain/models/tip_tier.dart';
 import '../../domain/services/tip_service.dart';
 import '../../l10n/app_localizations.dart';
 import '../settings/support_actions.dart';
+import 'support_totals.dart';
 
 /// Flip to false and resubmit if either store rejects on the "Write to us" line.
 const bool kShowSupportContactLine = true;
 
-enum TipSheetSource { prompt, settings }
+enum TipSheetSource { prompt, settings, today }
 
 String storeName() => Platform.isIOS ? 'App Store' : 'Google Play';
 
@@ -30,6 +31,7 @@ Future<void> showTipSheet(
   );
   return showModalBottomSheet<void>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     showDragHandle: true,
     useSafeArea: true,
@@ -154,6 +156,7 @@ class _TipSheetState extends ConsumerState<_TipSheet> {
     final muted = theme.textTheme.bodySmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
+    final total = supportTotalLine(context);
 
     return SafeArea(
       top: false,
@@ -176,6 +179,10 @@ class _TipSheetState extends ConsumerState<_TipSheet> {
               const SizedBox(height: 8),
               if (held != null) _SupporterStrip(tier: held),
               Text(l.tipSheetBody, style: body),
+              if (total != null) ...[
+                const SizedBox(height: 6),
+                Text(total, style: supportTotalStyle(theme)),
+              ],
               if (kShowSupportContactLine) ...[
                 const SizedBox(height: 8),
                 const _ContactLine(),

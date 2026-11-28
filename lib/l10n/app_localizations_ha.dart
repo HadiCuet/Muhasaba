@@ -1700,7 +1700,8 @@ class AppLocalizationsHa extends AppLocalizations {
   }
 
   @override
-  String get tipSheetOtherWays => 'Babu zaɓin da ya dace?';
+  String get tipSheetOtherWays =>
+      'Kuna son bayar da wani adadi daban, ko biyan mu kai tsaye?';
 
   @override
   String get tipSheetWriteToUs => 'Rubuto mana';
@@ -1730,6 +1731,36 @@ class AppLocalizationsHa extends AppLocalizations {
 
   @override
   String get tipUnavailable => 'A halin yanzu ba a iya saye a wannan na\'ura.';
+
+  @override
+  String get todaySupportTitle => 'An kammala duk amalin yau, Alhamdulillah';
+
+  @override
+  String get todaySupportBody =>
+      'Muhasaba kyauta ce, babu talla. Idan tana da amfani a gare ku, ana iya tallafa wa ci gabanta da ɗan abu.';
+
+  @override
+  String get todaySupportNotNow => 'Ba yanzu ba';
+
+  @override
+  String supportTotalAmals(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'An rubuta amali fiye da $countText a Muhasaba',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String supportTotalPeople(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mutane fiye da $countText ne ke amfani da Muhasaba',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get optionSetJamaa => 'Jam\'i';

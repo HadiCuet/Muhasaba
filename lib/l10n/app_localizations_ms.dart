@@ -1697,7 +1697,8 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get tipSheetOtherWays => 'Tiada pilihan yang sesuai untuk anda?';
+  String get tipSheetOtherWays =>
+      'Mahu memberi tip dengan jumlah lain atau membayar terus kepada kami?';
 
   @override
   String get tipSheetWriteToUs => 'Tulis kepada kami';
@@ -1729,6 +1730,36 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get tipUnavailable =>
       'Pembelian tidak tersedia pada peranti ini buat masa ini.';
+
+  @override
+  String get todaySupportTitle => 'Semua amal hari ini selesai, alhamdulillah';
+
+  @override
+  String get todaySupportBody =>
+      'Muhasabah percuma dan bebas iklan. Jika ia bermanfaat untuk anda, anda boleh menyokong pembangunannya dengan memberi tip.';
+
+  @override
+  String get todaySupportNotNow => 'Bukan sekarang';
+
+  @override
+  String supportTotalAmals(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Lebih daripada $countText amal direkodkan dalam Muhasabah',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String supportTotalPeople(num count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Digunakan oleh lebih daripada $countText orang',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get optionSetJamaa => 'Jemaah';
