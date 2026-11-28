@@ -183,11 +183,10 @@ class _TipSheetState extends ConsumerState<_TipSheet> {
                 const SizedBox(height: 6),
                 Text(total, style: supportTotalStyle(theme)),
               ],
-              if (kShowSupportContactLine) ...[
-                const SizedBox(height: 8),
-                const _ContactLine(),
-              ],
-              const SizedBox(height: 14),
+              if (kShowSupportContactLine)
+                const _ContactLine()
+              else
+                const SizedBox(height: 14),
               if (_pending) ...[
                 Text(l.tipPending(storeName()), style: body),
                 const SizedBox(height: 8),
@@ -470,25 +469,36 @@ class _ContactLine extends StatelessWidget {
     final muted = theme.textTheme.bodySmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
-    return Wrap(
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: 4,
-      children: [
-        Text(l.tipSheetOtherWays, style: muted),
-        Semantics(
-          button: true,
-          child: GestureDetector(
-            onTap: () => sendSupportEmail(context),
-            child: Text(
-              l.tipSheetWriteToUs,
-              style: muted?.copyWith(
-                color: theme.colorScheme.primary,
-                fontWeight: FontWeight.w600,
+    // The padding is the sheet's spacing around the line, kept inside the tap
+    // area so the target is taller than one line of small text.
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => sendSupportEmail(context),
+          child: Padding(
+            padding: const EdgeInsets.only(top: 8, bottom: 14),
+            child: SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 4,
+                children: [
+                  Text(l.tipSheetOtherWays, style: muted),
+                  Text(
+                    l.tipSheetWriteToUs,
+                    style: muted?.copyWith(
+                      color: theme.colorScheme.primary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
         ),
-      ],
+      ),
     );
   }
 }

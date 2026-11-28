@@ -83,6 +83,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get cancel => 'Bekor qilish';
 
   @override
+  String get close => 'Yopish';
+
+  @override
   String get ok => 'OK';
 
   @override
@@ -828,6 +831,20 @@ class AppLocalizationsUz extends AppLocalizations {
   String settingsSupportFallback(String email) {
     return 'Pochtani ochib bo\'lmadi. Iltimos, $email manziliga xabar yuboring.';
   }
+
+  @override
+  String mailFallbackBody(String email) {
+    return 'Bizga $email manziliga yozishingiz mumkin.';
+  }
+
+  @override
+  String get mailFallbackCopy => 'Manzilni nusxalash';
+
+  @override
+  String get mailFallbackCopied => 'Nusxalandi';
+
+  @override
+  String get mailFallbackOpenApp => 'Pochta ilovasini ochish';
 
   @override
   String get settingsPrivacyPolicy => 'Maxfiylik siyosati';
@@ -1685,7 +1702,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get tipSheetBody =>
-      'Istalgan miqdorni, xohlagancha marta tanlashingiz mumkin. Hissalar ilovani yuritish xarajatlariga sarflanadi — inshaalloh, u bepul va reklamasiz qoladi. Minnatdorlik sifatida Sozlamalarda qo\'llab-quvvatlovchi deb belgilanasiz.';
+      'Miqdorlardan birini xohlagancha marta tanlashingiz mumkin. Hissalar ilovani yuritish xarajatlariga sarflanadi — inshaalloh, u bepul va reklamasiz qoladi. Minnatdorlik sifatida Sozlamalarda qo\'llab-quvvatlovchi deb belgilanasiz.';
 
   @override
   String tipSheetSupporterLine(String tier) {

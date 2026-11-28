@@ -83,6 +83,9 @@ class AppLocalizationsKu extends AppLocalizations {
   String get cancel => 'Betal bike';
 
   @override
+  String get close => 'Bigire';
+
+  @override
   String get ok => 'OK';
 
   @override
@@ -830,6 +833,20 @@ class AppLocalizationsKu extends AppLocalizations {
   String settingsSupportFallback(String email) {
     return 'E-name venebû. Ji kerema xwe ji $email re e-nameyekê bişîne.';
   }
+
+  @override
+  String mailFallbackBody(String email) {
+    return 'Tu dikarî e-nameyekê ji $email re bişînî.';
+  }
+
+  @override
+  String get mailFallbackCopy => 'Navnîşanê kopî bike';
+
+  @override
+  String get mailFallbackCopied => 'Hate kopîkirin';
+
+  @override
+  String get mailFallbackOpenApp => 'Bernameya e-nameyê veke';
 
   @override
   String get settingsPrivacyPolicy => 'Polîtîkaya nepeniyê';
@@ -1687,7 +1704,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get tipSheetBody =>
-      'Çiqas bixwazî hilbijêre, çend caran bixwazî. Bexşîş ji bo lênêrîna bernameyê diçin — înşallah ew belaş û bê reklam dimîne. Wek spasî, tu di Mîhengan de wek piştgir tê nîşandan.';
+      'Mîqdarekê hilbijêre, çend caran bixwazî. Bexşîş ji bo lênêrîna bernameyê diçin — înşallah ew belaş û bê reklam dimîne. Wek spasî, tu di Mîhengan de wek piştgir tê nîşandan.';
 
   @override
   String tipSheetSupporterLine(String tier) {

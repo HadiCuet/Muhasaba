@@ -83,6 +83,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get cancel => 'Annuler';
 
   @override
+  String get close => 'Fermer';
+
+  @override
   String get ok => 'OK';
 
   @override
@@ -829,6 +832,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String settingsSupportFallback(String email) {
     return 'Impossible d\'ouvrir la messagerie. Veuillez envoyer un e-mail à $email.';
   }
+
+  @override
+  String mailFallbackBody(String email) {
+    return 'Vous pouvez nous écrire à $email.';
+  }
+
+  @override
+  String get mailFallbackCopy => 'Copier l\'adresse';
+
+  @override
+  String get mailFallbackCopied => 'Adresse copiée';
+
+  @override
+  String get mailFallbackOpenApp => 'Ouvrir la messagerie';
 
   @override
   String get settingsPrivacyPolicy => 'Politique de confidentialité';
@@ -1713,7 +1730,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tipSheetBody =>
-      'Choisissez le montant que vous voulez, aussi souvent que vous le souhaitez. Les pourboires servent à l\'entretien de l\'application, qui restera gratuite et sans publicité, inch\'Allah. En remerciement, vous serez indiqué comme soutien dans les Paramètres.';
+      'Choisissez un montant, aussi souvent que vous le souhaitez. Les pourboires servent à l\'entretien de l\'application, qui restera gratuite et sans publicité, inch\'Allah. En remerciement, vous serez indiqué comme soutien dans les Paramètres.';
 
   @override
   String tipSheetSupporterLine(String tier) {

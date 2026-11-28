@@ -83,6 +83,9 @@ class AppLocalizationsTg extends AppLocalizations {
   String get cancel => 'Бекор кардан';
 
   @override
+  String get close => 'Пӯшидан';
+
+  @override
   String get ok => 'OK';
 
   @override
@@ -828,6 +831,20 @@ class AppLocalizationsTg extends AppLocalizations {
   String settingsSupportFallback(String email) {
     return 'Почта кушода нашуд. Лутфан ба $email нома нависед.';
   }
+
+  @override
+  String mailFallbackBody(String email) {
+    return 'Ба мо метавонед тавассути $email нома нависед.';
+  }
+
+  @override
+  String get mailFallbackCopy => 'Суроғаро нусха бардоштан';
+
+  @override
+  String get mailFallbackCopied => 'Нусха бардошта шуд';
+
+  @override
+  String get mailFallbackOpenApp => 'Кушодани барномаи почта';
 
   @override
   String get settingsPrivacyPolicy => 'Сиёсати махфият';
@@ -1685,7 +1702,7 @@ class AppLocalizationsTg extends AppLocalizations {
 
   @override
   String get tipSheetBody =>
-      'Ҳар маблағеро, ки мехоҳед, ҳар чанд бор ки хоҳед, интихоб кунед. Ҳадяҳо барои нигоҳдории барнома сарф мешаванд — иншоаллоҳ, он ройгон ва бе реклама мемонад. Ба нишони сипос, дар Танзимот ҳамчун ҳомӣ қайд мешавед.';
+      'Яке аз маблағҳоро, ҳар чанд бор ки хоҳед, интихоб кунед. Ҳадяҳо барои нигоҳдории барнома сарф мешаванд — иншоаллоҳ, он ройгон ва бе реклама мемонад. Ба нишони сипос, дар Танзимот ҳамчун ҳомӣ қайд мешавед.';
 
   @override
   String tipSheetSupporterLine(String tier) {

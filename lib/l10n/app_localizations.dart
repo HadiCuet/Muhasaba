@@ -278,6 +278,12 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get cancel;
 
+  /// Button that closes a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
   /// Button above the number keyboard that dismisses it
   ///
   /// In en, this message translates to:
@@ -1543,6 +1549,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not open mail. Please email {email}.'**
   String settingsSupportFallback(String email);
+
+  /// Dialog shown when no mail composer opens from Write to us, Contact us, Report a bug or Request a feature
+  ///
+  /// In en, this message translates to:
+  /// **'You can email us at {email}.'**
+  String mailFallbackBody(String email);
+
+  /// Dialog button that copies the support email address
+  ///
+  /// In en, this message translates to:
+  /// **'Copy address'**
+  String get mailFallbackCopy;
+
+  /// Replaces the Copy address label once the address is copied
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get mailFallbackCopied;
+
+  /// Dialog button that opens the phone's default mail app with the email prefilled
+  ///
+  /// In en, this message translates to:
+  /// **'Open mail app'**
+  String get mailFallbackOpenApp;
 
   /// No description provided for @settingsPrivacyPolicy.
   ///
@@ -2913,10 +2943,10 @@ abstract class AppLocalizations {
   /// **'Support Muhasaba'**
   String get tipSheetTitle;
 
-  /// Body of the tip sheet above the four amounts
+  /// Body of the tip sheet above the four amounts. Avoid "any amount": the line under it asks whether they want a different amount.
   ///
   /// In en, this message translates to:
-  /// **'Choose any amount, as often as you like. Tips go toward the app\'s upkeep — it stays free and ad-free, inshaAllah. As a thank-you, you\'ll be marked as a supporter in Settings.'**
+  /// **'Choose an amount, as often as you like. Tips go toward the app\'s upkeep — it stays free and ad-free, inshaAllah. As a thank-you, you\'ll be marked as a supporter in Settings.'**
   String get tipSheetBody;
 
   /// First line of the strip shown at the top of the tip sheet to an existing supporter

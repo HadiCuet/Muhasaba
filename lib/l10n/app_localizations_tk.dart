@@ -83,6 +83,9 @@ class AppLocalizationsTk extends AppLocalizations {
   String get cancel => 'Goýbolsun';
 
   @override
+  String get close => 'Ýap';
+
+  @override
   String get ok => 'OK';
 
   @override
@@ -825,6 +828,20 @@ class AppLocalizationsTk extends AppLocalizations {
   String settingsSupportFallback(String email) {
     return 'Poçtany açyp bolmady. Haýyş edýäris, $email salgysyna ýazyň.';
   }
+
+  @override
+  String mailFallbackBody(String email) {
+    return 'Bize $email salgysyna ýazyp bilersiňiz.';
+  }
+
+  @override
+  String get mailFallbackCopy => 'Salgyny göçür';
+
+  @override
+  String get mailFallbackCopied => 'Göçürildi';
+
+  @override
+  String get mailFallbackOpenApp => 'Poçta goşundysyny aç';
 
   @override
   String get settingsPrivacyPolicy => 'Gizlilik syýasaty';
@@ -1677,7 +1694,7 @@ class AppLocalizationsTk extends AppLocalizations {
 
   @override
   String get tipSheetBody =>
-      'Islendik möçberi, isleseňiz näçe gezek bolsa-da saýlaň. Goşantlar goşundynyň işlemegine sarp edilýär — inşalla, ol mugt we mahabatsyz bolup galar. Minnetdarlyk hökmünde Sazlamalarda goldawçy diýip bellenersiňiz.';
+      'Möçberleriň birini, isleseňiz näçe gezek bolsa-da saýlaň. Goşantlar goşundynyň işlemegine sarp edilýär — inşalla, ol mugt we mahabatsyz bolup galar. Minnetdarlyk hökmünde Sazlamalarda goldawçy diýip bellenersiňiz.';
 
   @override
   String tipSheetSupporterLine(String tier) {

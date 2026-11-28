@@ -83,6 +83,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get cancel => 'لغو';
 
   @override
+  String get close => 'بستن';
+
+  @override
   String get ok => 'تأیید';
 
   @override
@@ -826,6 +829,20 @@ class AppLocalizationsFa extends AppLocalizations {
   String settingsSupportFallback(String email) {
     return 'برنامهٔ ایمیل باز نشد. لطفاً به $email ایمیل بزنید.';
   }
+
+  @override
+  String mailFallbackBody(String email) {
+    return 'می‌توانید به $email ایمیل بزنید.';
+  }
+
+  @override
+  String get mailFallbackCopy => 'کپی نشانی';
+
+  @override
+  String get mailFallbackCopied => 'کپی شد';
+
+  @override
+  String get mailFallbackOpenApp => 'باز کردن برنامهٔ ایمیل';
 
   @override
   String get settingsPrivacyPolicy => 'سیاست حریم خصوصی';
@@ -1679,7 +1696,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get tipSheetBody =>
-      'هر مبلغی را که می‌خواهید، هر چند بار که بخواهید، انتخاب کنید. این مبالغ صرف نگهداری برنامه می‌شود و ان‌شاءالله برنامه رایگان و بدون تبلیغ می‌ماند. به رسم قدردانی، در تنظیمات به‌عنوان حامی نشان داده می‌شوید.';
+      'یکی از مبالغ را انتخاب کنید، هر چند بار که بخواهید. این مبالغ صرف نگهداری برنامه می‌شود و ان‌شاءالله برنامه رایگان و بدون تبلیغ می‌ماند. به رسم قدردانی، در تنظیمات به‌عنوان حامی نشان داده می‌شوید.';
 
   @override
   String tipSheetSupporterLine(String tier) {

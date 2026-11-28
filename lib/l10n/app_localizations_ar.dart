@@ -83,6 +83,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cancel => 'إلغاء';
 
   @override
+  String get close => 'إغلاق';
+
+  @override
   String get ok => 'حسنًا';
 
   @override
@@ -842,6 +845,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String settingsSupportFallback(String email) {
     return 'تعذّر فتح تطبيق البريد. يُرجى مراسلتنا على $email.';
   }
+
+  @override
+  String mailFallbackBody(String email) {
+    return 'يمكنك مراسلتنا على $email.';
+  }
+
+  @override
+  String get mailFallbackCopy => 'نسخ العنوان';
+
+  @override
+  String get mailFallbackCopied => 'تم النسخ';
+
+  @override
+  String get mailFallbackOpenApp => 'فتح تطبيق البريد';
 
   @override
   String get settingsPrivacyPolicy => 'سياسة الخصوصية';
@@ -1733,7 +1750,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tipSheetBody =>
-      'اختر أي مبلغ، وكلما شئت. تُخصَّص المساهمات لصيانة التطبيق — ويبقى مجانيًا وبلا إعلانات إن شاء الله. وتقديرًا لك، ستظهر في الإعدادات بصفتك داعمًا.';
+      'اختر مبلغًا، وكلما شئت. تُخصَّص المساهمات لصيانة التطبيق — ويبقى مجانيًا وبلا إعلانات إن شاء الله. وتقديرًا لك، ستظهر في الإعدادات بصفتك داعمًا.';
 
   @override
   String tipSheetSupporterLine(String tier) {

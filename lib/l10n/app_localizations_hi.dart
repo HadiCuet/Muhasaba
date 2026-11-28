@@ -83,6 +83,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cancel => 'रद्द करें';
 
   @override
+  String get close => 'बंद करें';
+
+  @override
   String get ok => 'ठीक है';
 
   @override
@@ -825,6 +828,20 @@ class AppLocalizationsHi extends AppLocalizations {
   String settingsSupportFallback(String email) {
     return 'मेल नहीं खुल सका। कृपया $email पर ईमेल करें।';
   }
+
+  @override
+  String mailFallbackBody(String email) {
+    return 'आप हमें $email पर ईमेल कर सकते हैं।';
+  }
+
+  @override
+  String get mailFallbackCopy => 'पता कॉपी करें';
+
+  @override
+  String get mailFallbackCopied => 'कॉपी हो गया';
+
+  @override
+  String get mailFallbackOpenApp => 'मेल ऐप खोलें';
 
   @override
   String get settingsPrivacyPolicy => 'गोपनीयता नीति';
@@ -1683,7 +1700,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tipSheetBody =>
-      'कोई भी राशि चुनें, जितनी बार चाहें। यह राशि ऐप के रख-रखाव पर ख़र्च होती है — इंशाअल्लाह यह मुफ़्त और विज्ञापन-मुक्त रहेगा। धन्यवाद के रूप में, सेटिंग्स में आपको सहयोगी के तौर पर दिखाया जाएगा।';
+      'एक राशि चुनें, जितनी बार चाहें। यह राशि ऐप के रख-रखाव पर ख़र्च होती है — इंशाअल्लाह यह मुफ़्त और विज्ञापन-मुक्त रहेगा। धन्यवाद के रूप में, सेटिंग्स में आपको सहयोगी के तौर पर दिखाया जाएगा।';
 
   @override
   String tipSheetSupporterLine(String tier) {

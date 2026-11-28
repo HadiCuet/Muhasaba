@@ -83,6 +83,9 @@ class AppLocalizationsSo extends AppLocalizations {
   String get cancel => 'Ka noqo';
 
   @override
+  String get close => 'Xir';
+
+  @override
   String get ok => 'OK';
 
   @override
@@ -830,6 +833,20 @@ class AppLocalizationsSo extends AppLocalizations {
   String settingsSupportFallback(String email) {
     return 'Iimaylka lama furi karin. Fadlan iimayl u dir $email.';
   }
+
+  @override
+  String mailFallbackBody(String email) {
+    return 'Waxaad iimayl noogu soo diri kartaa $email.';
+  }
+
+  @override
+  String get mailFallbackCopy => 'Koobiyee ciwaanka';
+
+  @override
+  String get mailFallbackCopied => 'Waa la koobiyeeyay';
+
+  @override
+  String get mailFallbackOpenApp => 'Fur abka iimaylka';
 
   @override
   String get settingsPrivacyPolicy => 'Siyaasadda Asturnaanta';
@@ -1695,7 +1712,7 @@ class AppLocalizationsSo extends AppLocalizations {
 
   @override
   String get tipSheetBody =>
-      'Dooro lacag kasta, inta jeer ee aad doonto. Hadiyaduhu waxay galaan dayactirka abka — insha Allaah, wuxuu sii ahaan doonaa bilaash, xayeysiis la\'aan. Mahadnaq ahaan, Dejinta waxaa lagugu muujin doonaa taageere.';
+      'Dooro lacag, inta jeer ee aad doonto. Hadiyaduhu waxay galaan dayactirka abka — insha Allaah, wuxuu sii ahaan doonaa bilaash, xayeysiis la\'aan. Mahadnaq ahaan, Dejinta waxaa lagugu muujin doonaa taageere.';
 
   @override
   String tipSheetSupporterLine(String tier) {

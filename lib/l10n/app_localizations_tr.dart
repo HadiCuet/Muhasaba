@@ -83,6 +83,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cancel => 'İptal';
 
   @override
+  String get close => 'Kapat';
+
+  @override
   String get ok => 'Tamam';
 
   @override
@@ -827,6 +830,20 @@ class AppLocalizationsTr extends AppLocalizations {
   String settingsSupportFallback(String email) {
     return 'Posta açılamadı. Lütfen $email adresine e-posta gönderin.';
   }
+
+  @override
+  String mailFallbackBody(String email) {
+    return 'Bize $email adresinden ulaşabilirsiniz.';
+  }
+
+  @override
+  String get mailFallbackCopy => 'Adresi kopyala';
+
+  @override
+  String get mailFallbackCopied => 'Kopyalandı';
+
+  @override
+  String get mailFallbackOpenApp => 'Posta uygulamasını aç';
 
   @override
   String get settingsPrivacyPolicy => 'Gizlilik Politikası';
@@ -1682,7 +1699,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tipSheetBody =>
-      'Dilediğiniz tutarı, dilediğiniz sıklıkta seçin. Katkılar uygulamanın bakımına harcanır — inşallah ücretsiz ve reklamsız kalır. Teşekkür mahiyetinde, Ayarlar\'da destekçi olarak işaretlenirsiniz.';
+      'Dilediğiniz sıklıkta bir tutar seçin. Katkılar uygulamanın bakımına harcanır — inşallah ücretsiz ve reklamsız kalır. Teşekkür mahiyetinde, Ayarlar\'da destekçi olarak işaretlenirsiniz.';
 
   @override
   String tipSheetSupporterLine(String tier) {

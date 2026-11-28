@@ -3,9 +3,11 @@ import 'dart:io' show Platform;
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_email_sender/flutter_email_sender.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../l10n/app_localizations.dart';
 import 'privacy_policy_screen.dart';
@@ -50,8 +52,7 @@ Future<void> sendContactEmail(BuildContext context) async {
     name: 'support_email_opened',
     parameters: {'topic': 'contact'},
   );
-  final ok = await _sendEmail(subject: _subjectContact);
-  if (!ok && context.mounted) _showFallbackSnackBar(context);
+  await _sendEmail(context, subject: _subjectContact);
 }
 
 /// Opens the native mail compose sheet pre-filled with app version and
@@ -62,8 +63,8 @@ Future<void> sendBugReportEmail(BuildContext context) async {
     parameters: {'topic': 'bug'},
   );
   final body = await _buildDeviceInfoBody();
-  final ok = await _sendEmail(subject: _subjectBug, body: body);
-  if (!ok && context.mounted) _showFallbackSnackBar(context);
+  if (!context.mounted) return;
+  await _sendEmail(context, subject: _subjectBug, body: body);
 }
 
 /// Opens the native mail compose sheet with a blank feature request email.
@@ -72,8 +73,7 @@ Future<void> sendFeatureRequestEmail(BuildContext context) async {
     name: 'support_email_opened',
     parameters: {'topic': 'feature'},
   );
-  final ok = await _sendEmail(subject: _subjectFeature);
-  if (!ok && context.mounted) _showFallbackSnackBar(context);
+  await _sendEmail(context, subject: _subjectFeature);
 }
 
 /// Opens the mail compose sheet for someone the four tip amounts do not suit.
@@ -85,8 +85,7 @@ Future<void> sendSupportEmail(BuildContext context) async {
   final locale = Localizations.localeOf(context).toString();
   final body = await _buildSupportBody(prose, locale);
   if (!context.mounted) return;
-  final ok = await _sendEmail(subject: _subjectSupport, body: body);
-  if (!ok && context.mounted) _showFallbackSnackBar(context);
+  await _sendEmail(context, subject: _subjectSupport, body: body);
 }
 
 /// Pushes a full-screen in-app WebView that renders the hosted privacy
@@ -103,17 +102,92 @@ Future<void> openPrivacyPolicy(BuildContext context) async {
 // Internals
 // ---------------------------------------------------------------------------
 
-Future<bool> _sendEmail({required String subject, String body = ''}) async {
-  final email = Email(
-    subject: subject,
-    body: body,
-    recipients: [kSupportEmail],
-  );
+/// A mailto link carrying the prefilled subject and body. Built by hand because
+/// `Uri.queryParameters` encodes spaces as "+", which mail apps show as-is.
+Uri supportMailtoUri({required String subject, String body = ''}) => Uri(
+  scheme: 'mailto',
+  path: kSupportEmail,
+  query: [
+    'subject=${Uri.encodeComponent(subject)}',
+    if (body.isNotEmpty) 'body=${Uri.encodeComponent(body)}',
+  ].join('&'),
+);
+
+/// Opens the native mail composer, or, when there is none (no account in
+/// Apple Mail, no mail app on Android), the address in a dialog. Not a
+/// SnackBar: that would sit under the tip sheet, out of sight.
+Future<void> _sendEmail(
+  BuildContext context, {
+  required String subject,
+  String body = '',
+}) async {
   try {
-    await FlutterEmailSender.send(email);
-    return true;
-  } catch (_) {
-    return false;
+    await FlutterEmailSender.send(
+      Email(subject: subject, body: body, recipients: [kSupportEmail]),
+    );
+    return;
+  } catch (_) {}
+  final mailto = supportMailtoUri(subject: subject, body: body);
+  var hasMailApp = false;
+  try {
+    hasMailApp = await canLaunchUrl(mailto);
+  } catch (_) {}
+  if (!context.mounted) return;
+  await showDialog<void>(
+    context: context,
+    builder: (_) => _MailFallbackDialog(mailto: hasMailApp ? mailto : null),
+  );
+}
+
+class _MailFallbackDialog extends StatefulWidget {
+  const _MailFallbackDialog({required this.mailto});
+
+  /// Null when no app on the device opens mailto links.
+  final Uri? mailto;
+
+  @override
+  State<_MailFallbackDialog> createState() => _MailFallbackDialogState();
+}
+
+class _MailFallbackDialogState extends State<_MailFallbackDialog> {
+  bool _copied = false;
+
+  Future<void> _copy() async {
+    await Clipboard.setData(const ClipboardData(text: kSupportEmail));
+    if (mounted) setState(() => _copied = true);
+  }
+
+  Future<void> _openMailApp(Uri mailto) async {
+    final navigator = Navigator.of(context);
+    var opened = false;
+    try {
+      opened = await launchUrl(mailto);
+    } catch (_) {}
+    if (opened && mounted) navigator.pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final mailto = widget.mailto;
+    return AlertDialog(
+      content: Text(l.mailFallbackBody(kSupportEmail)),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l.close),
+        ),
+        TextButton(
+          onPressed: _copy,
+          child: Text(_copied ? l.mailFallbackCopied : l.mailFallbackCopy),
+        ),
+        if (mailto != null)
+          TextButton(
+            onPressed: () => _openMailApp(mailto),
+            child: Text(l.mailFallbackOpenApp),
+          ),
+      ],
+    );
   }
 }
 

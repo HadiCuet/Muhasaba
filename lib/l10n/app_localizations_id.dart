@@ -83,6 +83,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get cancel => 'Batal';
 
   @override
+  String get close => 'Tutup';
+
+  @override
   String get ok => 'OK';
 
   @override
@@ -827,6 +830,20 @@ class AppLocalizationsId extends AppLocalizations {
   String settingsSupportFallback(String email) {
     return 'Tidak dapat membuka aplikasi email. Silakan kirim email ke $email.';
   }
+
+  @override
+  String mailFallbackBody(String email) {
+    return 'Anda dapat mengirim email kepada kami di $email.';
+  }
+
+  @override
+  String get mailFallbackCopy => 'Salin alamat';
+
+  @override
+  String get mailFallbackCopied => 'Disalin';
+
+  @override
+  String get mailFallbackOpenApp => 'Buka aplikasi email';
 
   @override
   String get settingsPrivacyPolicy => 'Kebijakan Privasi';
@@ -1684,7 +1701,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tipSheetBody =>
-      'Pilih jumlah berapa pun, sesering yang Anda mau. Tip digunakan untuk pemeliharaan aplikasi — insyaAllah tetap gratis dan bebas iklan. Sebagai ucapan terima kasih, Anda akan ditandai sebagai pendukung di Pengaturan.';
+      'Pilih salah satu jumlah, sesering yang Anda mau. Tip digunakan untuk pemeliharaan aplikasi — insyaAllah tetap gratis dan bebas iklan. Sebagai ucapan terima kasih, Anda akan ditandai sebagai pendukung di Pengaturan.';
 
   @override
   String tipSheetSupporterLine(String tier) {

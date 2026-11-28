@@ -83,6 +83,9 @@ class AppLocalizationsKy extends AppLocalizations {
   String get cancel => 'Жокко чыгаруу';
 
   @override
+  String get close => 'Жабуу';
+
+  @override
   String get ok => 'OK';
 
   @override
@@ -827,6 +830,20 @@ class AppLocalizationsKy extends AppLocalizations {
   String settingsSupportFallback(String email) {
     return 'Поштаны ачуу мүмкүн болбоду. $email дарегине жазыңыз.';
   }
+
+  @override
+  String mailFallbackBody(String email) {
+    return 'Бизге $email дарегине жаза аласыз.';
+  }
+
+  @override
+  String get mailFallbackCopy => 'Даректи көчүрүү';
+
+  @override
+  String get mailFallbackCopied => 'Көчүрүлдү';
+
+  @override
+  String get mailFallbackOpenApp => 'Пошта колдонмосун ачуу';
 
   @override
   String get settingsPrivacyPolicy => 'Купуялык саясаты';
@@ -1678,7 +1695,7 @@ class AppLocalizationsKy extends AppLocalizations {
 
   @override
   String get tipSheetBody =>
-      'Каалаган сумманы, каалаганча тандаңыз. Салымдар колдонмону тейлөөгө жумшалат — иншаалла, ал акысыз жана жарнамасыз бойдон калат. Ыраазычылык катары Жөндөөлөрдө колдоочу деп белгиленесиз.';
+      'Суммалардын бирин каалаганча тандаңыз. Салымдар колдонмону тейлөөгө жумшалат — иншаалла, ал акысыз жана жарнамасыз бойдон калат. Ыраазычылык катары Жөндөөлөрдө колдоочу деп белгиленесиз.';
 
   @override
   String tipSheetSupporterLine(String tier) {

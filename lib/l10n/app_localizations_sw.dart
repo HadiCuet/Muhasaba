@@ -83,6 +83,9 @@ class AppLocalizationsSw extends AppLocalizations {
   String get cancel => 'Ghairi';
 
   @override
+  String get close => 'Funga';
+
+  @override
   String get ok => 'Sawa';
 
   @override
@@ -824,6 +827,20 @@ class AppLocalizationsSw extends AppLocalizations {
   String settingsSupportFallback(String email) {
     return 'Imeshindwa kufungua barua. Tafadhali tuma barua pepe kwa $email.';
   }
+
+  @override
+  String mailFallbackBody(String email) {
+    return 'Unaweza kututumia barua pepe kwa $email.';
+  }
+
+  @override
+  String get mailFallbackCopy => 'Nakili anwani';
+
+  @override
+  String get mailFallbackCopied => 'Imenakiliwa';
+
+  @override
+  String get mailFallbackOpenApp => 'Fungua programu ya barua pepe';
 
   @override
   String get settingsPrivacyPolicy => 'Sera ya Faragha';
@@ -1684,7 +1701,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get tipSheetBody =>
-      'Chagua kiasi chochote, mara nyingi upendavyo. Zawadi hizi hutumika kutunza programu — inshallah itaendelea kuwa bure na bila matangazo. Kama shukrani, utaonyeshwa kama mwungaji mkono katika Mipangilio.';
+      'Chagua kiasi, mara nyingi upendavyo. Zawadi hizi hutumika kutunza programu — inshallah itaendelea kuwa bure na bila matangazo. Kama shukrani, utaonyeshwa kama mwungaji mkono katika Mipangilio.';
 
   @override
   String tipSheetSupporterLine(String tier) {

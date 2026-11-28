@@ -83,6 +83,9 @@ class AppLocalizationsSq extends AppLocalizations {
   String get cancel => 'Anulo';
 
   @override
+  String get close => 'Mbyll';
+
+  @override
   String get ok => 'OK';
 
   @override
@@ -827,6 +830,20 @@ class AppLocalizationsSq extends AppLocalizations {
   String settingsSupportFallback(String email) {
     return 'Aplikacioni i postës nuk u hap. Ju lutemi na shkruani në $email.';
   }
+
+  @override
+  String mailFallbackBody(String email) {
+    return 'Mund të na shkruani në $email.';
+  }
+
+  @override
+  String get mailFallbackCopy => 'Kopjo adresën';
+
+  @override
+  String get mailFallbackCopied => 'U kopjua';
+
+  @override
+  String get mailFallbackOpenApp => 'Hap aplikacionin e postës';
 
   @override
   String get settingsPrivacyPolicy => 'Politika e privatësisë';
@@ -1690,7 +1707,7 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get tipSheetBody =>
-      'Zgjidhni çfarëdo shume, sa herë të doni. Kontributet shkojnë për mirëmbajtjen e aplikacionit — ai do të mbetet falas dhe pa reklama, inshallah. Si falënderim, do të shfaqeni si mbështetës te Cilësimet.';
+      'Zgjidhni një shumë, sa herë të doni. Kontributet shkojnë për mirëmbajtjen e aplikacionit — ai do të mbetet falas dhe pa reklama, inshallah. Si falënderim, do të shfaqeni si mbështetës te Cilësimet.';
 
   @override
   String tipSheetSupporterLine(String tier) {

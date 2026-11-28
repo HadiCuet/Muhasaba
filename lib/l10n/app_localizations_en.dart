@@ -83,6 +83,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancel => 'Cancel';
 
   @override
+  String get close => 'Close';
+
+  @override
   String get ok => 'OK';
 
   @override
@@ -823,6 +826,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String settingsSupportFallback(String email) {
     return 'Could not open mail. Please email $email.';
   }
+
+  @override
+  String mailFallbackBody(String email) {
+    return 'You can email us at $email.';
+  }
+
+  @override
+  String get mailFallbackCopy => 'Copy address';
+
+  @override
+  String get mailFallbackCopied => 'Copied';
+
+  @override
+  String get mailFallbackOpenApp => 'Open mail app';
 
   @override
   String get settingsPrivacyPolicy => 'Privacy Policy';
@@ -1700,7 +1717,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tipSheetBody =>
-      'Choose any amount, as often as you like. Tips go toward the app\'s upkeep — it stays free and ad-free, inshaAllah. As a thank-you, you\'ll be marked as a supporter in Settings.';
+      'Choose an amount, as often as you like. Tips go toward the app\'s upkeep — it stays free and ad-free, inshaAllah. As a thank-you, you\'ll be marked as a supporter in Settings.';
 
   @override
   String tipSheetSupporterLine(String tier) {

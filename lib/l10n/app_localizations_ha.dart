@@ -83,6 +83,9 @@ class AppLocalizationsHa extends AppLocalizations {
   String get cancel => 'Soke';
 
   @override
+  String get close => 'Rufe';
+
+  @override
   String get ok => 'OK';
 
   @override
@@ -825,6 +828,20 @@ class AppLocalizationsHa extends AppLocalizations {
   String settingsSupportFallback(String email) {
     return 'Ba a iya buɗe imel ba. Don Allah a aika imel zuwa $email.';
   }
+
+  @override
+  String mailFallbackBody(String email) {
+    return 'Kuna iya aika mana imel zuwa $email.';
+  }
+
+  @override
+  String get mailFallbackCopy => 'Kwafi adireshi';
+
+  @override
+  String get mailFallbackCopied => 'An kwafa';
+
+  @override
+  String get mailFallbackOpenApp => 'Buɗe manhajar imel';
 
   @override
   String get settingsPrivacyPolicy => 'Manufar Sirri';
@@ -1683,7 +1700,7 @@ class AppLocalizationsHa extends AppLocalizations {
 
   @override
   String get tipSheetBody =>
-      'Zaɓi kowane adadi, a duk lokacin da aka ga dama. Kuɗin suna taimakawa wajen kula da manhajar — in sha Allah za ta ci gaba da zama kyauta babu talla. A matsayin godiya, za a sanya alamar mai tallafi a Saituna.';
+      'Zaɓi adadi, a duk lokacin da aka ga dama. Kuɗin suna taimakawa wajen kula da manhajar — in sha Allah za ta ci gaba da zama kyauta babu talla. A matsayin godiya, za a sanya alamar mai tallafi a Saituna.';
 
   @override
   String tipSheetSupporterLine(String tier) {

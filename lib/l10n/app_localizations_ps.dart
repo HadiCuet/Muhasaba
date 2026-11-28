@@ -83,6 +83,9 @@ class AppLocalizationsPs extends AppLocalizations {
   String get cancel => 'لغوه';
 
   @override
+  String get close => 'بند کړئ';
+
+  @override
   String get ok => 'سمه ده';
 
   @override
@@ -826,6 +829,20 @@ class AppLocalizationsPs extends AppLocalizations {
   String settingsSupportFallback(String email) {
     return 'بریښنالیک پرانیستل نه شو. مهرباني وکړئ $email ته بریښنالیک ولېږئ.';
   }
+
+  @override
+  String mailFallbackBody(String email) {
+    return 'تاسو کولای شئ موږ ته په $email بریښنالیک ولېږئ.';
+  }
+
+  @override
+  String get mailFallbackCopy => 'پته کاپي کړئ';
+
+  @override
+  String get mailFallbackCopied => 'کاپي شوه';
+
+  @override
+  String get mailFallbackOpenApp => 'د بریښنالیک اپلیکیشن پرانیزئ';
 
   @override
   String get settingsPrivacyPolicy => 'د محرمیت تګلاره';
@@ -1678,7 +1695,7 @@ class AppLocalizationsPs extends AppLocalizations {
 
   @override
   String get tipSheetBody =>
-      'هره اندازه چې غواړئ وټاکئ، هر څو ځله چې غواړئ. دا پیسې د اپلیکیشن په ساتنه لګېږي — ان شاء الله وړیا او بې اعلانه پاتې کېږي. د مننې په توګه، په تنظیماتو کې به د ملاتړي په توګه وښودل شئ.';
+      'یوه اندازه وټاکئ، هر څو ځله چې غواړئ. دا پیسې د اپلیکیشن په ساتنه لګېږي — ان شاء الله وړیا او بې اعلانه پاتې کېږي. د مننې په توګه، په تنظیماتو کې به د ملاتړي په توګه وښودل شئ.';
 
   @override
   String tipSheetSupporterLine(String tier) {

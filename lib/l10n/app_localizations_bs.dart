@@ -83,6 +83,9 @@ class AppLocalizationsBs extends AppLocalizations {
   String get cancel => 'Otkaži';
 
   @override
+  String get close => 'Zatvori';
+
+  @override
   String get ok => 'OK';
 
   @override
@@ -831,6 +834,20 @@ class AppLocalizationsBs extends AppLocalizations {
   String settingsSupportFallback(String email) {
     return 'Nije moguće otvoriti e-poštu. Pišite nam na $email.';
   }
+
+  @override
+  String mailFallbackBody(String email) {
+    return 'Možete nam pisati na $email.';
+  }
+
+  @override
+  String get mailFallbackCopy => 'Kopiraj adresu';
+
+  @override
+  String get mailFallbackCopied => 'Kopirano';
+
+  @override
+  String get mailFallbackOpenApp => 'Otvori aplikaciju za e-poštu';
 
   @override
   String get settingsPrivacyPolicy => 'Politika privatnosti';
@@ -1711,7 +1728,7 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get tipSheetBody =>
-      'Odaberite bilo koji iznos, koliko god često želite. Doprinosi idu na održavanje aplikacije — inšallah, ostaje besplatna i bez reklama. U znak zahvalnosti, u Postavkama ćete biti označeni kao podržavalac.';
+      'Odaberite iznos, koliko god često želite. Doprinosi idu na održavanje aplikacije — inšallah, ostaje besplatna i bez reklama. U znak zahvalnosti, u Postavkama ćete biti označeni kao podržavalac.';
 
   @override
   String tipSheetSupporterLine(String tier) {

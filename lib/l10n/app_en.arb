@@ -72,6 +72,10 @@
   "newAmalTitle": "New amal",
   "save": "Save",
   "cancel": "Cancel",
+  "close": "Close",
+  "@close": {
+    "description": "Button that closes a dialog"
+  },
   "ok": "OK",
   "@ok": {
     "description": "Button above the number keyboard that dismisses it"
@@ -459,6 +463,27 @@
         "type": "String"
       }
     }
+  },
+  "mailFallbackBody": "You can email us at {email}.",
+  "@mailFallbackBody": {
+    "description": "Dialog shown when no mail composer opens from Write to us, Contact us, Report a bug or Request a feature",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "mailFallbackCopy": "Copy address",
+  "@mailFallbackCopy": {
+    "description": "Dialog button that copies the support email address"
+  },
+  "mailFallbackCopied": "Copied",
+  "@mailFallbackCopied": {
+    "description": "Replaces the Copy address label once the address is copied"
+  },
+  "mailFallbackOpenApp": "Open mail app",
+  "@mailFallbackOpenApp": {
+    "description": "Dialog button that opens the phone's default mail app with the email prefilled"
   },
   "settingsPrivacyPolicy": "Privacy Policy",
   "settingsPrivacyOpenFailed": "Could not open the privacy policy.",
@@ -1324,9 +1349,9 @@
   "@tipSheetTitle": {
     "description": "Title of the tip sheet"
   },
-  "tipSheetBody": "Choose any amount, as often as you like. Tips go toward the app's upkeep — it stays free and ad-free, inshaAllah. As a thank-you, you'll be marked as a supporter in Settings.",
+  "tipSheetBody": "Choose an amount, as often as you like. Tips go toward the app's upkeep — it stays free and ad-free, inshaAllah. As a thank-you, you'll be marked as a supporter in Settings.",
   "@tipSheetBody": {
-    "description": "Body of the tip sheet above the four amounts"
+    "description": "Body of the tip sheet above the four amounts. Avoid \"any amount\": the line under it asks whether they want a different amount."
   },
   "tipSheetSupporterLine": "{tier} — JazakumAllahu khayran.",
   "@tipSheetSupporterLine": {
