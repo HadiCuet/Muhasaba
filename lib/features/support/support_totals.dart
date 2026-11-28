@@ -5,8 +5,8 @@ import '../../l10n/app_localizations.dart';
 
 /// Store-wide totals shown on the support asks, set by hand each release from
 /// Firebase (amal_completed minus amal_uncompleted; all-time users). 0 hides it.
-const int kTotalAmalsLogged = 0;
-const int kTotalPeople = 0;
+const int kTotalAmalsLogged = 17000;
+const int kTotalPeople = 1500;
 
 /// Rounds down to two significant digits so "N+" stays true: 253,417 → 250,000.
 int roundDownForDisplay(int n) {
